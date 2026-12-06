@@ -85,7 +85,7 @@
       max-width: 1180px;
       margin: 0 auto;
       min-height: 100vh;
-      padding: 20px 14px 130px;
+      padding: 20px 14px 120px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -93,7 +93,7 @@
 
     @media (min-width: 768px) {
       .sole-banner-wrapper {
-        padding: 32px 24px 135px;
+        padding: 32px 24px 125px;
       }
     }
 
@@ -218,20 +218,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-    }
-
-    .fr-sub {
-      display: block;
-      font-size: 0.78em;
-      font-weight: 500;
-      opacity: 0.82;
-      margin-top: 2px;
-    }
-
-    .fr-inline {
-      font-size: 0.86em;
-      opacity: 0.84;
-      font-weight: 600;
     }
 
     .banner-top-row {
@@ -386,7 +372,15 @@
       z-index: 2;
     }
 
-    /* كل الميزات السابقة مخفية تماماً حتى إدخال الكود السري Farou.2026 */
+    /* لوحة الزبون المخصصة: المبيعات + التفعيلات والاشتراكات + استخراج الفاتورة + سجل زبنائه فقط (بدون خدماتنا) */
+    #clientDashboardSection {
+      display: none;
+      margin-top: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* لوحة الأدمن الكاملة: مخفية حتى إدخال الكود السري Farou.2026 */
     #hiddenAdminDrawer {
       display: none;
       margin-top: 24px;
@@ -436,6 +430,22 @@
 
     @media (min-width: 1024px) {
       .admin-cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .admin-cards-grid.admin-full-grid {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 600px) {
+      .admin-cards-grid.admin-full-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .admin-cards-grid.admin-full-grid {
         grid-template-columns: repeat(3, 1fr);
       }
     }
@@ -554,55 +564,6 @@
       gap: 10px;
     }
 
-    .client-full-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-top: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .client-full-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .client-full-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .dish-card {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .dish-visual-stage {
-      height: 175px;
-      border-radius: 18px;
-      margin-bottom: 14px;
-      overflow: hidden;
-      background: #09090d;
-    }
-
-    .dish-visual-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .dish-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 8px;
-    }
-
     .qty-control {
       display: inline-flex;
       align-items: center;
@@ -629,48 +590,6 @@
     .qty-plus {
       background: var(--glass-btn-bg);
       color: var(--accent-champagne);
-    }
-
-    .floating-cart {
-      position: fixed;
-      bottom: 14px;
-      left: 12px;
-      right: 12px;
-      max-width: 780px;
-      margin: 0 auto;
-      z-index: 45;
-      padding: 12px 16px;
-      border-radius: 24px;
-      background: rgba(15, 15, 21, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      box-shadow: 0 24px 54px rgba(0, 0, 1, 0.94), inset 0 1px 14px rgba(244, 235, 208, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transform: translateY(130%);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.35s ease, opacity 0.3s ease;
-    }
-
-    .floating-cart.visible {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .cart-count-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: var(--glass-btn-bg);
-      color: var(--accent-champagne);
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .modal-overlay {
@@ -768,8 +687,8 @@
     }
 
     .image-preview-thumb {
-      width: 60px;
-      height: 60px;
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
       object-fit: cover;
       background: #0d0d12;
@@ -806,11 +725,10 @@
   <div class="full-page-glass-veil"></div>
 
   <div class="sole-banner-wrapper">
-    <!-- بانر واحد يعرض صوراً عن خدماتنا وفقرات ما نقدمه، وكل شيء آخر مخفي حتى الكود السري -->
     <section class="sole-service-banner" onmouseenter="pauseServiceBanner(true)" onmouseleave="pauseServiceBanner(false)">
       <div class="banner-top-row">
         <div class="glass-pill" style="padding: 6px 15px; font-size: 0.78rem; font-weight: 800; color: var(--accent-champagne);">
-          ♛ <span id="brandBadgeName" class="gold-gradient-text" dir="ltr">FAROUK LUXURY</span> • خدماتنا وما نقدمه
+          ♛ <span id="brandBadgeName" class="gold-gradient-text" dir="ltr">FAROUK LUXURY</span> • <span id="topModeBadgeLabel">خدماتنا وما نقدمه</span>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
@@ -826,12 +744,13 @@
         </div>
       </div>
 
-      <div id="publicBannerBody">
+      <!-- بانر خدماتنا وما نقدمه: يظهر في الواجهة العامة ويُخفى في رابط الزبون -->
+      <div id="publicServicesBannerBlock">
         <div class="banner-heading-block">
-          <h1 id="mainBannerHeading" class="font-amiri banner-main-title gold-gradient-text">
+          <h1 class="font-amiri banner-main-title gold-gradient-text">
             خدماتنا وما نقدمه للعملاء والتجار
           </h1>
-          <p id="mainBannerLead" class="banner-lead-paragraph">
+          <p class="banner-lead-paragraph">
             نقدم حلولاً رقمية وتطبيقات واشتراكات ومتاجر إلكترونية وإدارة متكاملة بتجربة واضحة وسريعة تخدم العملاء وأصحاب المشاريع.
           </p>
         </div>
@@ -869,34 +788,92 @@
         </div>
       </div>
 
+      <!-- رسالة التوقف أو الحظر -->
       <div id="suspendedBannerView" class="suspended-box">
         <h2 class="font-amiri" style="margin: 0 0 8px; font-size: 1.6rem; color: var(--accent-champagne);">
-          الواجهة متوقفة مؤقتاً
+          الحساب أو الرابط متوقف حالياً
         </h2>
         <p style="margin: 0 0 16px; font-size: 0.86rem; color: var(--text-muted);">
-          تم إيقاف العرض مؤقتاً ويمكن التواصل عبر واتساب.
+          يرجى مراجعة حالة الصلاحية أو التواصل مع الإدارة.
         </p>
         <a id="suspendedWaLink" href="https://wa.me/212630473498" target="_blank" rel="noopener noreferrer" class="royal-glass-btn" style="display: inline-block; padding: 10px 22px; text-decoration: none; font-size: 0.84rem;">
           تواصل عبر واتساب +212630473498
         </a>
       </div>
 
-      <!-- كل الميزات السابقة مخفية بالكامل حتى إدخال الكود السري Farou.2026 -->
-      <div id="hiddenAdminDrawer">
-        <section class="glass-surface admin-panel">
+      <!-- لوحة الزبون في رابطه (?client=...) : المبيعات + التفعيلات والاشتراكات + استخراج الفاتورة + سجل زبنائه فقط (خدماتنا مخفية عنه) -->
+      <div id="clientDashboardSection">
+        <section class="glass-surface admin-panel" style="margin-bottom: 0;">
           <div class="admin-header-bar">
             <div>
               <div class="gold-gradient-text" style="font-size: 0.75rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
-                FAROUK LUXURY DASHBOARD • <span id="dashActiveShopBadge">FAROUK LUXURY TECH</span>
+                CLIENT DASHBOARD • <span id="clientDashShopName">CLIENT SHOP</span>
+              </div>
+              <h2 style="margin: 2px 0 0; font-size: 1.2rem; font-weight: 800;">
+                إدارة حسابك: المبيعات، التفعيلات والاشتراكات، الفواتير، وسجل زبنائك
+              </h2>
+            </div>
+          </div>
+
+          <div class="admin-cards-grid">
+            <div class="admin-action-card" onclick="openModal('electronicsCatalogModal')">
+              <div>
+                <div class="admin-card-icon">🛒</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">المبيعات وتعديل الكمية</div>
+                <div id="clientDashSalesMeta" class="admin-card-meta">تسجيل بيع وخصم أو تعديل الكمية</div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">إتمام عملية بيع وتحديث المخزون والكميات.</div>
+            </div>
+
+            <div class="admin-action-card" onclick="openModal('activationsModal')">
+              <div>
+                <div class="admin-card-icon">⚡</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">التفعيلات والاشتراكات</div>
+                <div id="clientDashActMeta" class="admin-card-meta">0 اشتراكات وتفعيلات</div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">إضافة ومتابعة تفعيلات واشتراكات زبنائك.</div>
+            </div>
+
+            <div class="admin-action-card" onclick="openModal('invoiceGeneratorModal')">
+              <div>
+                <div class="admin-card-icon">🧾</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">استخراج الفاتورة</div>
+                <div id="clientDashInvMeta" class="admin-card-meta">0 فواتير صادرة</div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">إصدار فاتورة جديدة وطباعة أو نسخ سجل الفواتير.</div>
+            </div>
+
+            <div class="admin-action-card" onclick="openModal('customersLogModal')">
+              <div>
+                <div class="admin-card-icon">👤</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">سجل زبنائك</div>
+                <div id="clientDashCustMeta" class="admin-card-meta">0 زبائن مسجلين</div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">تسجيل بيانات زبنائك والبحث في سجلهم.</div>
+            </div>
+          </div>
+
+          <h3 style="margin: 14px 0 6px; font-size: 0.96rem; font-weight: 800;">سجل الفواتير والمبيعات الأخيرة</h3>
+          <div id="clientInlineInvoicesList" class="admin-items-list"></div>
+        </section>
+      </div>
+
+      <!-- لوحة الأدمن الكاملة: مخفية حتى إدخال الكود السري Farou.2026 -->
+      <div id="hiddenAdminDrawer">
+        <section class="glass-surface admin-panel" style="margin-bottom: 0;">
+          <div class="admin-header-bar">
+            <div>
+              <div class="gold-gradient-text" style="font-size: 0.75rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
+                OWNER MASTER ADMIN • <span id="dashActiveShopBadge">FAROUK LUXURY TECH</span>
               </div>
               <h2 style="margin: 2px 0 0; font-size: 1.15rem; font-weight: 800;">
-                لوحة العمل: التفعيل، البيع وتعديل الكمية، الفواتير، والزبائن
+                التحكم الكامل للأدمن: المتاجر، روابط الزبائن، الحظر، الخدمات، والمبيعات
               </h2>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
               <button type="button" class="soft-glass-btn" style="padding: 8px 14px; font-size: 0.78rem;" onclick="createNewShopProfile()">
-                + متجر أو كشك جديد
+                + متجر أو زبون جديد
               </button>
               <button type="button" class="soft-glass-btn" style="padding: 8px 14px; font-size: 0.78rem;" onclick="lockSecretGate()">
                 قفل وإخفاء 🔒
@@ -906,34 +883,61 @@
 
           <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
             <select id="shopSelectorDropdown" class="glass-input" style="flex: 1; min-width: 210px; padding: 10px 14px; font-size: 0.82rem;" onchange="switchActiveShop(this.value)"></select>
-            <input type="text" id="liveRestaurantInput" class="glass-input" style="flex: 1; min-width: 190px; padding: 10px 14px; font-size: 0.82rem;" placeholder="اسم المتجر..." oninput="updateLiveRestaurantName(this.value)" />
+            <input type="text" id="liveRestaurantInput" class="glass-input" style="flex: 1; min-width: 190px; padding: 10px 14px; font-size: 0.82rem;" placeholder="اسم المتجر أو الزبون..." oninput="updateLiveRestaurantName(this.value)" />
             <input type="text" id="liveWhatsappInput" class="glass-input" dir="ltr" style="min-width: 160px; padding: 10px 14px; font-size: 0.82rem;" placeholder="+212630473498" oninput="updateWhatsAppNumber(this.value)" />
           </div>
 
-          <div class="admin-cards-grid">
-            <div class="admin-action-card" onclick="openModal('activationsModal')">
+          <div class="admin-cards-grid admin-full-grid">
+            <div class="admin-action-card" onclick="openModal('shareLinkModal')">
               <div>
-                <div class="admin-card-icon">⚡</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">تفعيل التطبيقات والاشتراكات</div>
-                <div id="dashActivationsMeta" class="admin-card-meta">0 اشتراكات وتفعيلات مسجلة</div>
+                <div class="admin-card-icon">⛓</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">رابط الزبون والكود الرسمي</div>
+                <div id="cardShopIdSummary" class="admin-card-meta" dir="ltr">?client=royal-tech</div>
               </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">تسجيل وتفعيل اشتراكات العملاء ومعرف الأجهزة والمدة.</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">نسخ رابط الزبون المباشر وتصدير OFFICIAL_SHOPS_CODE.</div>
+            </div>
+
+            <div class="admin-action-card" onclick="openModal('licenseLockModal')">
+              <div>
+                <div class="admin-card-icon">🔒</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">الصلاحية والحظر</div>
+                <div id="cardLockSummary" class="admin-card-meta">نشط • بدون تاريخ انتهاء</div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">تحديد موعد انتهاء الصلاحية أو حظر/فك حظر الزبون.</div>
+            </div>
+
+            <div class="admin-action-card" onclick="openServiceEditorModal(-1)">
+              <div>
+                <div class="admin-card-icon">✦</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">إدارة شرائح الخدمات</div>
+                <div id="adminSlidesCountMeta" class="admin-card-meta">4 شرائح خدمات معروضة</div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">إضافة أو تعديل صور وفقرات خدماتنا في البانر الرئيسي.</div>
             </div>
 
             <div class="admin-action-card" onclick="openModal('electronicsCatalogModal')">
               <div>
                 <div class="admin-card-icon">🛒</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">البيع وتعديل الكمية</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">المبيعات وتعديل الكمية</div>
                 <div id="dashElectronicsMeta" class="admin-card-meta">إتمام البيع وتعديل الكمية مباشرة</div>
               </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">إتمام عملية بيع مع خصم الكمية أو تعديلها يدوياً.</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">تسجيل بيع وتعديل كميات الأصناف.</div>
+            </div>
+
+            <div class="admin-action-card" onclick="openModal('activationsModal')">
+              <div>
+                <div class="admin-card-icon">⚡</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">التفعيلات والاشتراكات</div>
+                <div id="dashActivationsMeta" class="admin-card-meta">0 اشتراكات وتفعيلات مسجلة</div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">تسجيل وتفعيل اشتراكات العملاء.</div>
             </div>
 
             <div class="admin-action-card" onclick="openModal('invoiceGeneratorModal')">
               <div>
                 <div class="admin-card-icon">🧾</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">استخراج فاتورة وسجل المبيعات</div>
-                <div id="dashInvoicesMeta" class="admin-card-meta">0 فواتير صادرة لهذا المتجر</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">استخراج الفاتورة وسجل المبيعات</div>
+                <div id="dashInvoicesMeta" class="admin-card-meta">0 فواتير صادرة</div>
               </div>
               <div style="font-size: 0.75rem; color: var(--text-muted);">إصدار فاتورة ونسخ أو طباعة الفواتير.</div>
             </div>
@@ -941,53 +945,26 @@
             <div class="admin-action-card" onclick="openModal('customersLogModal')">
               <div>
                 <div class="admin-card-icon">👤</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">سجل الزبائن وتسجيل عميل</div>
-                <div id="dashCustomersMeta" class="admin-card-meta">0 زبائن مسجلين في السجل</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">سجل الزبائن</div>
+                <div id="dashCustomersMeta" class="admin-card-meta">0 زبائن مسجلين</div>
               </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">حفظ بيانات الزبائن والبحث في السجل.</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">إدارة سجل الزبائن والبحث فيه.</div>
             </div>
 
             <div class="admin-action-card" onclick="openNewDishModal()">
               <div>
                 <div class="admin-card-icon">+</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">إضافة تطبيق أو جهاز أو منتج</div>
+                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">إضافة صنف أو باقة</div>
                 <div id="cardActiveShopTarget" class="admin-card-meta">المتجر الحالي: FAROUK LUXURY TECH</div>
               </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">إضافة صنف جديد مع صورة وسعر وكمية.</div>
-            </div>
-
-            <div class="admin-action-card" onclick="openServiceEditorModal(-1)">
-              <div>
-                <div class="admin-card-icon">✦</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">إضافة شريحة خدمة للبانر</div>
-                <div id="adminSlidesCountMeta" class="admin-card-meta">4 شرائح خدمات معروضة</div>
-              </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">إضافة أو تعديل صور وفقرات الخدمات في البانر.</div>
-            </div>
-
-            <div class="admin-action-card" onclick="openModal('licenseLockModal')">
-              <div>
-                <div class="admin-card-icon">🔒</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">الصلاحية وتاريخ الدفع</div>
-                <div id="cardLockSummary" class="admin-card-meta">نشط • بدون تاريخ انتهاء</div>
-              </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">تحديد موعد انتهاء الصلاحية أو حالة الحظر.</div>
-            </div>
-
-            <div class="admin-action-card" onclick="openModal('shareLinkModal')">
-              <div>
-                <div class="admin-card-icon">⛓</div>
-                <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">رابط المتجر والكود الرسمي</div>
-                <div id="cardShopIdSummary" class="admin-card-meta" dir="ltr">shop=royal-tech</div>
-              </div>
-              <div style="font-size: 0.75rem; color: var(--text-muted);">نسخ الرابط وتصدير كتلة OFFICIAL_SHOPS_CODE.</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">إضافة صنف جديد للمتجر المحدد.</div>
             </div>
 
             <div class="admin-action-card" onclick="openModal('backupModal')">
               <div>
                 <div class="admin-card-icon">⤓</div>
                 <div style="font-weight: 800; font-size: 0.94rem; margin-top: 10px;">النسخ الاحتياطي والبيانات</div>
-                <div id="cardDishCountSummary" class="admin-card-meta">5 منتجات وتطبيقات مسجلة</div>
+                <div id="cardDishCountSummary" class="admin-card-meta">3 أصناف مسجلة</div>
               </div>
               <div style="font-size: 0.75rem; color: var(--text-muted);">تصدير JSON، استيراد ملف، أو استعادة الافتراضي.</div>
             </div>
@@ -997,13 +974,13 @@
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
               <div>
                 <div style="font-weight: 800; font-size: 0.92rem;">
-                  تحكم سريع بالاسم في <span dir="ltr" class="gold-gradient-text">OFFICIAL_SHOPS_CODE</span>
+                  تحكم سريع بالاسم في <span dir="ltr" class="gold-gradient-text">OFFICIAL_SHOPS_CODE</span> وروابط الزبائن
                 </div>
                 <div style="font-size: 0.75rem; color: var(--text-muted);">
-                  ابحث باسم المتجر أو الكشك للحظر الفوري أو إدارة أصنافه.
+                  ابحث باسم المتجر أو الزبون للحظر الفوري أو نسخ رابط الزبون المباشر.
                 </div>
               </div>
-              <input type="text" id="officialShopBanSearchInput" class="glass-input" style="padding: 9px 14px; font-size: 0.8rem; min-width: 220px;" placeholder="ابحث باسم المتجر أو الكشك..." oninput="handleOfficialShopBanSearch(this.value)" />
+              <input type="text" id="officialShopBanSearchInput" class="glass-input" style="padding: 9px 14px; font-size: 0.8rem; min-width: 220px;" placeholder="ابحث باسم المتجر أو الزبون..." oninput="handleOfficialShopBanSearch(this.value)" />
             </div>
             <div id="officialShopBanResults" class="official-ban-results"></div>
           </div>
@@ -1015,26 +992,9 @@
             أصناف المتجر المحدد • <span id="adminDishesShopName" class="gold-gradient-text">FAROUK LUXURY TECH</span>
           </h3>
           <div id="adminDishesList" class="admin-items-list"></div>
-
-          <h3 style="margin: 22px 0 8px; font-size: 0.98rem; font-weight: 800;">قائمة الطلب والشراء السريع</h3>
-          <div id="secretShopItemsGrid" class="client-full-grid"></div>
         </section>
       </div>
     </section>
-  </div>
-
-  <!-- سلة الطلبات العائمة (تظهر عند إضافة أصناف) -->
-  <div id="floatingCartBar" class="floating-cart">
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <div id="cartBadgeCount" class="cart-count-badge">0</div>
-      <div>
-        <div style="font-size: 0.72rem; color: var(--text-muted);">الإجمالي</div>
-        <div id="cartBarTotal" class="gold-gradient-text" style="font-size: 1rem; font-weight: 900;">0 MAD</div>
-      </div>
-    </div>
-    <button type="button" class="royal-glass-btn" style="padding: 10px 18px; font-size: 0.84rem;" onclick="openOrderModal()">
-      إتمام الطلب عبر واتساب ♛
-    </button>
   </div>
 
   <!-- نافذة الكود السري Farou.2026 -->
@@ -1086,11 +1046,11 @@
     </div>
   </div>
 
-  <!-- نافذة تفعيل التطبيقات والاشتراكات -->
+  <!-- نافذة التفعيلات والاشتراكات -->
   <div id="activationsModal" class="modal-overlay" onclick="handleBackdropClose(event, 'activationsModal')">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">تفعيل التطبيقات والاشتراكات</h3>
+        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">التفعيلات والاشتراكات</h3>
         <button type="button" class="close-circle" onclick="closeModal('activationsModal')">✕</button>
       </div>
       <form onsubmit="addShopActivation(event)" style="margin-bottom: 14px;">
@@ -1100,8 +1060,8 @@
             <input type="text" id="actAppName" class="glass-input field-control" required placeholder="اشتراك VIP 12 شهر" />
           </div>
           <div>
-            <label class="field-label" for="actClientName">اسم العميل أو التاجر *</label>
-            <input type="text" id="actClientName" class="glass-input field-control" required placeholder="اسم العميل..." />
+            <label class="field-label" for="actClientName">اسم الزبون أو العميل *</label>
+            <input type="text" id="actClientName" class="glass-input field-control" required placeholder="اسم الزبون..." />
           </div>
         </div>
         <div class="admin-form-grid two-col" style="margin-bottom: 12px;">
@@ -1126,11 +1086,11 @@
     </div>
   </div>
 
-  <!-- نافذة البيع وتعديل الكمية -->
+  <!-- نافذة المبيعات وتعديل الكمية -->
   <div id="electronicsCatalogModal" class="modal-overlay" onclick="handleBackdropClose(event, 'electronicsCatalogModal')">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">البيع وتعديل الكمية</h3>
+        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">المبيعات وتعديل الكمية</h3>
         <button type="button" class="close-circle" onclick="closeModal('electronicsCatalogModal')">✕</button>
       </div>
       <form onsubmit="recordQuickSaleAndDeductStock(event)" style="margin-bottom: 14px;">
@@ -1170,11 +1130,11 @@
       <form onsubmit="generateLuxuryInvoice(event)" style="margin-bottom: 14px;">
         <div class="admin-form-grid two-col" style="margin-bottom: 10px;">
           <div>
-            <label class="field-label" for="invCustomerName">اسم العميل *</label>
+            <label class="field-label" for="invCustomerName">اسم الزبون *</label>
             <input type="text" id="invCustomerName" class="glass-input field-control" required />
           </div>
           <div>
-            <label class="field-label" for="invItemTitle">الصنف *</label>
+            <label class="field-label" for="invItemTitle">الصنف أو الخدمة *</label>
             <input type="text" id="invItemTitle" class="glass-input field-control" required />
           </div>
         </div>
@@ -1291,7 +1251,7 @@
   <div id="licenseLockModal" class="modal-overlay" onclick="handleBackdropClose(event, 'licenseLockModal')">
     <div class="modal-sheet" style="max-width: 450px;">
       <div class="modal-header">
-        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">الصلاحية وتاريخ الدفع</h3>
+        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">الصلاحية والحظر</h3>
         <button type="button" class="close-circle" onclick="closeModal('licenseLockModal')">✕</button>
       </div>
       <div style="margin-bottom: 12px;">
@@ -1304,14 +1264,14 @@
     </div>
   </div>
 
-  <!-- نافذة الرابط والكود الرسمي -->
+  <!-- نافذة رابط الزبون والكود الرسمي -->
   <div id="shareLinkModal" class="modal-overlay" onclick="handleBackdropClose(event, 'shareLinkModal')">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">رابط المتجر والكود الرسمي</h3>
+        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">رابط الزبون والكود الرسمي</h3>
         <button type="button" class="close-circle" onclick="closeModal('shareLinkModal')">✕</button>
       </div>
-      <label class="field-label" for="clientShareLinkOutput">رابط المشاركة</label>
+      <label class="field-label" for="clientShareLinkOutput">رابط الزبون (يفتح لوحته فقط بدون خدماتنا)</label>
       <div style="display: flex; gap: 8px; margin-bottom: 12px;">
         <input type="text" id="clientShareLinkOutput" class="glass-input field-control" dir="ltr" readonly />
         <button type="button" class="royal-glass-btn" style="padding: 10px 14px; font-size: 0.78rem;" onclick="copyClientShareLink()">نسخ</button>
@@ -1340,35 +1300,11 @@
     </div>
   </div>
 
-  <!-- نافذة إرسال الطلب عبر واتساب -->
-  <div id="orderModalOverlay" class="modal-overlay" onclick="handleBackdropClose(event, 'orderModalOverlay')">
-    <div class="modal-sheet" style="max-width: 500px;">
-      <div class="modal-header">
-        <h3 style="margin: 0; font-size: 1rem; font-weight: 800;">إرسال الطلب عبر واتساب</h3>
-        <button type="button" class="close-circle" onclick="closeModal('orderModalOverlay')">✕</button>
-      </div>
-      <div id="modalCartItems" class="modal-items-list"></div>
-      <div style="margin-bottom: 10px;">
-        <label class="field-label" for="tableNumber">معرف الجهاز أو الكود</label>
-        <input type="text" id="tableNumber" class="glass-input field-control" placeholder="مثال: MAC / ID / رقم الطلب" />
-      </div>
-      <div style="margin-bottom: 14px;">
-        <label class="field-label" for="deliveryNotes">ملاحظات</label>
-        <input type="text" id="deliveryNotes" class="glass-input field-control" placeholder="مدة الاشتراك أو تفاصيل إضافية..." />
-      </div>
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 10px 14px; border-radius: 14px; background: rgba(212,175,55,0.09);">
-        <span style="font-size: 0.82rem; color: var(--text-muted);">المجموع النهائي</span>
-        <span id="modalTotalValue" class="gold-gradient-text" style="font-size: 1.15rem; font-weight: 900;">0 MAD</span>
-      </div>
-      <button type="button" class="royal-glass-btn" style="width: 100%; padding: 12px 16px; font-size: 0.88rem;" onclick="sendOrderToWhatsApp()">إرسال الطلب الآن على واتساب ♛</button>
-    </div>
-  </div>
-
   <div id="toastMsg" class="toast-msg"></div>
 
   <script>
     const SECRET_CODE_KEY = 'Farou.2026';
-    const STORAGE_KEY = 'FAROUK_LUXURY_COMPLETE_V1';
+    const STORAGE_KEY = 'FAROUK_LUXURY_CLIENT_PORTAL_V1';
     const ADMIN_OWNER_PHONE = '212630473498';
 
     const CURRENCY_CONFIG = {
@@ -1412,7 +1348,7 @@
         category: 'تطبيقات واشتراكات',
         priceMAD: 220,
         stockQty: 50,
-        descAr: 'اشتراك سنوي كامل لتطبيق المشاهدة بدقة عالية ودعم الأجهزة المتعددة.',
+        descAr: 'اشتراك سنوي كامل لتطبيق المشاهدة بدقة عالية.',
         image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80'
       },
       {
@@ -1422,7 +1358,7 @@
         category: 'هواتف وأجهزة ذكية',
         priceMAD: 3890,
         stockQty: 8,
-        descAr: 'شاشة عالية السطوع ومعالج سريع وأداء مستقر.',
+        descAr: 'أداء سريع واستقرار عالٍ.',
         image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80'
       },
       {
@@ -1432,7 +1368,7 @@
         category: 'أجهزة بث وتلفاز',
         priceMAD: 640,
         stockQty: 14,
-        descAr: 'جهاز بث منزلي ذكي بدقة 4K وتشغيل سلس.',
+        descAr: 'جهاز بث منزلي ذكي بدقة 4K.',
         image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80'
       }
     ];
@@ -1441,7 +1377,6 @@
       'royal-tech': {
         id: 'royal-tech',
         title: 'FAROUK LUXURY TECH',
-        header: '',
         whatsapp: '212630473498',
         expiresAt: '',
         suspended: false,
@@ -1460,14 +1395,14 @@
       shops: JSON.parse(JSON.stringify(OFFICIAL_SHOPS_CODE))
     };
 
+    let isClientLinkMode = false;
+    let isSecretUnlocked = false;
     let serviceIndex = 0;
     let serviceTimer = null;
     let servicePaused = false;
-    let isSecretUnlocked = false;
     let officialShopBanQuery = '';
     let draftSlideImage = '';
     let draftDishImage = '';
-    let cart = {};
     let lastInvoiceText = '';
     let toastTimer = null;
 
@@ -1496,18 +1431,14 @@
       state.currency = code;
       document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.curr === code));
       persistAll();
-      renderSecretShopGrid();
       renderElectronicsList();
       renderInvoicesHistory();
       renderAdminDishesList();
-      syncCartUI();
       showToast(`العملة: ${code}`);
     }
 
     function getCurrentShop() {
-      if (!state.shops[state.activeShopId]) {
-        state.activeShopId = 'royal-tech';
-      }
+      if (!state.shops[state.activeShopId]) state.activeShopId = 'royal-tech';
       const s = state.shops[state.activeShopId];
       if (!Array.isArray(s.items)) s.items = [];
       if (!Array.isArray(s.activations)) s.activations = [];
@@ -1519,9 +1450,7 @@
     function isShopLocked(shop) {
       if (!shop) return false;
       if (shop.suspended) return true;
-      if (shop.expiresAt && /^\d{4}-\d{2}-\d{2}$/.test(shop.expiresAt) && getTodayDateString() > shop.expiresAt) {
-        return true;
-      }
+      if (shop.expiresAt && /^\d{4}-\d{2}-\d{2}$/.test(shop.expiresAt) && getTodayDateString() > shop.expiresAt) return true;
       return false;
     }
 
@@ -1534,12 +1463,8 @@
             if (parsed.brandName) state.brandName = parsed.brandName;
             if (parsed.currency && CURRENCY_CONFIG[parsed.currency]) state.currency = parsed.currency;
             if (Array.isArray(parsed.slides) && parsed.slides.length > 0) state.slides = parsed.slides;
-            if (parsed.shops && typeof parsed.shops === 'object') {
-              state.shops = { ...OFFICIAL_SHOPS_CODE, ...parsed.shops };
-            }
-            if (parsed.activeShopId && state.shops[parsed.activeShopId]) {
-              state.activeShopId = parsed.activeShopId;
-            }
+            if (parsed.shops && typeof parsed.shops === 'object') state.shops = { ...OFFICIAL_SHOPS_CODE, ...parsed.shops };
+            if (parsed.activeShopId && state.shops[parsed.activeShopId]) state.activeShopId = parsed.activeShopId;
           }
         }
       } catch (_) {}
@@ -1551,34 +1476,51 @@
       } catch (_) {}
       const cur = getCurrentShop();
       OFFICIAL_SHOPS_CODE[cur.id] = JSON.parse(JSON.stringify(cur));
-      updateAllAdminSummaries();
+      updateAllSummaries();
       updateShareAndCodeModal();
     }
 
-    function applyLockAndBannerState() {
+    function applyVisibilityLayout() {
       const shop = getCurrentShop();
       const locked = isShopLocked(shop);
-      const pubBody = document.getElementById('publicBannerBody');
-      const suspView = document.getElementById('suspendedBannerView');
+      const servicesBanner = document.getElementById('publicServicesBannerBlock');
+      const suspendedBox = document.getElementById('suspendedBannerView');
+      const clientDash = document.getElementById('clientDashboardSection');
+      const topBadge = document.getElementById('topModeBadgeLabel');
       const waLink = document.getElementById('suspendedWaLink');
       const waDigits = (shop.whatsapp || ADMIN_OWNER_PHONE).replace(/\D/g, '') || ADMIN_OWNER_PHONE;
 
+      document.getElementById('brandBadgeName').textContent = state.brandName || 'FAROUK LUXURY';
       if (waLink) waLink.href = `https://wa.me/${waDigits}`;
-      if (pubBody) pubBody.style.display = locked ? 'none' : 'block';
-      if (suspView) suspView.style.display = locked ? 'block' : 'none';
 
       if (locked) {
+        if (servicesBanner) servicesBanner.style.display = 'none';
+        if (clientDash) clientDash.style.display = 'none';
+        if (suspendedBox) suspendedBox.style.display = 'block';
+        if (topBadge) topBadge.textContent = shop.title || 'متوقف';
         if (serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
-        cart = {};
-        syncCartUI();
+        return;
+      }
+
+      if (suspendedBox) suspendedBox.style.display = 'none';
+
+      // في رابط الزبون: خدماتنا مخفية عنه، وتظهر لوحته (المبيعات + التفعيلات والاشتراكات + استخراج الفاتورة + سجل زبنائه) فقط
+      if (isClientLinkMode && !isSecretUnlocked) {
+        if (servicesBanner) servicesBanner.style.display = 'none';
+        if (clientDash) clientDash.style.display = 'block';
+        if (topBadge) topBadge.textContent = shop.title || 'إدارة الزبون';
+        if (serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
       } else {
+        if (servicesBanner) servicesBanner.style.display = 'block';
+        if (clientDash) clientDash.style.display = 'none';
+        if (topBadge) topBadge.textContent = 'خدماتنا وما نقدمه';
         startServiceBannerTimer();
       }
     }
 
     function renderServiceBanner() {
-      applyLockAndBannerState();
-      if (isShopLocked(getCurrentShop())) return;
+      applyVisibilityLayout();
+      if (isShopLocked(getCurrentShop()) || (isClientLinkMode && !isSecretUnlocked)) return;
 
       const slides = state.slides || [];
       if (!slides.length) return;
@@ -1586,7 +1528,6 @@
       if (serviceIndex < 0) serviceIndex = slides.length - 1;
 
       const item = slides[serviceIndex];
-      document.getElementById('brandBadgeName').textContent = state.brandName || 'FAROUK LUXURY';
       const img = document.getElementById('serviceBannerImg');
       if (img) {
         img.src = item.image || DEFAULT_SERVICE_SLIDES[0].image;
@@ -1602,60 +1543,35 @@
       `).join('');
     }
 
-    function selectServiceSlide(i) {
-      serviceIndex = i;
-      renderServiceBanner();
-    }
-
+    function selectServiceSlide(i) { serviceIndex = i; renderServiceBanner(); }
     function stepServiceBanner(delta) {
       const len = (state.slides || []).length;
-      if (!len) return;
-      serviceIndex = (serviceIndex + delta + len) % len;
-      renderServiceBanner();
+      if (len) { serviceIndex = (serviceIndex + delta + len) % len; renderServiceBanner(); }
     }
-
     function pauseServiceBanner(paused) {
       servicePaused = paused;
-      if (paused && serviceTimer) {
-        clearInterval(serviceTimer);
-        serviceTimer = null;
-      } else if (!paused) {
-        startServiceBannerTimer();
-      }
+      if (paused && serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
+      else if (!paused) startServiceBannerTimer();
     }
-
     function startServiceBannerTimer() {
       if (serviceTimer) clearInterval(serviceTimer);
-      if (isShopLocked(getCurrentShop())) return;
+      if (isShopLocked(getCurrentShop()) || (isClientLinkMode && !isSecretUnlocked)) return;
       serviceTimer = setInterval(() => {
-        if (!servicePaused && !document.hidden && !isShopLocked(getCurrentShop())) {
+        if (!servicePaused && !document.hidden && !isShopLocked(getCurrentShop()) && !(isClientLinkMode && !isSecretUnlocked)) {
           const len = (state.slides || []).length;
-          if (len > 1) {
-            serviceIndex = (serviceIndex + 1) % len;
-            renderServiceBanner();
-          }
+          if (len > 1) { serviceIndex = (serviceIndex + 1) % len; renderServiceBanner(); }
         }
       }, 4200);
     }
 
-    function openModal(id) {
-      const m = document.getElementById(id);
-      if (m) m.classList.add('open');
-    }
-
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      if (m) m.classList.remove('open');
-    }
-
-    function handleBackdropClose(e, id) {
-      if (e.target && e.target.id === id) closeModal(id);
-    }
+    function openModal(id) { const m = document.getElementById(id); if (m) m.classList.add('open'); }
+    function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('open'); }
+    function handleBackdropClose(e, id) { if (e.target && e.target.id === id) closeModal(id); }
 
     function openSecretGate() {
       if (isSecretUnlocked) {
         document.getElementById('hiddenAdminDrawer').style.display = 'block';
-        refreshAdminViews();
+        refreshAllPanels();
         return;
       }
       document.getElementById('secretCodeError').style.display = 'none';
@@ -1667,14 +1583,15 @@
 
     function submitSecretGate(e) {
       e.preventDefault();
-      const val = document.getElementById('secretCodeField').value.trim();
-      if (val === SECRET_CODE_KEY) {
+      if (document.getElementById('secretCodeField').value.trim() === SECRET_CODE_KEY) {
         isSecretUnlocked = true;
         document.getElementById('secretCodeError').style.display = 'none';
         closeModal('secretGateModal');
         document.getElementById('hiddenAdminDrawer').style.display = 'block';
-        refreshAdminViews();
-        showToast('تم فتح الإدارة وجميع الميزات');
+        applyVisibilityLayout();
+        renderServiceBanner();
+        refreshAllPanels();
+        showToast('تم فتح تحكم الأدمن الكامل');
       } else {
         document.getElementById('secretCodeError').style.display = 'block';
       }
@@ -1683,108 +1600,111 @@
     function lockSecretGate() {
       isSecretUnlocked = false;
       document.getElementById('hiddenAdminDrawer').style.display = 'none';
-      showToast('تم إخفاء وقفل الإدارة');
+      applyVisibilityLayout();
+      renderServiceBanner();
+      refreshAllPanels();
+      showToast('تم إخفاء وقفل لوحة الأدمن');
     }
 
-    function refreshAdminViews() {
-      if (!isSecretUnlocked) return;
+    function refreshAllPanels() {
       const shop = getCurrentShop();
-      document.getElementById('shopSelectorDropdown').innerHTML = Object.values(state.shops).map(s => `
-        <option value="${s.id}" ${s.id === shop.id ? 'selected' : ''}>${s.title} (${s.id})</option>
-      `).join('');
-      document.getElementById('liveRestaurantInput').value = shop.title || '';
-      document.getElementById('liveWhatsappInput').value = shop.whatsapp ? '+' + shop.whatsapp : '';
-      updateAllAdminSummaries();
-      renderOfficialShopBanList();
-      renderAdminServicesList();
-      renderAdminDishesList();
-      renderSecretShopGrid();
+      updateAllSummaries();
       renderActivationsList();
       populateSaleSelectDropdown();
       renderElectronicsList();
       renderInvoicesHistory();
       renderCustomersLog();
-      updateShareAndCodeModal();
+      renderClientInlineInvoices();
+
+      if (isSecretUnlocked) {
+        document.getElementById('shopSelectorDropdown').innerHTML = Object.values(state.shops).map(s => `
+          <option value="${s.id}" ${s.id === shop.id ? 'selected' : ''}>${s.title} (${s.id})</option>
+        `).join('');
+        document.getElementById('liveRestaurantInput').value = shop.title || '';
+        document.getElementById('liveWhatsappInput').value = shop.whatsapp ? '+' + shop.whatsapp : '';
+        renderOfficialShopBanList();
+        renderAdminServicesList();
+        renderAdminDishesList();
+        updateShareAndCodeModal();
+      }
     }
 
-    function updateAllAdminSummaries() {
+    function updateAllSummaries() {
       const shop = getCurrentShop();
+      const totalStock = shop.items.reduce((acc, it) => acc + (Number(it.stockQty) || 0), 0);
+
+      document.getElementById('clientDashShopName').textContent = shop.title;
+      document.getElementById('clientDashSalesMeta').textContent = `${shop.items.length} أصناف • الكمية: ${totalStock}`;
+      document.getElementById('clientDashActMeta').textContent = `${shop.activations.length} اشتراكات وتفعيلات`;
+      document.getElementById('clientDashInvMeta').textContent = `${shop.invoices.length} فواتير صادرة`;
+      document.getElementById('clientDashCustMeta').textContent = `${shop.customers.length} زبائن مسجلين`;
+
       document.getElementById('dashActiveShopBadge').textContent = shop.title;
       document.getElementById('cardActiveShopTarget').textContent = `المتجر الحالي: ${shop.title}`;
       document.getElementById('adminDishesShopName').textContent = shop.title;
       document.getElementById('dashActivationsMeta').textContent = `${shop.activations.length} اشتراكات وتفعيلات مسجلة`;
-      const totalStock = shop.items.reduce((acc, it) => acc + (Number(it.stockQty) || 0), 0);
       document.getElementById('dashElectronicsMeta').textContent = `${shop.items.length} أصناف • إجمالي الكمية: ${totalStock}`;
-      document.getElementById('dashInvoicesMeta').textContent = `${shop.invoices.length} فواتير صادرة لهذا المتجر`;
-      document.getElementById('dashCustomersMeta').textContent = `${shop.customers.length} زبائن مسجلين في السجل`;
+      document.getElementById('dashInvoicesMeta').textContent = `${shop.invoices.length} فواتير صادرة`;
+      document.getElementById('dashCustomersMeta').textContent = `${shop.customers.length} زبائن مسجلين`;
       document.getElementById('adminSlidesCountMeta').textContent = `${state.slides.length} شرائح خدمات معروضة`;
-      document.getElementById('cardDishCountSummary').textContent = `${shop.items.length} منتجات وتطبيقات مسجلة`;
-      document.getElementById('cardShopIdSummary').textContent = `shop=${shop.id}`;
+      document.getElementById('cardDishCountSummary').textContent = `${shop.items.length} أصناف مسجلة`;
+      document.getElementById('cardShopIdSummary').textContent = `?client=${shop.id}`;
 
       const lockSummary = document.getElementById('cardLockSummary');
       if (isShopLocked(shop)) {
-        lockSummary.textContent = shop.suspended ? 'محظور الآن' : `منتهي الصلاحية (${shop.expiresAt})`;
+        lockSummary.textContent = shop.suspended ? 'محظور الآن' : `منتهي (${shop.expiresAt})`;
       } else {
         lockSummary.textContent = shop.expiresAt ? `نشط حتى ${shop.expiresAt}` : 'نشط • بدون تاريخ انتهاء';
       }
       document.getElementById('shopExpiresAtInput').value = shop.expiresAt || '';
-      document.getElementById('shopSuspendedToggleBtn').textContent = shop.suspended ? 'فك الحظر عن المتجر' : 'حظر المتجر الآن';
+      document.getElementById('shopSuspendedToggleBtn').textContent = shop.suspended ? 'فك الحظر عن الزبون' : 'حظر الزبون الآن';
     }
 
     function createNewShopProfile() {
       if (!isSecretUnlocked) return;
-      const name = prompt('أدخل اسم المتجر أو الكشك الجديد:');
+      const name = prompt('أدخل اسم الزبون أو المتجر الجديد:');
       if (!name || !name.trim()) return;
       const cleanName = name.trim();
-      let id = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('shop-' + Date.now().toString(36));
+      let id = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('client-' + Date.now().toString(36));
       if (state.shops[id]) id = `${id}-${Math.floor(Math.random() * 90 + 10)}`;
 
       state.shops[id] = {
         id,
         title: cleanName,
-        header: '',
         whatsapp: ADMIN_OWNER_PHONE,
         expiresAt: '',
         suspended: false,
-        items: [],
+        items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
         activations: [],
         invoices: [],
         customers: []
       };
       state.activeShopId = id;
-      cart = {};
       persistAll();
-      renderServiceBanner();
-      refreshAdminViews();
-      syncCartUI();
-      showToast(`تم إنشاء ${cleanName}`);
+      refreshAllPanels();
+      showToast(`تم إنشاء حساب ${cleanName} وتوليد رابطه`);
     }
 
     function switchActiveShop(id) {
       if (!isSecretUnlocked || !state.shops[id]) return;
       state.activeShopId = id;
-      cart = {};
       persistAll();
-      renderServiceBanner();
-      refreshAdminViews();
-      syncCartUI();
+      refreshAllPanels();
       showToast(`تم التبديل إلى ${getCurrentShop().title}`);
     }
 
     function updateLiveRestaurantName(val) {
       if (!isSecretUnlocked) return;
-      const shop = getCurrentShop();
-      shop.title = val.trim() || 'FAROUK LUXURY TECH';
+      getCurrentShop().title = val.trim() || 'FAROUK LUXURY TECH';
       persistAll();
       renderOfficialShopBanList();
-      renderSecretShopGrid();
     }
 
     function updateWhatsAppNumber(val) {
       if (!isSecretUnlocked) return;
       getCurrentShop().whatsapp = val.replace(/\D/g, '') || ADMIN_OWNER_PHONE;
       persistAll();
-      renderServiceBanner();
+      applyVisibilityLayout();
     }
 
     function handleOfficialShopBanSearch(val) {
@@ -1798,8 +1718,24 @@
       s.suspended = !s.suspended;
       persistAll();
       renderOfficialShopBanList();
-      renderServiceBanner();
+      applyVisibilityLayout();
       showToast(s.suspended ? `تم حظر ${s.title}` : `تم فك الحظر عن ${s.title}`);
+    }
+
+    function buildClientUrl(shopId) {
+      const base = (window.location.origin && window.location.origin !== 'null')
+        ? `${window.location.origin}${window.location.pathname}`
+        : (window.location.href.split('?')[0] || 'https://example.github.io/');
+      const u = new URL(base, 'https://example.github.io/');
+      u.searchParams.set('client', shopId);
+      return u.toString();
+    }
+
+    function copySpecificClientLink(shopId) {
+      const link = buildClientUrl(shopId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast('تم نسخ رابط الزبون'));
+      }
     }
 
     function renderOfficialShopBanList() {
@@ -1819,13 +1755,14 @@
                 <span style="font-weight:800; font-size:0.88rem;">${s.title}</span>
                 <span class="${locked ? 'status-pill-banned' : 'status-pill-active'}">${locked ? 'محظور' : 'مفعّل'}</span>
               </div>
-              <div style="font-size:0.72rem; color:var(--text-muted);" dir="ltr">OFFICIAL_SHOPS_CODE["${s.id}"] • ${(s.items || []).length} items</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);" dir="ltr">?client=${s.id}</div>
             </div>
             <div class="official-shop-actions">
-              <button type="button" class="${s.suspended ? 'unban-direct-btn' : 'ban-direct-btn'}" style="padding:6px 11px; font-size:0.74rem;" onclick="toggleBanDirectInOfficialCode('${s.id}')">
+              <button type="button" class="soft-glass-btn" style="padding:6px 10px; font-size:0.73rem;" onclick="copySpecificClientLink('${s.id}')">نسخ الرابط</button>
+              <button type="button" class="${s.suspended ? 'unban-direct-btn' : 'ban-direct-btn'}" style="padding:6px 11px; font-size:0.73rem;" onclick="toggleBanDirectInOfficialCode('${s.id}')">
                 ${s.suspended ? 'فك الحظر' : 'حظر الآن'}
               </button>
-              <button type="button" class="soft-glass-btn" style="padding:6px 11px; font-size:0.74rem;" onclick="switchActiveShop('${s.id}')">تحديد</button>
+              <button type="button" class="soft-glass-btn" style="padding:6px 10px; font-size:0.73rem;" onclick="switchActiveShop('${s.id}')">تحديد</button>
             </div>
           </div>
         `;
@@ -1858,11 +1795,7 @@
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = ev => {
-        draftSlideImage = ev.target.result;
-        document.getElementById('slideImageUrlInput').value = '';
-        showToast('تم تحميل الصورة');
-      };
+      r.onload = ev => { draftSlideImage = ev.target.result; document.getElementById('slideImageUrlInput').value = ''; showToast('تم تحميل الصورة'); };
       r.readAsDataURL(f);
     }
 
@@ -1870,19 +1803,14 @@
       e.preventDefault();
       if (!isSecretUnlocked) return;
       const idx = parseInt(document.getElementById('editSlideIndex').value, 10);
-      const title = document.getElementById('slideTitleInput').value.trim();
-      const paragraph = document.getElementById('slideParagraphInput').value.trim();
-      const extraParagraph = document.getElementById('slideExtraInput').value.trim();
-      const urlVal = document.getElementById('slideImageUrlInput').value.trim();
-      const image = urlVal || draftSlideImage || DEFAULT_SERVICE_SLIDES[0].image;
-      const entry = { title, paragraph, extraParagraph, image };
-      if (idx >= 0 && state.slides[idx]) {
-        state.slides[idx] = entry;
-        serviceIndex = idx;
-      } else {
-        state.slides.unshift(entry);
-        serviceIndex = 0;
-      }
+      const entry = {
+        title: document.getElementById('slideTitleInput').value.trim(),
+        paragraph: document.getElementById('slideParagraphInput').value.trim(),
+        extraParagraph: document.getElementById('slideExtraInput').value.trim(),
+        image: document.getElementById('slideImageUrlInput').value.trim() || draftSlideImage || DEFAULT_SERVICE_SLIDES[0].image
+      };
+      if (idx >= 0 && state.slides[idx]) { state.slides[idx] = entry; serviceIndex = idx; }
+      else { state.slides.unshift(entry); serviceIndex = 0; }
       persistAll();
       renderServiceBanner();
       renderAdminServicesList();
@@ -1891,10 +1819,7 @@
     }
 
     function deleteServiceSlide(idx) {
-      if (!isSecretUnlocked || state.slides.length <= 1) {
-        showToast('يجب الإبقاء على شريحة واحدة على الأقل');
-        return;
-      }
+      if (!isSecretUnlocked || state.slides.length <= 1) { showToast('يجب الإبقاء على شريحة واحدة'); return; }
       state.slides.splice(idx, 1);
       if (serviceIndex >= state.slides.length) serviceIndex = 0;
       persistAll();
@@ -1963,11 +1888,7 @@
       const f = e.target.files && e.target.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = ev => {
-        draftDishImage = ev.target.result;
-        document.getElementById('dishImageUrl').value = '';
-        document.getElementById('dishImagePreview').src = draftDishImage;
-      };
+      r.onload = ev => { draftDishImage = ev.target.result; document.getElementById('dishImageUrl').value = ''; document.getElementById('dishImagePreview').src = draftDishImage; };
       r.readAsDataURL(f);
     }
 
@@ -1981,7 +1902,7 @@
       const priceMAD = Math.max(1, Number(document.getElementById('dishPriceMAD').value) || 100);
       const stockQty = Math.max(0, parseInt(document.getElementById('dishStockQty').value, 10) || 0);
       const category = document.getElementById('dishCategory').value;
-      const descAr = document.getElementById('dishDescAr').value.trim() || 'منتج أو خدمة رقمية عالية الجودة.';
+      const descAr = document.getElementById('dishDescAr').value.trim() || 'منتج أو خدمة رقمية.';
       const image = document.getElementById('dishImageUrl').value.trim() || draftDishImage || DEFAULT_ITEMS[0].image;
 
       if (editId) {
@@ -1992,7 +1913,6 @@
       }
       persistAll();
       renderAdminDishesList();
-      renderSecretShopGrid();
       populateSaleSelectDropdown();
       renderElectronicsList();
       closeModal('dishFormModal');
@@ -2003,13 +1923,10 @@
       if (!isSecretUnlocked) return;
       const shop = getCurrentShop();
       shop.items = shop.items.filter(it => it.id !== id);
-      delete cart[id];
       persistAll();
       renderAdminDishesList();
-      renderSecretShopGrid();
       populateSaleSelectDropdown();
       renderElectronicsList();
-      syncCartUI();
       showToast('تم حذف الصنف');
     }
 
@@ -2017,17 +1934,13 @@
       const container = document.getElementById('adminDishesList');
       if (!container || !isSecretUnlocked) return;
       const items = getCurrentShop().items || [];
-      if (!items.length) {
-        container.innerHTML = `<div style="padding:14px; color:var(--text-muted); font-size:0.82rem;">لا توجد أصناف مسجلة بعد.</div>`;
-        return;
-      }
-      container.innerHTML = items.map(it => `
+      container.innerHTML = items.length ? items.map(it => `
         <div class="admin-dish-row">
           <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
-            <img src="${it.image || DEFAULT_ITEMS[0].image}" alt="${it.nameAr}" class="image-preview-thumb" style="width:46px; height:46px;" />
+            <img src="${it.image || DEFAULT_ITEMS[0].image}" alt="${it.nameAr}" class="image-preview-thumb" style="width:44px; height:44px;" />
             <div style="min-width:0;">
               <div style="font-weight:800; font-size:0.86rem;">${it.nameAr}</div>
-              <div style="font-size:0.74rem; color:var(--accent-gold-bright);">${formatPrice(it.priceMAD)} • الكمية: ${it.stockQty} • ${it.category}</div>
+              <div style="font-size:0.74rem; color:var(--accent-gold-bright);">${formatPrice(it.priceMAD)} • الكمية: ${it.stockQty}</div>
             </div>
           </div>
           <div style="display:flex; gap:6px;">
@@ -2035,108 +1948,11 @@
             <button type="button" class="soft-glass-btn" style="padding:6px 12px; font-size:0.75rem; color:#f3b5b5;" onclick="deleteDishItem(${it.id})">حذف</button>
           </div>
         </div>
-      `).join('');
-    }
-
-    function renderSecretShopGrid() {
-      const grid = document.getElementById('secretShopItemsGrid');
-      if (!grid || !isSecretUnlocked) return;
-      const items = getCurrentShop().items || [];
-      grid.innerHTML = items.map(it => {
-        const qty = cart[it.id] || 0;
-        return `
-          <article class="glass-surface dish-card">
-            <div>
-              <div class="dish-visual-stage"><img src="${it.image || DEFAULT_ITEMS[0].image}" alt="${it.nameAr}" /></div>
-              <div style="font-weight:800; font-size:0.95rem; margin-bottom:4px;">${it.nameAr}</div>
-              <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">${it.descAr || ''} • <span dir="ltr">Stock: ${it.stockQty}</span></div>
-            </div>
-            <div class="dish-footer">
-              <span class="gold-gradient-text" style="font-weight:900; font-size:1.05rem;">${formatPrice(it.priceMAD)}</span>
-              ${qty === 0
-                ? `<button type="button" class="royal-glass-btn" style="padding:8px 14px; font-size:0.78rem;" onclick="changeCartQty(${it.id}, 1)">+ أضف</button>`
-                : `<div class="qty-control">
-                     <button type="button" class="qty-btn qty-minus" onclick="changeCartQty(${it.id}, -1)">−</button>
-                     <span style="font-weight:900;">${qty}</span>
-                     <button type="button" class="qty-btn qty-plus" onclick="changeCartQty(${it.id}, 1)">+</button>
-                   </div>`
-              }
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function changeCartQty(id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) delete cart[id];
-      else cart[id] = next;
-      renderSecretShopGrid();
-      syncCartUI();
-      if (document.getElementById('orderModalOverlay').classList.contains('open')) renderOrderModalItems();
-    }
-
-    function syncCartUI() {
-      const items = getCurrentShop().items || [];
-      let count = 0;
-      let totalMAD = 0;
-      for (const [k, q] of Object.entries(cart)) {
-        const f = items.find(i => i.id === Number(k));
-        if (f) { count += q; totalMAD += (Number(f.priceMAD) || 0) * q; }
-      }
-      document.getElementById('cartBadgeCount').textContent = count;
-      document.getElementById('cartBarTotal').textContent = formatPrice(totalMAD);
-      document.getElementById('modalTotalValue').textContent = formatPrice(totalMAD);
-      document.getElementById('floatingCartBar').classList.toggle('visible', count > 0 && !isShopLocked(getCurrentShop()));
-    }
-
-    function openOrderModal() {
-      renderOrderModalItems();
-      openModal('orderModalOverlay');
-    }
-
-    function renderOrderModalItems() {
-      const items = getCurrentShop().items || [];
-      const entries = Object.entries(cart);
-      document.getElementById('modalCartItems').innerHTML = entries.length ? entries.map(([k, q]) => {
-        const f = items.find(i => i.id === Number(k));
-        if (!f) return '';
-        return `
-          <div class="modal-item-row">
-            <div><strong style="font-size:0.86rem;">${f.nameAr}</strong> <span style="font-size:0.78rem; color:var(--accent-gold-bright);">(×${q})</span></div>
-            <span class="gold-gradient-text" style="font-weight:900;">${formatPrice(f.priceMAD * q)}</span>
-          </div>
-        `;
-      }).join('') : '<div style="text-align:center; color:var(--text-muted); font-size:0.82rem;">السلة فارغة</div>';
-      syncCartUI();
-    }
-
-    function sendOrderToWhatsApp() {
-      const shop = getCurrentShop();
-      const items = shop.items || [];
-      const entries = Object.entries(cart);
-      if (!entries.length) return;
-      let totalMAD = 0;
-      const lines = [`♛ *${state.brandName} — ${shop.title}*`, '━━━━━━━━━━━━━━'];
-      const dev = document.getElementById('tableNumber').value.trim();
-      const notes = document.getElementById('deliveryNotes').value.trim();
-      if (dev) lines.push(`• المعرف: ${dev}`);
-      for (const [k, q] of entries) {
-        const f = items.find(i => i.id === Number(k));
-        if (f) {
-          totalMAD += (Number(f.priceMAD) || 0) * q;
-          lines.push(`- ${f.nameAr} (×${q}) = ${formatPrice(f.priceMAD * q)}`);
-        }
-      }
-      lines.push('━━━━━━━━━━━━━━', `💰 *الإجمالي: ${formatPrice(totalMAD)}*`);
-      if (notes) lines.push(`📝 ملاحظات: ${notes}`);
-      const phone = (shop.whatsapp || ADMIN_OWNER_PHONE).replace(/\D/g, '') || ADMIN_OWNER_PHONE;
-      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      `).join('') : '<div style="padding:12px; color:var(--text-muted); font-size:0.82rem;">لا توجد أصناف مسجلة.</div>';
     }
 
     function addShopActivation(e) {
       e.preventDefault();
-      if (!isSecretUnlocked) return;
       const shop = getCurrentShop();
       shop.activations.unshift({
         id: Date.now(),
@@ -2152,7 +1968,7 @@
       document.getElementById('actDeviceCode').value = '';
       persistAll();
       renderActivationsList();
-      showToast('تم تسجيل وتفعيل الاشتراك');
+      showToast('تم تسجيل التفعيل');
     }
 
     function toggleActivationStatus(id) {
@@ -2171,7 +1987,7 @@
 
     function renderActivationsList() {
       const el = document.getElementById('activationsList');
-      if (!el || !isSecretUnlocked) return;
+      if (!el) return;
       const acts = getCurrentShop().activations || [];
       el.innerHTML = acts.length ? acts.map(a => `
         <div class="modal-item-row">
@@ -2205,15 +2021,11 @@
 
     function recordQuickSaleAndDeductStock(e) {
       e.preventDefault();
-      if (!isSecretUnlocked) return;
       const shop = getCurrentShop();
       const item = shop.items.find(it => it.id === Number(document.getElementById('saleStockItemSelect').value));
       if (!item) return;
       const qty = Math.max(1, parseInt(document.getElementById('saleQtyInput').value, 10) || 1);
-      if (qty > (Number(item.stockQty) || 0)) {
-        showToast('الكمية المباعة أكبر من المتوفر');
-        return;
-      }
+      if (qty > (Number(item.stockQty) || 0)) { showToast('الكمية المباعة أكبر من المتوفر'); return; }
       const buyer = document.getElementById('saleBuyerNameInput').value.trim() || 'زبون مباشر';
       const unitPriceMAD = Math.max(1, Number(document.getElementById('saleUnitPriceInput').value) || item.priceMAD);
       item.stockQty = Number(item.stockQty) - qty;
@@ -2234,10 +2046,10 @@
       populateSaleSelectDropdown();
       renderElectronicsList();
       renderInvoicesHistory();
+      renderClientInlineInvoices();
       renderAdminDishesList();
-      renderSecretShopGrid();
       showInvoiceBox(inv);
-      showToast('تم البيع وخصم الكمية');
+      showToast('تم تسجيل البيع وتحديث الكمية');
     }
 
     function adjustStockQty(id, delta) {
@@ -2247,12 +2059,11 @@
       populateSaleSelectDropdown();
       renderElectronicsList();
       renderAdminDishesList();
-      renderSecretShopGrid();
     }
 
     function renderElectronicsList() {
       const el = document.getElementById('electronicsList');
-      if (!el || !isSecretUnlocked) return;
+      if (!el) return;
       const items = getCurrentShop().items || [];
       el.innerHTML = items.map(it => `
         <div class="modal-item-row">
@@ -2271,7 +2082,6 @@
 
     function generateLuxuryInvoice(e) {
       e.preventDefault();
-      if (!isSecretUnlocked) return;
       const shop = getCurrentShop();
       const customerName = document.getElementById('invCustomerName').value.trim();
       const itemTitle = document.getElementById('invItemTitle').value.trim();
@@ -2290,26 +2100,24 @@
       shop.invoices.unshift(inv);
       persistAll();
       renderInvoicesHistory();
+      renderClientInlineInvoices();
       showInvoiceBox(inv);
-      showToast('تم إصدار الفاتورة');
+      showToast('تم استخراج الفاتورة');
     }
 
     function showInvoiceBox(inv) {
-      lastInvoiceText = `${inv.invoiceNumber} • ${inv.dateStr}\nالعميل: ${inv.customerName}\nالصنف: ${inv.itemTitle} (×${inv.qty})\nالإجمالي: ${formatPrice(inv.totalMAD)}`;
+      lastInvoiceText = `${inv.invoiceNumber} • ${inv.dateStr}\nالزبون: ${inv.customerName}\nالصنف: ${inv.itemTitle} (×${inv.qty})\nالإجمالي: ${formatPrice(inv.totalMAD)}`;
       document.getElementById('invOutSummaryText').textContent = lastInvoiceText;
       document.getElementById('invoicePreviewContainer').style.display = 'block';
     }
 
     function copyInvoiceSummaryText() {
-      if (!lastInvoiceText) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(lastInvoiceText).then(() => showToast('تم نسخ الفاتورة'));
-      }
+      if (lastInvoiceText && navigator.clipboard) navigator.clipboard.writeText(lastInvoiceText).then(() => showToast('تم نسخ الفاتورة'));
     }
 
     function renderInvoicesHistory() {
       const el = document.getElementById('invoicesHistoryList');
-      if (!el || !isSecretUnlocked) return;
+      if (!el) return;
       const invs = getCurrentShop().invoices || [];
       el.innerHTML = invs.map(i => `
         <div class="modal-item-row">
@@ -2322,9 +2130,23 @@
       `).join('');
     }
 
+    function renderClientInlineInvoices() {
+      const el = document.getElementById('clientInlineInvoicesList');
+      if (!el) return;
+      const invs = (getCurrentShop().invoices || []).slice(0, 6);
+      el.innerHTML = invs.length ? invs.map(i => `
+        <div class="admin-dish-row">
+          <div>
+            <div style="font-weight:800; font-size:0.86rem;">${i.invoiceNumber} • ${i.customerName}</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${i.itemTitle} (×${i.qty}) • ${i.dateStr}</div>
+          </div>
+          <span class="gold-gradient-text" style="font-weight:900;">${formatPrice(i.totalMAD)}</span>
+        </div>
+      `).join('') : '<div style="padding:12px; color:var(--text-muted); font-size:0.82rem;">لا توجد فواتير أو مبيعات مسجلة بعد.</div>';
+    }
+
     function addCustomerToLog(e) {
       e.preventDefault();
-      if (!isSecretUnlocked) return;
       const shop = getCurrentShop();
       shop.customers.unshift({
         id: Date.now(),
@@ -2350,7 +2172,7 @@
 
     function renderCustomersLog() {
       const el = document.getElementById('customersLogList');
-      if (!el || !isSecretUnlocked) return;
+      if (!el) return;
       const q = (document.getElementById('custSearchInput')?.value || '').trim().toLowerCase();
       const custs = (getCurrentShop().customers || []).filter(c => !q || (c.name || '').toLowerCase().includes(q) || (c.phone || '').toLowerCase().includes(q));
       el.innerHTML = custs.length ? custs.map(c => `
@@ -2368,7 +2190,7 @@
       if (!isSecretUnlocked) return;
       getCurrentShop().expiresAt = document.getElementById('shopExpiresAtInput').value || '';
       persistAll();
-      renderServiceBanner();
+      applyVisibilityLayout();
       showToast('تم تحديث تاريخ الصلاحية');
     }
 
@@ -2377,24 +2199,21 @@
       const s = getCurrentShop();
       s.suspended = !s.suspended;
       persistAll();
-      renderServiceBanner();
-      showToast(s.suspended ? 'تم حظر المتجر' : 'تم فك الحظر');
+      applyVisibilityLayout();
+      showToast(s.suspended ? 'تم حظر الزبون' : 'تم فك الحظر');
     }
 
     function updateShareAndCodeModal() {
       const shop = getCurrentShop();
-      const base = (window.location.origin && window.location.origin !== 'null') ? `${window.location.origin}${window.location.pathname}` : (window.location.href.split('?')[0] || 'https://example.github.io/');
-      const u = new URL(base, 'https://example.github.io/');
-      u.searchParams.set('shop', shop.id);
       const out = document.getElementById('clientShareLinkOutput');
       const snip = document.getElementById('officialCodeSnippet');
-      if (out) out.value = u.toString();
+      if (out) out.value = buildClientUrl(shop.id);
       if (snip) snip.value = `OFFICIAL_SHOPS_CODE["${shop.id}"] = ${JSON.stringify(shop, null, 2)};`;
     }
 
     function copyClientShareLink() {
       const inp = document.getElementById('clientShareLinkOutput');
-      if (inp && navigator.clipboard) navigator.clipboard.writeText(inp.value).then(() => showToast('تم نسخ الرابط'));
+      if (inp && navigator.clipboard) navigator.clipboard.writeText(inp.value).then(() => showToast('تم نسخ رابط الزبون'));
     }
 
     function copyOfficialCodeSnippet() {
@@ -2408,7 +2227,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'farouk-luxury-full-backup.json';
+      a.download = 'farouk-luxury-portal-backup.json';
       a.click();
       URL.revokeObjectURL(url);
       showToast('تم تصدير النسخة الاحتياطية');
@@ -2424,17 +2243,13 @@
           const p = JSON.parse(ev.target.result);
           if (p && p.shops && Array.isArray(p.slides)) {
             state = p;
-            cart = {};
             persistAll();
             renderServiceBanner();
-            refreshAdminViews();
-            syncCartUI();
+            refreshAllPanels();
             closeModal('backupModal');
             showToast('تم استيراد النسخة الاحتياطية');
           }
-        } catch (_) {
-          showToast('ملف غير صالح');
-        }
+        } catch (_) { showToast('ملف غير صالح'); }
       };
       r.readAsText(f);
       e.target.value = '';
@@ -2449,12 +2264,10 @@
         slides: JSON.parse(JSON.stringify(DEFAULT_SERVICE_SLIDES)),
         shops: JSON.parse(JSON.stringify(OFFICIAL_SHOPS_CODE))
       };
-      cart = {};
       serviceIndex = 0;
       persistAll();
       renderServiceBanner();
-      refreshAdminViews();
-      syncCartUI();
+      refreshAllPanels();
       closeModal('backupModal');
       showToast('تمت استعادة البيانات الافتراضية');
     }
@@ -2462,13 +2275,18 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedState();
       const params = new URLSearchParams(window.location.search);
-      const shopParam = params.get('shop');
-      if (shopParam && state.shops[shopParam]) state.activeShopId = shopParam;
+      const clientParam = params.get('client') || params.get('shop');
+      if (clientParam) {
+        isClientLinkMode = true;
+        if (state.shops[clientParam]) {
+          state.activeShopId = clientParam;
+        }
+      }
       document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.curr === state.currency));
+      applyVisibilityLayout();
       renderServiceBanner();
+      refreshAllPanels();
       updateShareAndCodeModal();
-      syncCartUI();
-      startServiceBannerTimer();
     });
   </script>
 </body>
