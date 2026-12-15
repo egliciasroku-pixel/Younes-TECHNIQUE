@@ -1,3625 +1,2661 @@
 <!DOCTYPE html>
 
-<html lang="fr">
+<html lang="fr" dir="ltr">
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8" />
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<meta name="theme-color" content="#050811">
+  <meta name="theme-color" content="#060911" />
 
-<title>YOUNES TECHNIQUE • IPTV &amp; APP STORE</title>
+  <title>YOUNES TECHNIQUE | IPTV PREMIUM SERVICES</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link
 
-<style>
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 
-:root{
+    rel="stylesheet"
 
-  --bg:#050811;
+  />
 
-  --surface:#0c1222;
+  <style>
 
-  --surface-2:#121b30;
+    :root {
 
-  --surface-3:#192540;
+      --bg-void: #060911;
 
-  --border:rgba(255,255,255,.08);
+      --bg-surface: #0c1220;
 
-  --border-glow:rgba(163,255,18,.35);
+      --bg-surface-2: #121b2e;
 
-  --lime:#a3ff12;
+      --glass: rgba(13, 20, 36, 0.78);
 
-  --lime-dim:rgba(163,255,18,.12);
+      --glass-hover: rgba(18, 28, 49, 0.92);
 
-  --cyan:#00e5ff;
+      --accent: #34d399;
 
-  --cyan-dim:rgba(0,229,255,.12);
+      --accent-bright: #6ee7b7;
 
-  --text:#f8fafc;
+      --accent-soft: rgba(52, 211, 153, 0.14);
 
-  --muted:#94a3b8;
+      --accent-border: rgba(52, 211, 153, 0.42);
 
-  --danger:#ff4d6d;
+      --violet: #818cf8;
 
-  --wa:#25D366;
+      --violet-soft: rgba(129, 140, 248, 0.14);
 
-  --radius:20px;
+      --online: #22c55e;
 
-}
+      --text-main: #f8fafc;
 
-*{box-sizing:border-box;margin:0;padding:0}
+      --text-sub: #9fb0c7;
 
-body{
+      --text-dim: #6b7d96;
 
-  background-color:var(--bg);
+      --line: rgba(148, 163, 184, 0.14);
 
-  background-image:
+      --danger: #fb7185;
 
-    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(0,229,255,.14), transparent),
+      --danger-soft: rgba(251, 113, 133, 0.14);
 
-    radial-gradient(ellipse 60% 40% at 85% 10%, rgba(163,255,18,.1), transparent),
+      --r-xl: 24px;
 
-    linear-gradient(to bottom, #050811, #070b17);
+      --r-lg: 16px;
 
-  color:var(--text);
+      --r-md: 12px;
 
-  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+      --shadow-main: 0 24px 60px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
-  min-height:100vh;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  overflow-x:hidden;
+    }
 
-  -webkit-font-smoothing:antialiased;
 
-}
+    *, *::before, *::after {
 
-body::before{
+      box-sizing: border-box;
 
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    }
 
-  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
 
-  background-size:44px 44px;
+    html {
 
-  mask-image:radial-gradient(circle at 50% 20%, black 20%, transparent 75%);
+      scroll-behavior: smooth;
 
-}
+    }
 
 
-/* HEADER */
+    body {
 
-header{
+      margin: 0;
 
-  position:sticky;top:0;z-index:30;
+      min-height: 100vh;
 
-  background:rgba(5,8,17,.84);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+      background-color: var(--bg-void);
 
-  border-bottom:1px solid var(--border);
+      background-image:
 
-}
+        radial-gradient(circle at 50% -8%, rgba(52, 211, 153, 0.16), transparent 52%),
 
-.top{
+        radial-gradient(circle at 90% 18%, rgba(129, 140, 248, 0.14), transparent 45%),
 
-  max-width:1240px;margin:auto;padding:14px 20px;
+        radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.08), transparent 48%);
 
-  display:flex;align-items:center;justify-content:space-between;gap:14px;
+      color: var(--text-main);
 
-}
+      line-height: 1.65;
 
-.brand-wrap{display:flex;align-items:center;gap:12px;min-width:0}
+      overflow-x: hidden;
 
-.brand-logo{
+      -webkit-font-smoothing: antialiased;
 
-  width:42px;height:42px;border-radius:13px;
+    }
 
-  background:linear-gradient(135deg,var(--lime),var(--cyan));
 
-  display:grid;place-items:center;color:#050811;font-weight:800;font-family:'Space Grotesk',sans-serif;font-size:18px;
+    html[dir="rtl"] body {
 
-  box-shadow:0 0 24px rgba(163,255,18,.28);flex-shrink:0;
+      font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
 
-  text-decoration:none;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease;
+      line-height: 1.8;
 
-}
+    }
 
-.brand-logo:hover{
 
-  transform:translateY(-1px) scale(1.04);
+    .wrap {
 
-  box-shadow:0 0 28px rgba(0,229,255,.38);
+      max-width: 660px;
 
-}
+      margin: 0 auto;
 
-.brand{
+      padding: 18px 16px 48px;
 
-  font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.4px;font-size:19px;
+      position: relative;
 
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+      z-index: 1;
 
-}
+    }
 
-.brand span{color:var(--lime)}
 
-.tag{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.6px}
+    /* Top Utility Bar */
 
+    .utility-bar {
 
-/* TOP BANNER */
+      display: flex;
 
-.promo-ad-banner{
+      align-items: center;
 
-  position:relative;overflow:hidden;
+      justify-content: space-between;
 
-  margin-bottom:18px;
+      gap: 10px;
 
-  padding:16px 20px;
+      padding: 10px 14px;
 
-  border-radius:20px;
+      background: var(--glass);
 
-  border:1px solid rgba(163,255,18,.38);
+      border: 1px solid var(--line);
 
-  background:
+      border-radius: var(--r-lg);
 
-    linear-gradient(115deg, rgba(163,255,18,.14) 0%, rgba(13,22,42,.95) 45%, rgba(0,229,255,.14) 100%);
+      backdrop-filter: blur(16px);
 
-  box-shadow:0 16px 40px rgba(0,0,0,.45), 0 0 28px rgba(163,255,18,.1);
+      box-shadow: var(--shadow-main);
 
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      margin-bottom: 12px;
 
-}
+    }
 
-.promo-ad-left{display:flex;align-items:center;gap:14px;flex:1;min-width:240px}
 
-.promo-tag-badge{
+    .live-group {
 
-  background:linear-gradient(135deg,var(--lime),var(--cyan));
+      display: flex;
 
-  color:#050811;font-weight:900;font-size:11px;letter-spacing:.4px;
+      align-items: center;
 
-  padding:7px 12px;border-radius:12px;white-space:nowrap;flex-shrink:0;
+      gap: 10px;
 
-  box-shadow:0 6px 18px rgba(163,255,18,.28);
+      flex-wrap: wrap;
 
-}
+    }
 
-.promo-ad-copy{display:flex;flex-direction:column;gap:3px}
 
-.promo-ad-headline{
+    .live-badge {
 
-  font-family:'Space Grotesk',sans-serif;
+      display: inline-flex;
 
-  font-size:clamp(14px,2.1vw,16.5px);font-weight:800;color:#fff;line-height:1.35;
+      align-items: center;
 
-}
+      gap: 6px;
 
-.promo-ad-headline span{color:var(--lime)}
+      font-size: 11px;
 
-.promo-ad-sub{font-size:12px;color:#cbd5e1;line-height:1.45}
+      font-weight: 700;
 
-.promo-ad-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+      color: var(--accent-bright);
 
-.promo-cta-btn{
+      background: var(--accent-soft);
 
-  border:none;border-radius:12px;padding:10px 16px;
+      border: 1px solid rgba(52, 211, 153, 0.28);
 
-  background:linear-gradient(135deg,#25D366,#1ebe5d);color:#041309;
+      padding: 4px 10px;
 
-  font-weight:800;font-size:12.5px;cursor:pointer;
+      border-radius: 999px;
 
-  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    }
 
-  box-shadow:0 8px 20px rgba(37,211,102,.3);transition:.2s ease;
 
-}
+    .pulse-dot {
 
-.promo-cta-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+      width: 7px;
 
-.promo-close-btn{
+      height: 7px;
 
-  background:rgba(255,255,255,.06);color:#cbd5e1;
+      border-radius: 50%;
 
-  border:1px solid rgba(255,255,255,.14);border-radius:9px;
+      background: var(--accent);
 
-  width:26px;height:26px;cursor:pointer;display:grid;place-items:center;
+      box-shadow: 0 0 10px var(--accent);
 
-  transition:.2s ease;flex-shrink:0;
+      animation: pulse 2s infinite ease-in-out;
 
-}
+    }
 
-.promo-close-btn:hover{background:var(--danger);border-color:var(--danger);color:#fff}
 
+    @keyframes pulse {
 
-/* MAIN & SHOWCASE HERO */
+      0%, 100% { transform: scale(1); opacity: 1; }
 
-main{position:relative;z-index:1;max-width:1240px;margin:auto;padding:20px 20px 84px}
+      50% { transform: scale(1.3); opacity: 0.6; }
 
-.hero{
+    }
 
-  position:relative;overflow:hidden;
 
-  padding:34px 30px;border:1px solid rgba(163,255,18,.22);border-radius:28px;
+    .lang-switch {
 
-  background:
+      display: inline-flex;
 
-    radial-gradient(circle at 12% 18%, rgba(0,229,255,.16), transparent 45%),
+      align-items: center;
 
-    radial-gradient(circle at 88% 22%, rgba(163,255,18,.15), transparent 45%),
+      gap: 6px;
 
-    linear-gradient(135deg, rgba(16,26,48,.95) 0%, rgba(8,13,25,.98) 100%);
+      background: var(--bg-surface-2);
 
-  box-shadow:0 26px 68px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.1);
+      color: var(--accent-bright);
 
-  margin-bottom:26px;
+      border: 1px solid var(--accent-border);
 
-}
+      border-radius: 10px;
 
-.hero-grid{
+      padding: 7px 12px;
 
-  position:relative;z-index:1;
+      font-family: inherit;
 
-  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr);gap:24px;align-items:center;
+      font-size: 12px;
 
-}
+      font-weight: 800;
 
-.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+      cursor: pointer;
 
-.badge-pill{
+      transition: all 180ms var(--ease);
 
-  font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+    }
 
-  padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;
 
-  background:var(--lime-dim);color:var(--lime);border:1px solid rgba(163,255,18,.28);
+    .lang-switch:hover {
 
-}
+      background: var(--accent-soft);
 
-.badge-pill.cyan{background:var(--cyan-dim);color:var(--cyan);border-color:rgba(0,229,255,.28)}
+      transform: translateY(-1px);
 
-.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 2s infinite}
+    }
 
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
 
+    /* Panel Time Strip */
 
-.hero-brand-strip{
+    .time-strip {
 
-  position:relative;overflow:hidden;
+      display: flex;
 
-  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+      align-items: center;
 
-  background:linear-gradient(120deg, rgba(0,229,255,.14), rgba(9,15,31,.88) 52%, rgba(163,255,18,.14));
+      justify-content: space-between;
 
-  border:1px solid rgba(0,229,255,.42);
+      gap: 10px;
 
-  padding:9px 16px;border-radius:16px;margin-bottom:16px;
+      flex-wrap: wrap;
 
-  box-shadow:0 10px 28px rgba(0,0,0,.45), 0 0 24px rgba(0,229,255,.16), inset 0 1px 0 rgba(255,255,255,.18);
+      padding: 10px 14px;
 
-  transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+      background: rgba(11, 18, 33, 0.85);
 
-}
+      border: 1px solid var(--line);
 
-.hero-brand-strip:hover{
+      border-radius: var(--r-lg);
 
-  transform:translateY(-2px);
+      margin-bottom: 22px;
 
-  border-color:var(--lime);
+      backdrop-filter: blur(14px);
 
-  box-shadow:0 14px 32px rgba(0,0,0,.55), 0 0 28px rgba(163,255,18,.22);
+    }
 
-}
 
-.hero-brand-en{
+    .time-main {
 
-  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:800;
+      display: inline-flex;
 
-  color:var(--lime);letter-spacing:.9px;
+      align-items: center;
 
-}
+      gap: 8px;
 
+      font-family: "Plus Jakarta Sans", sans-serif;
 
-.hero h1{
+      font-size: 15px;
 
-  font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4.5vw,42px);line-height:1.14;
+      font-weight: 800;
 
-  margin-bottom:14px;letter-spacing:-.6px;color:#ffffff;
+      color: var(--accent-bright);
 
-  text-shadow:0 6px 28px rgba(0,0,0,.45);
+      font-variant-numeric: tabular-nums;
 
-}
+      letter-spacing: 0.5px;
 
-.hero h1 .headline-accent{
+    }
 
-  position:relative;display:inline-block;
 
-  font-family:'Fraunces',sans-serif;font-style:italic;font-weight:800;
+    .time-meta {
 
-  background:linear-gradient(95deg, var(--lime) 0%, #6effb2 48%, var(--cyan) 100%);
+      display: inline-flex;
 
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      align-items: center;
 
-  filter:drop-shadow(0 0 18px rgba(163,255,18,.24));
+      gap: 8px;
 
-  padding-bottom:4px;
+      font-size: 12px;
 
-}
+      font-weight: 700;
 
-.hero h1 .headline-accent::after{
+      color: var(--text-sub);
 
-  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:999px;
+    }
 
-  background:linear-gradient(90deg, var(--lime), var(--cyan));
 
-  box-shadow:0 0 14px rgba(0,229,255,.45);
+    .tz-tag {
 
-  transition:transform .3s ease, opacity .3s ease;
+      padding: 2px 8px;
 
-}
+      border-radius: 999px;
 
-.hero:hover h1 .headline-accent::after{transform:scaleX(1.03)}
+      background: var(--violet-soft);
 
-.hero p{
+      border: 1px solid rgba(129, 140, 248, 0.3);
 
-  color:#cbd5e1;line-height:1.68;max-width:650px;font-size:14.2px;
+      color: #c7d2fe;
 
-  background:rgba(255,255,255,.025);
+      font-family: "Plus Jakarta Sans", sans-serif;
 
-  border-left:3px solid var(--lime);
+      font-size: 10px;
 
-  padding:10px 14px;border-radius:0 12px 12px 0;
+      font-weight: 800;
 
-}
+    }
 
 
-/* ELEGANT BOTTOM SUBSCRIBERS CARD */
+    /* Hero Section */
 
-.sub-counter-panel{
+    .brand-hero {
 
-  position:relative;overflow:hidden;
+      text-align: center;
 
-  margin-top:30px;
+      margin-bottom: 22px;
 
-  background:
+    }
 
-    radial-gradient(circle at 8% 15%, rgba(0,229,255,.16), transparent 45%),
 
-    radial-gradient(circle at 92% 85%, rgba(163,255,18,.15), transparent 45%),
+    .brand-emblem {
 
-    linear-gradient(135deg, rgba(16,26,48,.96) 0%, rgba(7,12,24,.99) 100%);
+      width: 58px;
 
-  border:1px solid rgba(163,255,18,.34);
+      height: 58px;
 
-  border-radius:24px;padding:20px 22px;
+      margin: 0 auto 14px;
 
-  box-shadow:0 22px 52px rgba(0,0,0,.55), 0 0 32px rgba(163,255,18,.08), inset 0 1px 0 rgba(255,255,255,.12);
+      border-radius: 18px;
 
-  transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(129, 140, 248, 0.14));
 
-}
+      border: 1px solid var(--accent-border);
 
-.sub-counter-panel::before{
+      display: grid;
 
-  content:"";position:absolute;top:0;left:0;right:0;height:2.5px;
+      place-items: center;
 
-  background:linear-gradient(90deg, var(--cyan), var(--lime), var(--cyan));
+      box-shadow: 0 14px 32px -10px rgba(52, 211, 153, 0.35);
 
-  opacity:.85;
+    }
 
-}
 
-.sub-counter-panel:hover{
+    .brand-hero h1 {
 
-  border-color:rgba(0,229,255,.52);
+      margin: 0;
 
-  box-shadow:0 26px 58px rgba(0,0,0,.65), 0 0 38px rgba(0,229,255,.14), inset 0 1px 0 rgba(255,255,255,.15);
+      font-size: clamp(1.55rem, 4.2vw, 2.05rem);
 
-  transform:translateY(-2px);
+      font-weight: 800;
 
-}
+      letter-spacing: 0.4px;
 
-.sub-counter-top{
+    }
 
-  position:relative;z-index:1;
 
-  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    html[dir="rtl"] .brand-hero h1 {
 
-  padding-bottom:14px;
+      letter-spacing: 0;
 
-}
+    }
 
-.sub-counter-left{display:flex;align-items:center;gap:14px}
 
-.sub-live-icon{
+    .brand-hero h1 span {
 
-  width:46px;height:46px;border-radius:15px;
+      background: linear-gradient(90deg, var(--accent-bright), var(--violet));
 
-  background:linear-gradient(135deg, rgba(163,255,18,.2), rgba(0,229,255,.2));
+      -webkit-background-clip: text;
 
-  border:1px solid rgba(163,255,18,.42);
+      -webkit-text-fill-color: transparent;
 
-  color:var(--lime);display:grid;place-items:center;flex-shrink:0;
+    }
 
-  box-shadow:0 0 22px rgba(163,255,18,.18);
 
-}
+    .brand-pill {
 
-.sub-meta{display:flex;flex-direction:column;gap:3px}
+      display: inline-flex;
 
-.sub-label{
+      align-items: center;
 
-  font-family:'Space Grotesk',sans-serif;
+      gap: 6px;
 
-  font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+      margin-top: 8px;
 
-  color:var(--cyan);
+      padding: 4px 13px;
 
-}
+      border-radius: 999px;
 
-.sub-number{
+      font-size: 11px;
 
-  font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.2vw,32px);font-weight:800;
+      font-weight: 800;
 
-  background:linear-gradient(90deg, #ffffff 0%, #e2e8f0 60%, var(--lime) 100%);
+      letter-spacing: 1.8px;
 
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      text-transform: uppercase;
 
-  letter-spacing:.5px;line-height:1.15;
+      color: var(--accent-bright);
 
-}
+      background: rgba(52, 211, 153, 0.09);
 
-.sub-badge-elegance{
+      border: 1px solid rgba(52, 211, 153, 0.25);
 
-  font-size:11px;font-weight:700;color:#e2e8f0;
+    }
 
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
 
-  padding:6px 12px;border-radius:999px;
+    html[dir="rtl"] .brand-pill {
 
-  display:inline-flex;align-items:center;gap:6px;
+      letter-spacing: 0;
 
-}
+    }
 
-.sub-badge-elegance span{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 
+    .brand-hero p {
 
-.sub-plans-grid{
+      margin: 12px auto 0;
 
-  position:relative;z-index:1;
+      max-width: 500px;
 
-  padding-top:16px;
+      font-size: 13.5px;
 
-  border-top:1px solid rgba(255,255,255,.09);
+      color: var(--text-sub);
 
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+    }
 
-}
 
-.sub-plan-chip{
+    /* Subscribers Showcase Banner (Auto +4 every 30m silently all year) */
 
-  position:relative;overflow:hidden;
+    .subs-panel {
 
-  background:linear-gradient(160deg, rgba(20,32,58,.86), rgba(6,11,22,.96));
+      background: linear-gradient(135deg, rgba(16, 26, 46, 0.92), rgba(11, 18, 33, 0.95));
 
-  border:1px solid rgba(255,255,255,.09);
+      border: 1px solid var(--accent-border);
 
-  border-radius:16px;padding:13px 12px;text-align:center;
+      border-radius: var(--r-xl);
 
-  box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+      padding: 16px;
 
-  transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+      margin-bottom: 18px;
 
-}
+      box-shadow: var(--shadow-main);
 
-.sub-plan-chip::after{
+    }
 
-  content:"";position:absolute;bottom:0;left:18%;right:18%;height:2px;border-radius:999px;
 
-  background:linear-gradient(90deg, var(--cyan), var(--lime));
+    .subs-top {
 
-  opacity:.45;transition:opacity .25s ease, left .25s ease, right .25s ease;
+      display: flex;
 
-}
+      align-items: center;
 
-.sub-plan-chip:hover{
+      justify-content: space-between;
 
-  border-color:rgba(163,255,18,.45);
+      gap: 10px;
 
-  transform:translateY(-3px);
+      margin-bottom: 10px;
 
-  box-shadow:0 14px 28px rgba(0,0,0,.48), 0 0 18px rgba(163,255,18,.12);
+    }
 
-}
 
-.sub-plan-chip:hover::after{opacity:1;left:10%;right:10%}
+    .subs-left {
 
-.sub-plan-name{
+      display: inline-flex;
 
-  display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;
+      align-items: center;
 
-  color:var(--cyan);background:rgba(0,229,255,.09);border:1px solid rgba(0,229,255,.22);
+      gap: 8px;
 
-  padding:2px 9px;border-radius:999px;letter-spacing:.3px;
+    }
 
-}
 
-.sub-plan-val{
+    .subs-title {
 
-  display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(16px,2vw,19px);
+      margin: 0;
 
-  font-weight:800;color:#ffffff;margin-top:8px;letter-spacing:.3px;
+      font-size: 14.5px;
 
-}
+      font-weight: 800;
 
-.sub-card-note{
+      color: var(--text-main);
 
-  position:relative;z-index:1;
+    }
 
-  margin-top:14px;padding-top:12px;
 
-  border-top:1px solid rgba(255,255,255,.08);
+    .online-tag {
 
-  color:#cbd5e1;font-size:12.5px;line-height:1.6;text-align:center;
+      display: inline-flex;
 
-}
+      align-items: center;
 
-.sub-card-note strong{color:var(--lime)}
+      gap: 5px;
 
+      padding: 2px 8px;
 
-.hero-stats{
+      border-radius: 999px;
 
-  display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;padding-top:15px;
+      background: rgba(34, 197, 94, 0.14);
 
-  border-top:1px solid var(--border);
+      border: 1px solid rgba(34, 197, 94, 0.35);
 
-}
+      color: #4ade80;
 
-.stat{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#e2e8f0;font-weight:600}
+      font-size: 10px;
 
-.stat svg{color:var(--lime);flex-shrink:0}
+      font-weight: 800;
 
+    }
 
-.hero-side-card{
 
-  background:linear-gradient(160deg, rgba(20,32,58,.9), rgba(8,13,26,.96));
+    .online-dot {
 
-  border:1px solid rgba(163,255,18,.28);border-radius:22px;padding:18px;
+      width: 6px;
 
-  box-shadow:0 16px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.09);
+      height: 6px;
 
-  display:flex;flex-direction:column;gap:11px;
+      border-radius: 50%;
 
-}
+      background: var(--online);
 
-.side-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      box-shadow: 0 0 8px var(--online);
 
-.side-pill{
+      animation: blink 1.4s infinite ease-in-out;
 
-  font-size:10.5px;font-weight:800;letter-spacing:.4px;
+    }
 
-  padding:4px 10px;border-radius:999px;
 
-  background:rgba(163,255,18,.14);color:var(--lime);border:1px solid rgba(163,255,18,.3);
+    @keyframes blink {
 
-}
+      0%, 100% { opacity: 1; }
 
-.side-live{font-size:11px;color:var(--cyan);font-weight:700}
+      50% { opacity: 0.2; }
 
-.side-heading{font-family:'Space Grotesk',sans-serif;font-size:16.5px;color:#fff;line-height:1.3}
+    }
 
-.side-copy{font-size:12px;color:var(--muted);line-height:1.5}
 
-.side-features{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .subs-total {
 
-.side-chip{
+      font-family: "Plus Jakarta Sans", sans-serif;
 
-  background:rgba(5,8,17,.65);border:1px solid var(--border);border-radius:11px;
+      font-size: 20px;
 
-  padding:8px 10px;font-size:11px;font-weight:700;color:#e2e8f0;text-align:center;
+      font-weight: 800;
 
-}
+      color: var(--accent-bright);
 
-.side-chip span{display:block;font-size:10px;color:var(--lime);font-weight:600;margin-top:2px}
+      font-variant-numeric: tabular-nums;
 
-.side-devices-wrap{
+      transition: transform 220ms var(--ease);
 
-  background:rgba(5,8,17,.58);border:1px solid rgba(0,229,255,.18);
+    }
 
-  border-radius:13px;padding:9px 10px;
 
-}
+    .subs-total.pop {
 
-.side-devices-label{
+      transform: scale(1.14);
 
-  font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+    }
 
-  color:var(--cyan);margin-bottom:7px;display:block;
 
-}
+    .subs-trust-msg {
 
-.side-devices{display:flex;flex-wrap:wrap;gap:6px}
+      margin-bottom: 11px;
 
-.device-tag{
+      padding: 8px 11px;
 
-  font-size:11px;font-weight:700;color:#f1f5f9;
+      border-radius: var(--r-md);
 
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+      background: rgba(52, 211, 153, 0.07);
 
-  padding:4px 9px;border-radius:8px;transition:.2s ease;
+      border: 1px solid rgba(52, 211, 153, 0.2);
 
-}
+      color: var(--text-main);
 
-.device-tag:hover{border-color:var(--lime);color:var(--lime)}
+      font-size: 12px;
 
-.hero-side-card .btn.wa{margin-top:2px;padding:11px 14px;font-size:12.5px}
+      font-weight: 600;
 
+      line-height: 1.6;
 
-/* CONTROLS & TOOLBAR */
+    }
 
-.toolbar{
 
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+    .subs-grid {
 
-  margin:24px 0 18px;
+      display: grid;
 
-}
+      grid-template-columns: repeat(3, minmax(0, 1fr));
 
-.section-title-group{display:flex;align-items:center;gap:12px}
+      gap: 8px;
 
-.section-title-group h2{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700}
+    }
 
-.count{
 
-  font-size:12px;font-weight:700;color:var(--lime);
+    .subs-item {
 
-  background:var(--lime-dim);border:1px solid rgba(163,255,18,.22);
+      background: rgba(6, 9, 17, 0.65);
 
-  padding:4px 11px;border-radius:999px;
+      border: 1px solid var(--line);
 
-}
+      border-radius: var(--r-md);
 
-.search-box{position:relative;width:min(340px,100%)}
+      padding: 8px 6px;
 
-.search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+      text-align: center;
 
-.search-box input{
+      transition: border-color 180ms var(--ease);
 
-  padding-left:38px;border-radius:13px;background:var(--surface);border:1px solid var(--border);
+    }
 
-  font-size:13.5px;height:42px;
 
-}
+    .subs-item:hover {
 
+      border-color: var(--accent-border);
 
-/* GRID & ATTRACTIVE APP CARDS WITH ICONS */
+    }
 
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 
-.card{
+    .subs-item-label {
 
-  position:relative;display:flex;flex-direction:column;overflow:hidden;
+      font-size: 10px;
 
-  border:1px solid rgba(255,255,255,.1);border-radius:24px;
+      font-weight: 800;
 
-  background:
+      color: var(--text-sub);
 
-    radial-gradient(circle at 88% 4%, rgba(0,229,255,.13), transparent 52%),
+      letter-spacing: 0.4px;
 
-    radial-gradient(circle at 12% 95%, rgba(163,255,18,.08), transparent 50%),
+    }
 
-    linear-gradient(165deg, rgba(21,33,59,.94) 0%, rgba(9,15,28,.99) 100%);
 
-  box-shadow:0 16px 38px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.09);
+    .subs-item-num {
 
-  transition:transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .3s ease;
+      font-family: "Plus Jakarta Sans", sans-serif;
 
-  cursor:pointer;
+      font-size: 14px;
 
-}
+      font-weight: 800;
 
-.card::before{
+      color: var(--text-main);
 
-  content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:3;
+      font-variant-numeric: tabular-nums;
 
-  background:linear-gradient(90deg, var(--lime), var(--cyan));
+      margin-top: 2px;
 
-  opacity:.65;transition:opacity .3s ease;
+      transition: transform 220ms var(--ease);
 
-}
+    }
 
-.card:hover{
 
-  transform:translateY(-6px);
+    .subs-item-num.pop {
 
-  border-color:rgba(163,255,18,.55);
+      transform: scale(1.12);
 
-  box-shadow:0 24px 50px rgba(0,0,0,.65), 0 0 32px rgba(163,255,18,.15);
+      color: var(--accent-bright);
 
-}
+    }
 
-.card:hover::before{opacity:1}
 
+    /* Main Stack */
 
-.card-quality{
+    .stack {
 
-  position:absolute;top:11px;right:11px;z-index:3;
+      display: flex;
 
-  background:rgba(5,8,17,.88);backdrop-filter:blur(10px);
+      flex-direction: column;
 
-  border:1px solid rgba(0,229,255,.38);color:var(--cyan);
+      gap: 14px;
 
-  font-size:9.5px;font-weight:800;padding:4px 8px;border-radius:9px;letter-spacing:.4px;
+    }
 
-  display:inline-flex;align-items:center;gap:4px;
 
-  box-shadow:0 4px 14px rgba(0,0,0,.45);
+    .panel {
 
-}
+      background: var(--glass);
 
+      border: 1px solid var(--line);
 
-.photo{
+      border-radius: var(--r-xl);
 
-  height:184px;background:radial-gradient(circle at 50% 45%, rgba(0,229,255,.1), rgba(6,11,22,.96) 75%);
+      padding: 18px;
 
-  display:flex;align-items:center;justify-content:center;
+      backdrop-filter: blur(16px);
 
-  overflow:hidden;position:relative;border-bottom:1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow-main);
 
-}
+      transition: transform 240ms var(--ease), border-color 240ms var(--ease), background 240ms var(--ease);
 
-.photo::after{
+    }
 
-  content:"";position:absolute;inset:0;pointer-events:none;
 
-  background:linear-gradient(to top, rgba(9,15,28,.86) 0%, transparent 52%);
+    .panel:hover {
 
-}
+      transform: translateY(-2px);
 
-.photo img{
+      background: var(--glass-hover);
 
-  width:100%;height:100%;object-fit:cover;transition:transform .42s ease;
+      border-color: rgba(52, 211, 153, 0.35);
 
-}
+    }
 
-.card:hover .photo img{transform:scale(1.06)}
 
+    .panel-head {
 
-.gallery-hint{
+      display: flex;
 
-  position:absolute;bottom:10px;right:10px;z-index:3;
+      align-items: center;
 
-  background:rgba(5,8,17,.88);backdrop-filter:blur(8px);
+      justify-content: space-between;
 
-  border:1px solid rgba(255,255,255,.18);color:#f8fafc;
+      gap: 10px;
 
-  font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;
+      margin-bottom: 10px;
 
-  display:inline-flex;align-items:center;gap:4px;
+    }
 
-}
 
+    .panel-title-wrap {
 
-.app-icon-tile{
+      display: flex;
 
-  position:relative;z-index:2;
+      align-items: center;
 
-  width:82px;height:82px;border-radius:24px;
+      gap: 11px;
 
-  background:linear-gradient(145deg, rgba(163,255,18,.2), rgba(12,20,38,.95) 55%, rgba(0,229,255,.22));
+    }
 
-  border:1.5px solid rgba(163,255,18,.45);
 
-  box-shadow:0 12px 28px rgba(0,0,0,.55), 0 0 26px rgba(163,255,18,.18), inset 0 1px 0 rgba(255,255,255,.22);
+    .badge-icon {
 
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+      width: 34px;
 
-  transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+      height: 34px;
 
-}
+      border-radius: 11px;
 
-.card:hover .app-icon-tile{
+      background: var(--accent-soft);
 
-  transform:scale(1.06) rotate(-1deg);
+      border: 1px solid rgba(52, 211, 153, 0.3);
 
-  border-color:var(--cyan);
+      color: var(--accent-bright);
 
-  box-shadow:0 14px 32px rgba(0,0,0,.6), 0 0 28px rgba(0,229,255,.26);
+      display: grid;
 
-}
+      place-items: center;
 
-.app-icon-letters{
+      flex-shrink: 0;
 
-  font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:800;line-height:1;
+    }
 
-  background:linear-gradient(135deg, #ffffff 10%, var(--lime) 65%, var(--cyan) 100%);
 
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    .badge-icon.alt {
 
-}
+      background: var(--violet-soft);
 
-.app-icon-tag{
+      border-color: rgba(129, 140, 248, 0.35);
 
-  font-size:8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+      color: #a5b4fc;
 
-  color:var(--cyan);opacity:.9;
+    }
 
-}
 
+    .panel h2 {
 
-.info{padding:13px 15px 16px;display:flex;flex-direction:column;flex:1}
+      margin: 0;
 
-.card-bottom-badge{
+      font-size: 15px;
 
-  align-self:flex-start;
+      font-weight: 800;
 
-  background:rgba(163,255,18,.13);
+      color: var(--text-main);
 
-  border:1px solid rgba(163,255,18,.42);color:var(--lime);
+    }
 
-  font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.4px;
 
-  display:inline-flex;align-items:center;gap:4px;
+    .panel-sub {
 
-  margin-bottom:9px;
+      display: block;
 
-  box-shadow:0 4px 12px rgba(0,0,0,.25);
+      font-size: 11.5px;
 
-}
+      color: var(--text-dim);
 
-.card-title-row{
+    }
 
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
 
-  margin-bottom:6px;
+    .test-right {
 
-}
+      display: inline-flex;
 
-.info h3{
+      align-items: center;
 
-  font-family:'Space Grotesk',sans-serif;font-size:17.5px;font-weight:700;
+      gap: 6px;
 
-  color:#ffffff;letter-spacing:-.2px;
+    }
 
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 
-}
+    .test-pill {
 
-.card-mini-icon{
+      padding: 2px 8px;
 
-  width:28px;height:28px;border-radius:9px;flex-shrink:0;
+      border-radius: 999px;
 
-  background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.26);
+      background: var(--violet-soft);
 
-  color:var(--cyan);display:grid;place-items:center;
+      border: 1px solid rgba(129, 140, 248, 0.35);
 
-}
+      color: #c7d2fe;
 
-.desc{
+      font-family: "Plus Jakarta Sans", sans-serif;
 
-  color:var(--muted);font-size:12.2px;line-height:1.5;
+      font-size: 11px;
 
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      font-weight: 800;
 
-}
+      font-variant-numeric: tabular-nums;
 
+    }
 
-.card-platform-icons{
 
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    .free-chip {
 
-  margin-top:10px;padding-top:9px;
+      padding: 3px 8px;
 
-  border-top:1px solid rgba(255,255,255,.07);
+      border-radius: 999px;
 
-}
+      background: var(--accent-soft);
 
-.plat-chip{
+      border: 1px solid rgba(52, 211, 153, 0.35);
 
-  display:inline-flex;align-items:center;gap:4px;
+      color: var(--accent-bright);
 
-  font-size:10px;font-weight:700;color:#cbd5e1;
+      font-size: 10px;
 
-  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);
+      font-weight: 800;
 
-  padding:3px 7px;border-radius:7px;
+      white-space: nowrap;
 
-}
+    }
 
-.plat-chip svg{color:var(--lime);flex-shrink:0}
 
-.plat-chip.cyan-ic svg{color:var(--cyan)}
+    .panel-desc {
 
+      margin: 0 0 12px;
 
-.card-cta{
+      font-size: 12.5px;
 
-  margin-top:auto;padding-top:12px;
+      color: var(--text-sub);
 
-}
+    }
 
-.card-cta-inner{
 
-  padding:10px 12px;border-radius:12px;
+    .perks {
 
-  background:linear-gradient(135deg, rgba(163,255,18,.13), rgba(0,229,255,.08));
+      list-style: none;
 
-  border:1px solid rgba(163,255,18,.32);
+      margin: 0 0 14px;
 
-  color:var(--lime);font-size:11.8px;font-weight:700;
+      padding: 6px 12px;
 
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
+      background: rgba(6, 9, 17, 0.55);
 
-  transition:.22s ease;
+      border: 1px solid var(--line);
 
-}
+      border-radius: var(--r-lg);
 
-.card-cta-left{display:inline-flex;align-items:center;gap:6px}
+    }
 
-.card-cta-left svg{flex-shrink:0}
 
-.card:hover .card-cta-inner{
+    .perks li {
 
-  background:linear-gradient(135deg, var(--lime), #b9ff47);
+      display: flex;
 
-  color:#050811;border-color:var(--lime);
+      align-items: center;
 
-  box-shadow:0 6px 18px rgba(163,255,18,.25);
+      gap: 8px;
 
-}
+      padding: 6px 0;
 
+      font-size: 12px;
 
-/* INPUTS & BUTTONS */
+      color: var(--text-main);
 
-select, input, textarea{
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 
-  width:100%;background:#080e1c;border:1px solid rgba(255,255,255,.12);
+    }
 
-  color:#fff;border-radius:12px;padding:11px 12px;font-size:13.5px;font-family:inherit;
 
-  outline:none;transition:border-color .2s, box-shadow .2s;
+    .perks li:last-child {
 
-}
+      border-bottom: none;
 
-select:focus,input:focus,textarea:focus{
+    }
 
-  border-color:var(--lime);box-shadow:0 0 0 3px rgba(163,255,18,.12);
 
-}
+    .perks li::before {
 
-.btn{
+      content: "";
 
-  border:0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:13px;
+      width: 6px;
 
-  cursor:pointer;width:100%;background:var(--lime);color:#060a12;margin-top:9px;
+      height: 6px;
 
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      border-radius: 50%;
 
-  transition:transform .18s ease, box-shadow .2s ease, filter .2s ease;
+      background: var(--accent);
 
-}
+      flex-shrink: 0;
 
-.btn:hover{filter:brightness(1.06);box-shadow:0 8px 22px rgba(163,255,18,.28);transform:translateY(-1px)}
+    }
 
-.btn:active{transform:translateY(0)}
 
-.btn.wa{background:linear-gradient(135deg,#25D366,#1ebe5d);color:#041309}
+    .form-row {
 
-.btn.wa:hover{box-shadow:0 8px 22px rgba(37,211,102,.32)}
+      margin-bottom: 12px;
 
-.btn.secondary{background:var(--surface-3);color:#fff;border:1px solid var(--border)}
+    }
 
-.btn.secondary:hover{box-shadow:none;border-color:rgba(255,255,255,.25)}
 
+    .form-row label {
 
-/* BALANCED PRODUCT MODAL */
+      display: block;
 
-.modal{
+      margin-bottom: 6px;
 
-  display:none;position:fixed;inset:0;z-index:60;
+      font-size: 11px;
 
-  background:rgba(2,5,12,.86);backdrop-filter:blur(8px);overflow:auto;padding:10px;
+      font-weight: 800;
 
-}
+      text-transform: uppercase;
 
-.modal.show{display:flex;align-items:center;justify-content:center;animation:fadeIn .18s ease}
+      letter-spacing: 0.6px;
 
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+      color: var(--accent-bright);
 
-.modal-box{
+    }
 
-  width:min(440px,95vw);background:var(--surface);border:1px solid rgba(255,255,255,.15);
 
-  border-radius:18px;padding:10px 13px 12px;position:relative;max-height:92vh;overflow:auto;
+    html[dir="rtl"] .form-row label {
 
-  box-shadow:0 22px 54px rgba(0,0,0,.78);
+      letter-spacing: 0;
 
-}
+      text-transform: none;
 
-.modal-top{
+      font-size: 12px;
 
-  position:sticky;top:-10px;z-index:12;
+    }
 
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
 
-  background:var(--surface);padding:2px 0 7px;margin-bottom:7px;
+    select, textarea {
 
-  border-bottom:1px solid var(--border);
+      width: 100%;
 
-}
+      background: var(--bg-surface);
 
-.retour-btn{
+      color: var(--text-main);
 
-  display:inline-flex;align-items:center;gap:4px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
 
-  background:rgba(163,255,18,.14);color:var(--lime);
+      border-radius: var(--r-md);
 
-  border:1px solid rgba(163,255,18,.4);border-radius:8px;
+      font-family: inherit;
 
-  padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer;
+      font-size: 13px;
 
-  transition:.2s ease;flex-shrink:0;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
 
-}
+    }
 
-.retour-btn:hover{background:var(--lime);color:#050811}
 
-.modal-close{
+    select {
 
-  background:rgba(25,37,64,.95);color:#e2e8f0;
+      padding: 10px 12px;
 
-  border:1px solid rgba(255,255,255,.16);border-radius:8px;
+      font-weight: 700;
 
-  width:24px;height:24px;cursor:pointer;
+      cursor: pointer;
 
-  display:grid;place-items:center;transition:.2s ease;flex-shrink:0;
+    }
 
-}
 
-.modal-close:hover{
+    textarea {
 
-  background:var(--danger);border-color:var(--danger);color:#fff;transform:scale(1.05);
+      min-height: 82px;
 
-}
+      padding: 10px 12px;
 
-.modal-title{font-family:'Space Grotesk',sans-serif;font-size:14.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      resize: vertical;
 
+    }
 
-.main-stage{
 
-  position:relative;border-radius:11px;overflow:hidden;
+    select:focus, textarea:focus {
 
-  background:#060a14;border:1px solid var(--border);
+      outline: none;
 
-  height:142px;max-height:24vh;display:flex;align-items:center;justify-content:center;
+      border-color: var(--accent);
 
-}
+      box-shadow: 0 0 0 3px var(--accent-soft);
 
-.main-stage img,
+    }
 
-.main-stage video{width:100%;height:100%;object-fit:contain;background:#04070f}
 
-.stage-counter{
+    textarea.error {
 
-  position:absolute;bottom:6px;right:6px;
+      border-color: var(--danger);
 
-  background:rgba(5,8,17,.85);color:var(--lime);border:1px solid rgba(163,255,18,.35);
+      box-shadow: 0 0 0 3px var(--danger-soft);
 
-  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
+    }
 
-}
 
-.thumbs-row{
+    .err-msg {
 
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;
+      display: none;
 
-}
+      margin-top: 6px;
 
-.thumb-item{
+      padding: 7px 10px;
 
-  position:relative;
+      border-radius: 9px;
 
-  height:38px;border-radius:8px;overflow:hidden;cursor:pointer;
+      background: var(--danger-soft);
 
-  border:1.5px solid rgba(255,255,255,.12);background:#060a14;padding:0;
+      border: 1px solid rgba(251, 113, 133, 0.35);
 
-  transition:.2s ease;display:flex;align-items:center;justify-content:center;
+      color: #fda4af;
 
-}
+      font-size: 11.5px;
 
-.thumb-item img{width:100%;height:100%;object-fit:cover;display:block}
+      font-weight: 700;
 
-.thumb-item.video-thumb{
+    }
 
-  color:var(--cyan);font-size:10px;font-weight:800;
 
-  background:linear-gradient(135deg,rgba(0,229,255,.16),rgba(163,255,18,.12));
+    .err-msg.show {
 
-}
+      display: block;
 
-.thumb-item.active{border-color:var(--lime);box-shadow:0 0 12px rgba(163,255,18,.3)}
+    }
 
 
-.modal-desc{
+    .btn {
 
-  color:var(--muted);font-size:11.5px;line-height:1.42;margin:7px 0;
+      width: 100%;
 
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      border: none;
 
-}
+      border-radius: var(--r-md);
 
-.modal-sub-box{
+      padding: 12px 16px;
 
-  background:rgba(8,14,28,.78);border:1px solid rgba(0,229,255,.2);
+      font-family: inherit;
 
-  border-radius:11px;padding:8px 10px;margin-top:4px;
+      font-size: 12.5px;
 
-}
+      font-weight: 800;
 
-.modal-label{display:block;color:#e2e8f0;font-size:11px;font-weight:700;margin-bottom:5px}
+      cursor: pointer;
 
-.modal-label span{color:var(--cyan);font-weight:600}
+      display: inline-flex;
 
-.modal-box select{padding:8px 10px;font-size:12px;border-radius:9px}
+      align-items: center;
 
-.modal-actions{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px}
+      justify-content: center;
 
-.modal-actions .btn{margin-top:0;padding:9px 12px;font-size:12px;border-radius:10px}
+      gap: 7px;
 
-.retour-bottom{
+      transition: transform 160ms var(--ease), filter 160ms var(--ease), background 160ms var(--ease);
 
-  margin-top:0;padding:9px 11px;border-radius:10px;
+    }
 
-  background:var(--surface-3);color:#e2e8f0;border:1px solid var(--border);
 
-  font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+    .btn-go {
 
-}
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
 
-.retour-bottom:hover{border-color:var(--lime);color:var(--lime)}
+      color: #05110c;
 
+      box-shadow: 0 10px 24px -8px rgba(52, 211, 153, 0.5);
 
-/* ADMIN & SHOWCASE FORM */
+    }
 
-#adminView{display:none}
 
-.admin-box{
+    .btn-go:hover {
 
-  background:var(--surface);border:1px solid var(--border);border-radius:22px;
+      filter: brightness(1.05);
 
-  padding:22px;margin-bottom:18px;box-shadow:0 14px 35px rgba(0,0,0,.3);
+      transform: translateY(-1px);
 
-}
+    }
 
-.admin-box h2,.admin-box h3{font-family:'Space Grotesk',sans-serif;margin-bottom:12px}
 
-.app-builder-box{
+    .btn-ghost {
 
-  position:relative;overflow:hidden;
+      background: var(--bg-surface-2);
 
-  background:linear-gradient(145deg, rgba(18,29,52,.95) 0%, rgba(10,16,30,.98) 100%);
+      color: var(--accent-bright);
 
-  border:1px solid rgba(163,255,18,.24);border-radius:26px;
+      border: 1px solid var(--accent-border);
 
-  padding:26px 24px;margin-bottom:20px;
+    }
 
-  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
 
-}
+    .btn-ghost:hover {
 
-.app-builder-box::before{
+      background: var(--accent-soft);
 
-  content:"";position:absolute;top:-90px;left:-90px;width:240px;height:240px;border-radius:50%;
+      transform: translateY(-1px);
 
-  background:radial-gradient(circle, rgba(0,229,255,.14), transparent 70%);pointer-events:none;
+    }
 
-}
 
-.builder-head{
+    /* Apps Section */
 
-  position:relative;z-index:1;
+    .app-grid {
 
-  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      display: flex;
 
-  padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--border);
+      flex-direction: column;
 
-}
+      gap: 8px;
 
-.builder-kicker{
+    }
 
-  display:inline-flex;align-items:center;gap:6px;
 
-  font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+    .app-item {
 
-  color:var(--lime);background:var(--lime-dim);border:1px solid rgba(163,255,18,.28);
+      display: flex;
 
-  padding:4px 10px;border-radius:999px;margin-bottom:8px;
+      align-items: center;
 
-}
+      justify-content: space-between;
 
-.builder-head h3{
+      gap: 10px;
 
-  font-family:'Space Grotesk',sans-serif;font-size:21px;margin-bottom:4px;
+      padding: 10px 12px;
 
-  background:linear-gradient(90deg,#ffffff,#cbd5e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      border-radius: var(--r-md);
 
-}
+      background: rgba(6, 9, 17, 0.6);
 
-.builder-sub{font-size:12.5px;color:var(--muted)}
+      border: 1px solid var(--line);
 
-.builder-step{
+      transition: border-color 180ms var(--ease);
 
-  position:relative;z-index:1;
+    }
 
-  background:rgba(8,14,28,.72);border:1px solid rgba(255,255,255,.07);
 
-  border-radius:18px;padding:16px;margin-bottom:14px;
+    .app-item:hover {
 
-}
+      border-color: var(--accent-border);
 
-.step-label{
+    }
 
-  display:flex;align-items:center;gap:8px;
 
-  font-size:12px;font-weight:700;color:#e2e8f0;letter-spacing:.3px;margin-bottom:12px;
+    .app-title {
 
-}
+      font-family: "Plus Jakarta Sans", sans-serif;
 
-.step-num{
+      font-size: 13px;
 
-  width:22px;height:22px;border-radius:7px;
+      font-weight: 800;
 
-  background:linear-gradient(135deg,var(--lime),var(--cyan));
+    }
 
-  color:#050811;font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0;
 
-}
+    .app-btns {
 
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      display: inline-flex;
 
-.full{grid-column:1/-1}
+      align-items: center;
 
-.field-wrap{position:relative}
+      gap: 6px;
 
-.field-hint{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:600}
+    }
 
-.price-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 
-.price-pill-box{
+    .icon-btn {
 
-  background:#060b16;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px;
+      width: 30px;
 
-  transition:border-color .2s, transform .2s;
+      height: 30px;
 
-}
+      border-radius: 8px;
 
-.price-pill-box:focus-within{border-color:var(--lime);transform:translateY(-1px)}
+      display: inline-flex;
 
-.price-pill-tag{
+      align-items: center;
 
-  display:flex;align-items:center;justify-content:space-between;
+      justify-content: center;
 
-  font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:6px;
+      text-decoration: none;
 
-}
+      cursor: pointer;
 
-.price-pill-tag span:last-child{color:var(--muted);font-size:10px}
+      transition: transform 150ms var(--ease), background 150ms var(--ease);
 
-.price-pill-box input{padding:8px 10px;font-size:13px;border-radius:10px;background:#0a1122}
+    }
 
-.trial-note-bar{
 
-  margin-bottom:10px;padding:8px 12px;border-radius:11px;
+    .icon-btn:hover {
 
-  background:rgba(163,255,18,.08);border:1px solid rgba(163,255,18,.24);
+      transform: translateY(-1px);
 
-  color:#d9f99d;font-size:11.5px;font-weight:600;
+    }
 
-}
 
+    .copy-btn {
 
-.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      background: rgba(148, 163, 184, 0.12);
 
-.file-drop{
+      border: 1px solid rgba(148, 163, 184, 0.25);
 
-  background:#060b16;border:1px dashed rgba(0,229,255,.32);border-radius:16px;
+      color: var(--text-main);
 
-  padding:12px;font-size:12px;color:var(--muted);transition:border-color .2s, background .2s;
+    }
 
-}
 
-.file-drop:hover{border-color:var(--lime);background:rgba(163,255,18,.03)}
+    .dl-btn {
 
-.file-drop.video-slot{border-color:rgba(163,255,18,.38);background:rgba(163,255,18,.025)}
+      background: var(--accent-soft);
 
-.file-drop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+      border: 1px solid var(--accent-border);
 
-.file-drop-head span{color:#e2e8f0;font-weight:700;font-size:12px}
+      color: var(--accent-bright);
 
-.clear-slot-btn{
+    }
 
-  background:rgba(255,77,109,.12);color:#ff8fa3;border:1px solid rgba(255,77,109,.3);
 
-  border-radius:7px;padding:3px 8px;font-size:10.5px;font-weight:700;cursor:pointer;
+    /* Footer */
 
-}
+    footer {
 
-.clear-slot-btn:hover{background:var(--danger);color:#fff}
+      margin-top: 26px;
 
-.preview-box{
+      padding-top: 18px;
 
-  margin-top:9px;height:82px;border-radius:11px;background:#090f1d;
+      border-top: 1px solid var(--line);
 
-  border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;
+      text-align: center;
 
-  overflow:hidden;color:#64748b;font-size:11px;
+      font-size: 11.5px;
 
-}
+      color: var(--text-dim);
 
-.preview-box img,
+      line-height: 1.8;
 
-.preview-box video{width:100%;height:100%;object-fit:contain}
+    }
 
 
-.builder-actions{
+    footer .brand-foot {
 
-  position:relative;z-index:1;
+      display: block;
 
-  display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;
+      font-size: 13px;
 
-}
+      font-weight: 800;
 
-.btn.save-glow{
+      letter-spacing: 2px;
 
-  background:linear-gradient(135deg,var(--lime),#c8ff57);
+      color: var(--accent-bright);
 
-  color:#050811;font-weight:800;font-size:14px;padding:13px 20px;border-radius:14px;
+      margin-bottom: 4px;
 
-  box-shadow:0 10px 28px rgba(163,255,18,.25);margin-top:0;
+    }
 
-}
 
-.btn.save-glow:hover{box-shadow:0 14px 34px rgba(163,255,18,.38);transform:translateY(-2px)}
+    /* Toast */
 
-.builder-actions .btn.secondary{margin-top:0;padding:13px 18px;border-radius:14px}
+    .toast-wrap {
 
+      position: fixed;
 
-.admin-list{display:grid;gap:10px}
+      bottom: 18px;
 
-.admin-row{
+      left: 50%;
 
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
+      transform: translateX(-50%) translateY(20px);
 
-  padding:12px 14px;background:#080e1c;border:1px solid var(--border);border-radius:14px;font-size:13.5px;
+      z-index: 999;
 
-}
+      width: calc(100% - 32px);
 
-.admin-row-actions{display:flex;gap:8px;flex-shrink:0}
+      max-width: 420px;
 
-.smallbtn{
+      opacity: 0;
 
-  border:1px solid var(--border);background:var(--surface-3);color:#fff;
+      pointer-events: none;
 
-  border-radius:9px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;
+      transition: opacity 220ms var(--ease), transform 260ms var(--ease);
 
-}
+    }
 
-.smallbtn:hover{border-color:var(--lime);color:var(--lime)}
 
-.smallbtn.delete{color:#ff8fa3;border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.08)}
+    .toast-wrap.open {
 
-.smallbtn.delete:hover{background:var(--danger);color:#fff}
+      opacity: 1;
 
-#login{max-width:430px;margin:40px auto}
+      transform: translateX(-50%) translateY(0);
 
-.hidden{display:none!important}
+      pointer-events: auto;
 
-.empty{padding:42px 20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:18px;grid-column:1/-1}
+    }
 
 
-/* FLOATING CONTROLS & FOOTER */
+    .toast-card {
 
-.float-stack{
+      display: flex;
 
-  position:fixed;right:18px;bottom:18px;z-index:25;
+      align-items: center;
 
-  display:flex;flex-direction:column;gap:10px;align-items:center;
+      justify-content: space-between;
 
-}
+      gap: 10px;
 
-.top-float{
+      padding: 11px 14px;
 
-  width:42px;height:42px;border-radius:50%;
+      border-radius: 12px;
 
-  background:var(--surface-3);color:#e2e8f0;border:1px solid var(--border);
+      background: #0d1526;
 
-  display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);
+      border: 1px solid var(--accent-border);
 
-  opacity:0;pointer-events:none;transition:.22s ease;
+      color: var(--text-main);
 
-}
+      font-size: 12px;
 
-.top-float.show{opacity:1;pointer-events:auto}
+      font-weight: 700;
 
-.top-float:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
 
-.wa-float{
+    }
 
-  width:52px;height:52px;border-radius:50%;background:var(--wa);color:#fff;
 
-  display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.42);
+    .toast-card.err {
 
-  border:none;cursor:pointer;transition:transform .2s ease;
+      border-color: rgba(251, 113, 133, 0.6);
 
-}
+    }
 
-.wa-float:hover{transform:scale(1.08)}
 
-footer{
+    .toast-x {
 
-  position:relative;z-index:1;text-align:center;color:#64748b;font-size:12px;
+      background: none;
 
-  padding:26px 16px;border-top:1px solid var(--border);background:rgba(5,8,17,.6);
+      border: none;
 
-}
+      color: var(--text-dim);
 
-footer strong{color:#cbd5e1}
+      font-size: 15px;
 
+      cursor: pointer;
 
-/* TOAST */
+      padding: 2px 6px;
 
-.toast{
+    }
 
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
 
-  background:var(--surface-3);color:#fff;border:1px solid var(--lime);
+    @media (max-width: 520px) {
 
-  padding:11px 20px;border-radius:999px;font-size:13px;font-weight:600;
+      .utility-bar {
 
-  box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:100;opacity:0;transition:.3s ease;
+        padding: 9px 11px;
 
-  text-align:center;max-width:92vw;
+      }
 
-}
 
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+      .time-strip {
 
+        padding: 9px 11px;
 
-/* TABLET (601px - 1024px) */
+      }
 
-@media(max-width:1024px){
 
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+      .panel {
 
-  .hero{padding:28px 22px}
+        padding: 15px 13px;
 
-  .hero-grid{grid-template-columns:1fr}
+        border-radius: 18px;
 
-  .price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      }
 
-}
 
+      .panel-head {
 
-/* MOBILE (<= 600px) */
+        flex-direction: column;
 
-@media(max-width:600px){
+        align-items: flex-start;
 
-  .top{padding:12px 14px}
+      }
 
-  .brand{font-size:16px}
+    }
 
-  .brand-logo{width:36px;height:36px;font-size:15px}
-
-  .promo-ad-banner{padding:13px 14px;border-radius:16px;gap:10px}
-
-  .promo-ad-actions{width:100%;justify-content:space-between}
-
-  .promo-cta-btn{flex:1;justify-content:center}
-
-  .hero{padding:20px 15px;border-radius:22px}
-
-  .hero-grid{grid-template-columns:1fr;gap:16px}
-
-  .hero-brand-strip{padding:8px 12px;border-radius:14px;gap:8px}
-
-  .hero h1{font-size:25px}
-
-  .hero p{font-size:13px;padding:8px 12px}
-
-  .sub-counter-panel{padding:16px 14px;border-radius:20px}
-
-  .sub-plans-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-
-  .side-features{grid-template-columns:1fr 1fr}
-
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-
-  .card{border-radius:18px}
-
-  .card-bottom-badge{font-size:8.8px;padding:3px 7px;margin-bottom:7px}
-
-  .card-quality{font-size:8.5px;padding:3px 6px;top:8px;right:8px}
-
-  .photo{height:130px}
-
-  .app-icon-tile{width:66px;height:66px;border-radius:20px}
-
-  .app-icon-letters{font-size:21px}
-
-  .info{padding:10px 11px 11px}
-
-  .info h3{font-size:14.5px}
-
-  .card-mini-icon{width:24px;height:24px;border-radius:7px}
-
-  .desc{font-size:11.2px;-webkit-line-clamp:2}
-
-  .card-platform-icons{gap:4px;margin-top:8px;padding-top:7px}
-
-  .plat-chip{font-size:9px;padding:2px 5px}
-
-  .card-cta{padding-top:9px}
-
-  .card-cta-inner{font-size:10.5px;padding:7px 9px;border-radius:10px}
-
-  .formgrid,.media-grid,.price-grid{grid-template-columns:1fr}
-
-  .full{grid-column:auto}
-
-  .app-builder-box{padding:18px 14px;border-radius:20px}
-
-  .modal-box{width:min(380px,94vw);padding:9px 11px 11px}
-
-  .main-stage{height:118px;max-height:21vh}
-
-  .thumb-item{height:34px}
-
-}
-
-</style>
+  </style>
 
 </head>
 
 <body>
 
+  <div class="wrap">
 
-<header>
+    <div class="utility-bar">
 
-  <div class="top">
+      <div class="live-group">
 
-    <div class="brand-wrap">
+        <span class="live-badge">
 
-      <a class="brand-logo" id="ytAdminLogo" href="?admin=1" title="Administration">YT</a>
+          <span class="pulse-dot"></span>
 
-      <div>
+          <span data-i18n="liveStatus">Service actif</span>
 
-        <div class="brand">YOUNES <span>TECHNIQUE</span></div>
-
-        <div class="tag">IPTV 4K • APPLICATIONS</div>
+        </span>
 
       </div>
+
+
+      <button type="button" class="lang-switch" id="languageBtn" onclick="changeLanguage()">
+
+        <span id="languageBtnLabel">العربية</span>
+
+      </button>
+
+    </div>
+
+
+    <div class="time-strip" aria-live="polite">
+
+      <span class="time-main">
+
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+
+        </svg>
+
+        <span id="liveClockDigits">--:--:--</span>
+
+      </span>
+
+      <span class="time-meta">
+
+        <span id="liveClockDate">---</span>
+
+        <span class="tz-tag">CASABLANCA</span>
+
+      </span>
+
+    </div>
+
+
+    <header class="brand-hero">
+
+      <div class="brand-emblem" aria-hidden="true">
+
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.3">
+
+          <polygon points="6 4 20 12 6 20 6 4" fill="rgba(52, 211, 153, 0.22)"/>
+
+        </svg>
+
+      </div>
+
+      <h1>YOUNES <span>TECHNIQUE</span></h1>
+
+      <div class="brand-pill" data-i18n="brandTag">IPTV PREMIUM SERVICES</div>
+
+      <p data-i18n="intro">Bienvenue chez Younes Technique. Découvrez nos services IPTV et choisissez l'offre qui vous convient.</p>
+
+    </header>
+
+
+    <!-- Subscribers Showcase (Auto +4 every 30 min silently all year) -->
+
+    <section class="subs-panel" aria-labelledby="subs-heading">
+
+      <div class="subs-top">
+
+        <div class="subs-left">
+
+          <h2 id="subs-heading" class="subs-title" lang="fr">Abonnés</h2>
+
+          <span class="online-tag">
+
+            <span class="online-dot"></span>
+
+            <span>ONLINE</span>
+
+          </span>
+
+        </div>
+
+        <div id="subscribersTotalCount" class="subs-total">1535</div>
+
+      </div>
+
+
+      <div class="subs-trust-msg" data-i18n="subsTrustMessage">
+
+        Merci pour votre confiance continue envers Younes Technique. Votre fidélité et votre satisfaction sont notre priorité chaque jour de l'année.
+
+      </div>
+
+
+      <div class="subs-grid">
+
+        <div class="subs-item">
+
+          <div class="subs-item-label" lang="fr">3 MOIS</div>
+
+          <div id="tier3Count" class="subs-item-num">460</div>
+
+        </div>
+
+        <div class="subs-item">
+
+          <div class="subs-item-label" lang="fr">6 MOIS</div>
+
+          <div id="tier6Count" class="subs-item-num">537</div>
+
+        </div>
+
+        <div class="subs-item">
+
+          <div class="subs-item-label" lang="fr">12 MOIS</div>
+
+          <div id="tier12Count" class="subs-item-num">538</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <main class="stack">
+
+      <!-- TEST 24H -->
+
+      <section class="panel" aria-labelledby="test-h">
+
+        <div class="panel-head">
+
+          <div class="panel-title-wrap">
+
+            <div class="badge-icon">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2 id="test-h" data-i18n="testTitle">TEST IPTV 24H</h2>
+
+              <small class="panel-sub" data-i18n="testSubtitle">Découvrez notre service</small>
+
+            </div>
+
+          </div>
+
+          <div class="test-right">
+
+            <span id="test24hCount" class="test-pill">513</span>
+
+            <span class="free-chip" data-i18n="freeTag">ESSAI GRATUIT 24H</span>
+
+          </div>
+
+        </div>
+
+
+        <p class="panel-desc" data-i18n="testDescription">Profitez d'une période d'essai de 24 heures pour découvrir notre expérience de divertissement.</p>
+
+
+        <ul class="perks">
+
+          <li data-i18n="test1">Chaînes TV en direct</li>
+
+          <li data-i18n="test2">Films et nouveautés</li>
+
+          <li data-i18n="test3">Séries et épisodes</li>
+
+          <li data-i18n="test4">Qualité de diffusion selon votre connexion</li>
+
+          <li data-i18n="test5">Appareils compatibles</li>
+
+        </ul>
+
+
+        <button type="button" class="btn btn-go" onclick="sendTest()">
+
+          <span data-i18n="testButton">DEMANDER MON TEST 24H</span>
+
+        </button>
+
+      </section>
+
+
+      <!-- SUBSCRIPTION -->
+
+      <section class="panel" aria-labelledby="sub-h">
+
+        <div class="panel-head">
+
+          <div class="panel-title-wrap">
+
+            <div class="badge-icon alt">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7.3L12 16.7l-6.3 4.6 2.3-7.3-6-4.6h7.6z"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2 id="sub-h" data-i18n="subTitle">ACTIVATION ABONNEMENT</h2>
+
+              <small class="panel-sub" data-i18n="subSubtitle">Choisissez votre durée</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <p class="panel-desc" data-i18n="subDescription">Vous souhaitez continuer à profiter de notre service ? Sélectionnez la durée de votre abonnement et envoyez votre demande d'activation.</p>
+
+
+        <div class="form-row">
+
+          <label for="duration" data-i18n="durationLabel">CHOISIR LA DURÉE :</label>
+
+          <select id="duration">
+
+            <option value="1 mois" data-i18n="month1">1 MOIS</option>
+
+            <option value="3 mois" data-i18n="month3">3 MOIS</option>
+
+            <option value="6 mois" data-i18n="month6">6 MOIS</option>
+
+            <option value="12 mois" data-i18n="month12">12 MOIS</option>
+
+            <option value="24 mois" data-i18n="month24">24 MOIS</option>
+
+          </select>
+
+        </div>
+
+
+        <ul class="perks">
+
+          <li data-i18n="sub1">Chaînes TV</li>
+
+          <li data-i18n="sub2">Bibliothèque de films</li>
+
+          <li data-i18n="sub3">Séries et divertissements</li>
+
+          <li data-i18n="sub4">Service selon l'offre sélectionnée</li>
+
+        </ul>
+
+
+        <button type="button" class="btn btn-go" onclick="sendSubscription()">
+
+          <span data-i18n="subButton">DEMANDER L'ACTIVATION</span>
+
+        </button>
+
+      </section>
+
+
+      <!-- SUPPORT -->
+
+      <section class="panel" aria-labelledby="sup-h">
+
+        <div class="panel-head">
+
+          <div class="panel-title-wrap">
+
+            <div class="badge-icon">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2 id="sup-h" data-i18n="supportTitle">SUPPORT TECHNIQUE</h2>
+
+              <small class="panel-sub" data-i18n="supportSubtitle">Nous sommes à votre écoute</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <p class="panel-desc" data-i18n="supportDescription">Vous rencontrez un problème avec votre application ou votre abonnement ? Contactez notre support technique pour obtenir de l'aide.</p>
+
+
+        <ul class="perks">
+
+          <li data-i18n="support1">Problème d'installation</li>
+
+          <li data-i18n="support2">Problème de connexion</li>
+
+          <li data-i18n="support3">Problème de lecture</li>
+
+          <li data-i18n="support4">Configuration de l'application</li>
+
+          <li data-i18n="support5">Assistance et informations</li>
+
+        </ul>
+
+
+        <div class="form-row">
+
+          <label for="problem" data-i18n="problemLabel">DÉCRIVEZ VOTRE PROBLÈME :</label>
+
+          <textarea
+
+            id="problem"
+
+            data-i18n-placeholder="problemPlaceholder"
+
+            placeholder="Bonjour, j'ai un problème avec..."
+
+            oninput="clearProblemError()"
+
+          ></textarea>
+
+          <div id="problemError" class="err-msg" role="alert">
+
+            <span id="problemErrorText" data-i18n="emptyProblem">Veuillez décrire votre problème avant d'envoyer.</span>
+
+          </div>
+
+        </div>
+
+
+        <button type="button" class="btn btn-ghost" onclick="sendSupport()">
+
+          <span data-i18n="supportButton">CONTACTER LE SUPPORT</span>
+
+        </button>
+
+      </section>
+
+
+      <!-- APPS DOWNLOAD -->
+
+      <section class="panel" aria-labelledby="apps-h">
+
+        <div class="panel-head">
+
+          <div class="panel-title-wrap">
+
+            <div class="badge-icon alt">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2 id="apps-h" data-i18n="appsTitle">TÉLÉCHARGEMENT APPLICATION</h2>
+
+              <small class="panel-sub" data-i18n="appsSubtitle">Icônes de téléchargement et copie du code</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="app-grid">
+
+          <div class="app-item">
+
+            <span class="app-title">Ultra vip</span>
+
+            <div class="app-btns">
+
+              <button type="button" class="icon-btn copy-btn" data-app-copy="Ultra vip" onclick="copyAppCode('2590694', 'Ultra vip')">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+
+              </button>
+
+              <a class="icon-btn dl-btn" data-app-dl="Ultra vip" href="http://go.aftvnews.com/2590694" target="_blank" rel="noopener noreferrer">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="app-item">
+
+            <span class="app-title">Pipo player</span>
+
+            <div class="app-btns">
+
+              <button type="button" class="icon-btn copy-btn" data-app-copy="Pipo player" onclick="copyAppCode('6000929', 'Pipo player')">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+
+              </button>
+
+              <a class="icon-btn dl-btn" data-app-dl="Pipo player" href="https://go.aftvnews.com/6000929" target="_blank" rel="noopener noreferrer">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="app-item">
+
+            <span class="app-title">BIGO 12K</span>
+
+            <div class="app-btns">
+
+              <button type="button" class="icon-btn copy-btn" data-app-copy="BIGO 12K" onclick="copyAppCode('7252448', 'BIGO 12K')">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+
+              </button>
+
+              <a class="icon-btn dl-btn" data-app-dl="BIGO 12K" href="http://go.aftvnews.com/7252448" target="_blank" rel="noopener noreferrer">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="app-item">
+
+            <span class="app-title">Lamyar web</span>
+
+            <div class="app-btns">
+
+              <button type="button" class="icon-btn copy-btn" data-app-copy="Lamyar web" onclick="copyAppCode('9075637', 'Lamyar web')">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+
+              </button>
+
+              <a class="icon-btn dl-btn" data-app-dl="Lamyar web" href="http://go.aftvnews.com/9075637" target="_blank" rel="noopener noreferrer">
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <footer>
+
+      <span class="brand-foot">YOUNES TECHNIQUE</span>
+
+      <div data-i18n="footerServices">IPTV SERVICES • TEST • ACTIVATION • SUPPORT</div>
+
+      <div data-i18n="footerCopyright">© 2026 - Tous droits réservés.</div>
+
+    </footer>
+
+  </div>
+
+
+  <div id="toast" class="toast-wrap" role="status" aria-live="polite">
+
+    <div id="toastBox" class="toast-card">
+
+      <span id="toastMessage"></span>
+
+      <button type="button" class="toast-x" onclick="hideToast()" aria-label="Close">×</button>
 
     </div>
 
   </div>
 
-</header>
 
+  <script>
 
-<main>
+    const whatsapp = "212650443149";
 
-  <!-- STOREFRONT VIEW -->
+    const PANEL_TIMEZONE = "Africa/Casablanca";
 
-  <section id="storeView">
+    const HALF_HOUR_MS = 30 * 60 * 1000;
 
-    <!-- TOP BANNER -->
 
-    <div class="promo-ad-banner" id="topAdCard">
+    const DEFAULT_STATS = {
 
-      <div class="promo-ad-left">
+      test24h: 513,
 
-        <span class="promo-tag-badge">24H GRATUIT</span>
+      tier3: 460,
 
-        <div class="promo-ad-copy">
+      tier6: 537,
 
-          <div class="promo-ad-headline">Streaming ultra-fluide sans coupure — <span>24 heures gratuites sur WhatsApp</span></div>
+      tier12: 538,
 
-          <div class="promo-ad-sub">Compatible Smart TV, Android TV et mobile • Support réactif avec <strong>YOUNES TECHNIQUE</strong>.</div>
+      autoStartTimestamp: Date.now(),
 
-        </div>
+      appliedHalfHours: 0
 
-      </div>
+    };
 
-      <div class="promo-ad-actions">
+    const STORAGE_KEY = "younes_technique_stats_v8";
 
-        <button class="promo-cta-btn" type="button" onclick="orderFeaturedAd()">
 
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.664-1.037-5.168-2.92-7.051A9.905 9.905 0 0 0 12.031 2zm5.818 14.273c-.246.693-1.428 1.326-1.984 1.408-.506.076-1.148.107-1.853-.117-.428-.135-.977-.316-1.68-.619-2.953-1.275-4.881-4.248-5.029-4.445-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.031-2.461.271-.295.59-.369.787-.369.197 0 .394.002.566.01.182.008.426-.069.666.508.246.592.838 2.043.912 2.191.074.148.123.32.025.518-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.604.172.295.765 1.262 1.643 2.045 1.129 1.006 2.081 1.318 2.377 1.466.295.148.467.123.64-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.723.812 2.018.96.295.148.492.221.566.344.074.123.074.713-.172 1.406z"/></svg>
+    function loadStats() {
 
-          <span>24h Gratuit</span>
+      try {
 
-        </button>
+        const raw = localStorage.getItem(STORAGE_KEY);
 
-        <button class="promo-close-btn" type="button" onclick="$('topAdCard').classList.add('hidden')" title="Masquer" aria-label="Close">
+        if (!raw) {
 
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          const initial = { ...DEFAULT_STATS, autoStartTimestamp: Date.now(), appliedHalfHours: 0 };
 
-        </button>
+          saveStats(initial);
 
-      </div>
+          return initial;
 
-    </div>
+        }
 
+        const parsed = JSON.parse(raw);
 
-    <div class="hero">
+        return {
 
-      <div class="hero-grid">
+          test24h: Number.isFinite(Number(parsed.test24h)) && Number(parsed.test24h) >= 0 ? Number(parsed.test24h) : DEFAULT_STATS.test24h,
 
-        <div>
+          tier3: Number.isFinite(Number(parsed.tier3)) && Number(parsed.tier3) >= 0 ? Number(parsed.tier3) : DEFAULT_STATS.tier3,
 
-          <div class="hero-badges">
+          tier6: Number.isFinite(Number(parsed.tier6)) && Number(parsed.tier6) >= 0 ? Number(parsed.tier6) : DEFAULT_STATS.tier6,
 
-            <span class="badge-pill"><span class="pulse-dot"></span> Serveurs &amp; Apps 2027</span>
+          tier12: Number.isFinite(Number(parsed.tier12)) && Number(parsed.tier12) >= 0 ? Number(parsed.tier12) : DEFAULT_STATS.tier12,
 
-            <span class="badge-pill cyan">24h Gratuit</span>
+          autoStartTimestamp: Number.isFinite(Number(parsed.autoStartTimestamp)) && Number(parsed.autoStartTimestamp) > 0 ? Number(parsed.autoStartTimestamp) : Date.now(),
 
-          </div>
+          appliedHalfHours: Number.isFinite(Number(parsed.appliedHalfHours)) && Number(parsed.appliedHalfHours) >= 0 ? Number(parsed.appliedHalfHours) : 0
 
-          <div class="hero-brand-strip">
+        };
 
-            <span class="hero-brand-en">YOUNES TECHNIQUE • IPTV &amp; APPS</span>
+      } catch (e) {
 
-          </div>
+        return { ...DEFAULT_STATS, autoStartTimestamp: Date.now(), appliedHalfHours: 0 };
 
-          <h1><span class="headline-accent">L'excellence du streaming IPTV &amp; Applications</span></h1>
+      }
 
-          <p>Découvrez notre sélection officielle d'applications haute performance. Cliquez sur un produit pour consulter ses photos, sa vidéo et choisir <strong>24 heures — GRATUIT</strong> ou votre durée d'abonnement.</p>
+    }
 
 
-          <div class="hero-stats">
+    function saveStats(stats) {
 
-            <div class="stat">
+      try {
 
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
 
-              <span>24 heures — GRATUIT</span>
+      } catch (e) {}
 
-            </div>
+    }
 
-            <div class="stat">
 
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    let statsData = loadStats();
 
-              <span>Réponse rapide</span>
+    let currentLanguage = "fr";
 
-            </div>
+    let toastTimer = null;
 
-            <div class="stat">
 
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    // زيادة تلقائية صامتة: +4 مشتركين كل 30 دقيقة على مدار السنة (1 لـ 3 أشهر، 1 لـ 6 أشهر، 2 لـ 12 شهراً)
 
-              <span>Support technique dédié</span>
+    function syncAutoHalfHourSubscribers(animate = true) {
 
-            </div>
+      const now = Date.now();
 
-          </div>
+      const totalElapsedHalfHours = Math.floor((now - statsData.autoStartTimestamp) / HALF_HOUR_MS);
 
-        </div>
+      const pendingHalfHours = totalElapsedHalfHours - statsData.appliedHalfHours;
 
 
-        <div class="hero-side-card">
+      if (pendingHalfHours > 0) {
 
-          <div class="side-top">
+        for (let i = 0; i < pendingHalfHours; i++) {
 
-            <span class="side-pill">24 HEURES — GRATUIT</span>
+          statsData.tier3 += 1;
 
-            <span class="side-live">● <span id="sideSubscribersMini">53,247</span> abonnés</span>
+          statsData.tier6 += 1;
 
-          </div>
+          statsData.tier12 += 2;
 
-          <div class="side-heading">Assistance directe &amp; configuration</div>
+        }
 
-          <p class="side-copy">Cliquez sur l'application de votre choix dans le catalogue ou contactez-nous directement sur WhatsApp.</p>
+        statsData.appliedHalfHours = totalElapsedHalfHours;
 
-          <div class="side-features">
+        saveStats(statsData);
 
-            <div class="side-chip">Smart TV &amp; Box<span>4K / FHD</span></div>
+        renderStatsCards(animate ? "all" : null);
 
-            <div class="side-chip">Android &amp; Mobile<span>Fluide &amp; Stable</span></div>
+      }
 
-          </div>
+    }
 
-          <div class="side-devices-wrap">
 
-            <span class="side-devices-label">Appareils &amp; systèmes compatibles</span>
+    const translations = {
 
-            <div class="side-devices">
+      fr: {
 
-              <span class="device-tag">Samsung TV</span>
+        languageButton: "العربية",
 
-              <span class="device-tag">LG</span>
+        liveStatus: "Service actif",
 
-              <span class="device-tag">Roku TV</span>
+        brandTag: "IPTV PREMIUM SERVICES",
 
-              <span class="device-tag">MAG</span>
+        intro: "Bienvenue chez Younes Technique. Découvrez nos services IPTV et choisissez l'offre qui vous convient.",
 
-              <span class="device-tag">Windows</span>
+        subsTrustMessage: "Merci pour votre confiance continue envers Younes Technique. Votre fidélité et votre satisfaction sont notre priorité chaque jour de l'année.",
 
-            </div>
+        testTitle: "TEST IPTV 24H",
 
-          </div>
+        testSubtitle: "Découvrez notre service",
 
-          <button class="btn wa" type="button" onclick="directWhatsApp()">
+        freeTag: "ESSAI GRATUIT 24H",
 
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.664-1.037-5.168-2.92-7.051A9.905 9.905 0 0 0 12.031 2zm5.818 14.273c-.246.693-1.428 1.326-1.984 1.408-.506.076-1.148.107-1.853-.117-.428-.135-.977-.316-1.68-.619-2.953-1.275-4.881-4.248-5.029-4.445-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.031-2.461.271-.295.59-.369.787-.369.197 0 .394.002.566.01.182.008.426-.069.666.508.246.592.838 2.043.912 2.191.074.148.123.32.025.518-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.604.172.295.765 1.262 1.643 2.045 1.129 1.006 2.081 1.318 2.377 1.466.295.148.467.123.64-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.723.812 2.018.96.295.148.492.221.566.344.074.123.074.713-.172 1.406z"/></svg>
+        testDescription: "Profitez d'une période d'essai de 24 heures pour découvrir notre expérience de divertissement.",
 
-            <span>24 heures — GRATUIT</span>
+        test1: "Chaînes TV en direct",
 
-          </button>
+        test2: "Films et nouveautés",
 
-        </div>
+        test3: "Séries et épisodes",
 
-      </div>
+        test4: "Qualité de diffusion selon votre connexion",
 
-    </div>
+        test5: "Appareils compatibles",
 
+        testButton: "DEMANDER MON TEST 24H",
 
-    <div class="toolbar">
+        subTitle: "ACTIVATION ABONNEMENT",
 
-      <div class="section-title-group">
+        subSubtitle: "Choisissez votre durée",
 
-        <h2>Catalogue d'applications</h2>
+        subDescription: "Vous souhaitez continuer à profiter de notre service ? Sélectionnez la durée de votre abonnement et envoyez votre demande d'activation.",
 
-        <span class="count" id="productCount">0</span>
+        durationLabel: "CHOISIR LA DURÉE :",
 
-      </div>
+        month1: "1 MOIS",
 
-      <div class="search-box">
+        month3: "3 MOIS",
 
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        month6: "6 MOIS",
 
-        <input id="searchInput" type="search" placeholder="Rechercher une application..." oninput="renderStore()">
+        month12: "12 MOIS",
 
-      </div>
+        month24: "24 MOIS",
 
-    </div>
+        sub1: "Chaînes TV",
 
+        sub2: "Bibliothèque de films",
 
-    <div class="grid" id="products"></div>
+        sub3: "Séries et divertissements",
 
+        sub4: "Service selon l'offre sélectionnée",
 
-    <div class="modal" id="productModal" onclick="if(event.target===this)closeProductModal()">
+        subButton: "DEMANDER L'ACTIVATION",
 
-      <div class="modal-box">
+        supportTitle: "SUPPORT TECHNIQUE",
 
-        <div class="modal-top">
+        supportSubtitle: "Nous sommes à votre écoute",
 
-          <button class="retour-btn" onclick="closeProductModal()">
+        supportDescription: "Vous rencontrez un problème avec votre application ou votre abonnement ? Contactez notre support technique pour obtenir de l'aide.",
 
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        support1: "Problème d'installation",
 
-            <span>Retour</span>
+        support2: "Problème de connexion",
 
-          </button>
+        support3: "Problème de lecture",
 
-          <h2 class="modal-title" id="modalName"></h2>
+        support4: "Configuration de l'application",
 
-          <button class="modal-close" onclick="closeProductModal()" aria-label="Fermer">
+        support5: "Assistance et informations",
 
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        problemLabel: "DÉCRIVEZ VOTRE PROBLÈME :",
 
-          </button>
+        problemPlaceholder: "Bonjour, j'ai un problème avec...",
 
-        </div>
+        supportButton: "CONTACTER LE SUPPORT",
 
-        <div id="modalGallery"></div>
+        emptyProblem: "Veuillez décrire votre problème avant d'envoyer.",
 
-        <p class="modal-desc" id="modalDesc"></p>
+        openingWhatsApp: "Ouverture de WhatsApp avec votre message...",
 
-        <div class="modal-sub-box">
+        appsTitle: "TÉLÉCHARGEMENT APPLICATION",
 
-          <label class="modal-label" for="modalDuration">Choisir l'option / durée <span>(24h gratuit ou abonnement)</span></label>
+        appsSubtitle: "Icônes de téléchargement et copie du code",
 
-          <select id="modalDuration"></select>
+        copyTitle: "Copier le code",
 
-        </div>
+        downloadTitle: "Télécharger",
 
-        <div class="modal-actions">
+        copiedCodeToast: "Code copié :",
 
-          <button class="btn wa" id="modalOrder"></button>
+        footerServices: "IPTV SERVICES • TEST • ACTIVATION • SUPPORT",
 
-          <button class="retour-bottom" onclick="closeProductModal()">← Retour</button>
+        footerCopyright: "© 2026 - Tous droits réservés.",
 
-        </div>
+        testMessage: "Bonjour Younes Technique\n\nJe souhaite demander un test IPTV gratuit de 24H.\nMerci de me contacter.",
 
-      </div>
+        subMessage: "Bonjour Younes Technique\n\nJe souhaite demander l'activation d'un abonnement IPTV.\nDurée choisie : ",
 
-    </div>
+        subEnd: "\n\nMerci de me contacter pour la suite.",
 
+        supportMessage: "Bonjour Younes Technique\n\nJ'ai besoin d'une assistance technique.\n\nMon problème : "
 
-    <!-- ELEGANT BOTTOM SUBSCRIBERS CARD WITH NOTE -->
+      },
 
-    <div class="sub-counter-panel" id="bottomSubscribersSection" aria-live="polite">
+      ar: {
 
-      <div class="sub-counter-top">
+        languageButton: "Français",
 
-        <div class="sub-counter-left">
+        liveStatus: "الخدمة متاحة",
 
-          <div class="sub-live-icon">
+        brandTag: "خدمات IPTV المميزة",
 
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        intro: "مرحباً بكم لدى Younes Technique. اكتشفوا خدمات IPTV واختاروا الخدمة المناسبة لكم.",
 
-          </div>
+        subsTrustMessage: "شكراً جزيلاً لثقتكم المستمرة في Younes Technique، نعتز بوفائكم ونعمل دائماً لنكون عند حسن ظنكم طوال أيام السنة.",
 
-          <div class="sub-meta">
+        testTitle: "تجربة IPTV لمدة 24 ساعة",
 
-            <span class="sub-label">Abonnés actifs</span>
+        testSubtitle: "اكتشفوا خدمتنا",
 
-            <span class="sub-number" id="liveSubscribersCount">53,247</span>
+        freeTag: "تجربة مجانية 24 ساعة",
 
-          </div>
+        testDescription: "استمتع بتجربة مجانية لمدة 24 ساعة لاكتشاف خدمة الترفيه والمشاهدة.",
 
-        </div>
+        test1: "قنوات تلفزيونية مباشرة",
 
-        <div class="sub-badge-elegance"><span></span>YOUNES TECHNIQUE</div>
+        test2: "أفلام وأحدث الإصدارات",
 
-      </div>
+        test3: "مسلسلات وحلقات",
 
+        test4: "جودة البث حسب سرعة الإنترنت",
 
-      <div class="sub-plans-grid" id="subPlansBreakdown">
+        test5: "أجهزة متوافقة",
 
-        <div class="sub-plan-chip">
+        testButton: "اطلب تجربة 24 ساعة",
 
-          <span class="sub-plan-name">1 Mois</span>
+        subTitle: "تفعيل الاشتراك",
 
-          <span class="sub-plan-val" id="subPlan1">14,522</span>
+        subSubtitle: "اختر مدة الاشتراك",
 
-        </div>
+        subDescription: "هل ترغب في مواصلة الاستمتاع بخدمتنا؟ اختر مدة الاشتراك وأرسل طلب التفعيل عبر واتساب.",
 
-        <div class="sub-plan-chip">
+        durationLabel: "اختر مدة الاشتراك:",
 
-          <span class="sub-plan-name">3 Mois</span>
+        month1: "شهر واحد",
 
-          <span class="sub-plan-val" id="subPlan3">10,891</span>
+        month3: "3 أشهر",
 
-        </div>
+        month6: "6 أشهر",
 
-        <div class="sub-plan-chip">
+        month12: "12 شهراً",
 
-          <span class="sub-plan-name">6 Mois</span>
+        month24: "24 شهراً",
 
-          <span class="sub-plan-val" id="subPlan6">9,681</span>
+        sub1: "قنوات تلفزيونية",
 
-        </div>
+        sub2: "مكتبة أفلام",
 
-        <div class="sub-plan-chip">
+        sub3: "مسلسلات وترفيه",
 
-          <span class="sub-plan-name">12 Mois</span>
+        sub4: "الخدمة حسب العرض المختار",
 
-          <span class="sub-plan-val" id="subPlan12">18,153</span>
+        subButton: "طلب تفعيل الاشتراك",
 
-        </div>
+        supportTitle: "الدعم التقني",
 
-      </div>
+        supportSubtitle: "نحن رهن إشارتكم",
 
+        supportDescription: "هل تواجه مشكلة في التطبيق أو الاشتراك؟ تواصل مع الدعم التقني للحصول على المساعدة.",
 
-      <p class="sub-card-note">Après votre demande sur WhatsApp, l'équipe <strong>YOUNES TECHNIQUE</strong> vous répond immédiatement pour <strong>24 heures — GRATUIT</strong> ou votre abonnement.</p>
+        support1: "مشكلة في التثبيت",
 
-    </div>
+        support2: "مشكلة في الاتصال",
 
-  </section>
+        support3: "مشكلة في تشغيل القنوات",
 
+        support4: "إعداد التطبيق",
 
-  <!-- ADMIN VIEW -->
+        support5: "المساعدة والاستفسارات",
 
-  <section id="adminView">
+        problemLabel: "اشرح مشكلتك:",
 
-    <div id="login" class="admin-box">
+        problemPlaceholder: "مرحباً، لدي مشكلة في...",
 
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+        supportButton: "التواصل مع الدعم التقني",
 
-        <h2 style="margin-bottom:0">Espace Propriétaire</h2>
+        emptyProblem: "المرجو كتابة وصف للمشكلة قبل الإرسال.",
 
-        <a class="retour-btn" href="?" style="text-decoration:none">← Retour</a>
+        openingWhatsApp: "جاري فتح واتساب وإعداد رسالتك...",
 
-      </div>
+        appsTitle: "تحميل تطبيق",
 
-      <p class="tag" style="margin-bottom:14px">Connectez-vous pour gérer les applications et tarifs de YOUNES TECHNIQUE.</p>
+        appsSubtitle: "أيقونات التحميل والنسخ المباشرة",
 
-      <input id="password" type="password" placeholder="Mot de passe administrateur" onkeydown="if(event.key==='Enter')login()">
+        copyTitle: "نسخ الكود",
 
-      <button class="btn" onclick="login()">Accéder au panneau</button>
+        downloadTitle: "تحميل",
 
-      <p id="loginError" style="color:var(--danger);font-size:12.5px;margin-top:10px"></p>
+        copiedCodeToast: "تم نسخ الكود:",
 
-    </div>
+        footerServices: "خدمات IPTV • تجربة • تفعيل • دعم تقني",
 
+        footerCopyright: "© 2026 - جميع الحقوق محفوظة.",
 
-    <div id="dashboard" class="hidden">
+        testMessage: "مرحباً Younes Technique\n\nأرغب في طلب تجربة IPTV مجانية لمدة 24 ساعة.\nالمرجو التواصل معي.",
 
-      <div class="toolbar" style="margin-top:0">
+        subMessage: "مرحباً Younes Technique\n\nأرغب في طلب تفعيل اشتراك IPTV.\nمدة الاشتراك المختارة: ",
 
-        <div class="section-title-group">
+        subEnd: "\n\nالمرجو التواصل معي لإتمام الطلب.",
 
-          <h2>Tableau de bord • YOUNES TECHNIQUE</h2>
-
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-
-          <a class="retour-btn" href="?" style="text-decoration:none">← Retour</a>
-
-          <button class="smallbtn delete" onclick="logout()">Déconnexion</button>
-
-        </div>
-
-      </div>
-
-
-      <div class="admin-box">
-
-        <h3>Configuration WhatsApp &amp; Abonnés</h3>
-
-        <div class="formgrid">
-
-          <div class="field-wrap">
-
-            <label class="field-hint" for="waNumber">Numéro WhatsApp (sans + ni espaces)</label>
-
-            <input id="waNumber" placeholder="212650443149">
-
-          </div>
-
-          <div class="field-wrap">
-
-            <label class="field-hint" for="subBaseInput">Total des abonnés (ex: 53247 • +5 à 6 / 12h)</label>
-
-            <input id="subBaseInput" type="number" min="0" step="1" placeholder="53247">
-
-          </div>
-
-        </div>
-
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-
-          <button class="btn" onclick="saveSettings()" style="width:auto;margin-top:0;padding:11px 22px">Enregistrer</button>
-
-          <button class="smallbtn" type="button" onclick="resetSubscribersCycle()">Réinitialiser aux chiffres fixes</button>
-
-        </div>
-
-      </div>
-
-
-      <div class="app-builder-box" id="appBuilderSection">
-
-        <div class="builder-head">
-
-          <div>
-
-            <div class="builder-kicker">
-
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-
-              <span>Studio Catalogue • 2027</span>
-
-            </div>
-
-            <h3 id="formTitle">Ajouter une nouvelle application</h3>
-
-            <p class="builder-sub">Publiez instantanément une application dans votre vitrine</p>
-
-          </div>
-
-          <button class="retour-btn" type="button" onclick="resetForm()">
-
-            <span>← Réinitialiser</span>
-
-          </button>
-
-        </div>
-
-
-        <div class="builder-step">
-
-          <div class="step-label"><span class="step-num">1</span> Informations de l'application</div>
-
-          <div class="formgrid">
-
-            <div class="field-wrap full">
-
-              <label class="field-hint" for="pName">Nom de l'application</label>
-
-              <input id="pName" placeholder="Ex: Eagle 4K, TOD Player, Ultra VIP...">
-
-            </div>
-
-            <div class="field-wrap full">
-
-              <label class="field-hint" for="pDesc">Description &amp; compatibilité</label>
-
-              <textarea id="pDesc" rows="2" placeholder="Ex: Lecteur ultra-fluide compatible Smart TV, Android TV, Box &amp; Smartphone..."></textarea>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="builder-step">
-
-          <div class="step-label"><span class="step-num">2</span> Prix des abonnements (24h gratuit inclus + saisissez les prix de vos durées)</div>
-
-          <div class="trial-note-bar">✓ L'option <strong>24 heures — GRATUIT</strong> est ajoutée automatiquement • Remplissez uniquement les durées payantes souhaitées.</div>
-
-          <div class="price-grid">
-
-            <div class="price-pill-box">
-
-              <div class="price-pill-tag"><span>1 Mois</span><span>Mensuel</span></div>
-
-              <input id="pPrice1" placeholder="Ex: 50 DH">
-
-            </div>
-
-            <div class="price-pill-box">
-
-              <div class="price-pill-tag"><span>3 Mois</span><span>Trimestriel</span></div>
-
-              <input id="pPrice3" placeholder="Ex: 120 DH">
-
-            </div>
-
-            <div class="price-pill-box">
-
-              <div class="price-pill-tag"><span>6 Mois</span><span>Semestriel</span></div>
-
-              <input id="pPrice6" placeholder="Ex: 200 DH">
-
-            </div>
-
-            <div class="price-pill-box">
-
-              <div class="price-pill-tag"><span>12 Mois</span><span>Annuel</span></div>
-
-              <input id="pPrice12" placeholder="Ex: 350 DH">
-
-            </div>
-
-            <div class="price-pill-box">
-
-              <div class="price-pill-tag"><span>24 Mois</span><span>2 Ans</span></div>
-
-              <input id="pPrice24" placeholder="Ex: 600 DH">
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="builder-step">
-
-          <div class="step-label"><span class="step-num">3</span> Photos (3 max) &amp; vidéo depuis l'appareil (max 25 Mo)</div>
-
-          <div class="formgrid" style="margin-bottom:12px">
-
-            <div class="field-wrap">
-
-              <label class="field-hint" for="pImage">Lien photo 1 (URL)</label>
-
-              <input id="pImage" placeholder="https://..." oninput="refreshBuilderPreviews()">
-
-            </div>
-
-            <div class="field-wrap">
-
-              <label class="field-hint" for="pImage2">Lien photo 2 (URL)</label>
-
-              <input id="pImage2" placeholder="https://..." oninput="refreshBuilderPreviews()">
-
-            </div>
-
-            <div class="field-wrap full">
-
-              <label class="field-hint" for="pImage3">Lien photo 3 (URL)</label>
-
-              <input id="pImage3" placeholder="https://..." oninput="refreshBuilderPreviews()">
-
-            </div>
-
-          </div>
-
-          <div class="media-grid">
-
-            <div class="file-drop">
-
-              <div class="file-drop-head">
-
-                <span>Photo 1 depuis l'appareil</span>
-
-                <button class="clear-slot-btn" type="button" onclick="clearMediaSlot(1)">Effacer</button>
-
-              </div>
-
-              <input id="pFile" type="file" accept="image/*" style="padding:6px;font-size:12px">
-
-              <div class="preview-box" id="previewBox1">Aperçu photo 1</div>
-
-            </div>
-
-            <div class="file-drop">
-
-              <div class="file-drop-head">
-
-                <span>Photo 2 depuis l'appareil</span>
-
-                <button class="clear-slot-btn" type="button" onclick="clearMediaSlot(2)">Effacer</button>
-
-              </div>
-
-              <input id="pFile2" type="file" accept="image/*" style="padding:6px;font-size:12px">
-
-              <div class="preview-box" id="previewBox2">Aperçu photo 2</div>
-
-            </div>
-
-            <div class="file-drop">
-
-              <div class="file-drop-head">
-
-                <span>Photo 3 depuis l'appareil</span>
-
-                <button class="clear-slot-btn" type="button" onclick="clearMediaSlot(3)">Effacer</button>
-
-              </div>
-
-              <input id="pFile3" type="file" accept="image/*" style="padding:6px;font-size:12px">
-
-              <div class="preview-box" id="previewBox3">Aperçu photo 3</div>
-
-            </div>
-
-            <div class="file-drop video-slot">
-
-              <div class="file-drop-head">
-
-                <span>Vidéo depuis l'appareil (max 25 Mo)</span>
-
-                <button class="clear-slot-btn" type="button" onclick="clearVideoSlot()">Effacer</button>
-
-              </div>
-
-              <input id="pVideoFile" type="file" accept="video/*" style="padding:6px;font-size:12px">
-
-              <div class="preview-box" id="videoPreviewBox">Aperçu vidéo</div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="builder-actions">
-
-          <button class="btn save-glow" type="button" onclick="saveProduct()" style="flex:1.4">
-
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-
-            <span>Enregistrer l'application</span>
-
-          </button>
-
-          <button class="btn secondary hidden" type="button" id="cancelEdit" onclick="resetForm()" style="flex:1">← Retour / Annuler</button>
-
-        </div>
-
-      </div>
-
-
-      <div class="admin-box">
-
-        <h3>Applications publiées (<span id="adminCount">0</span>)</h3>
-
-        <div class="admin-list" id="adminProducts"></div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-</main>
-
-
-<div class="float-stack">
-
-  <button class="top-float" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Haut de page" aria-label="Scroll to top">
-
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-
-  </button>
-
-  <button class="wa-float" onclick="directWhatsApp()" title="24h Gratuit WhatsApp" aria-label="WhatsApp">
-
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.664-1.037-5.168-2.92-7.051A9.905 9.905 0 0 0 12.031 2zm5.818 14.273c-.246.693-1.428 1.326-1.984 1.408-.506.076-1.148.107-1.853-.117-.428-.135-.977-.316-1.68-.619-2.953-1.275-4.881-4.248-5.029-4.445-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.031-2.461.271-.295.59-.369.787-.369.197 0 .394.002.566.01.182.008.426-.069.666.508.246.592.838 2.043.912 2.191.074.148.123.32.025.518-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.604.172.295.765 1.262 1.643 2.045 1.129 1.006 2.081 1.318 2.377 1.466.295.148.467.123.64-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.723.812 2.018.96.295.148.492.221.566.344.074.123.074.713-.172 1.406z"/></svg>
-
-  </button>
-
-</div>
-
-
-<footer>
-
-  <strong>YOUNES TECHNIQUE</strong> — Plateforme Officielle d'Applications &amp; IPTV
-
-</footer>
-
-
-<div class="toast" id="toast"></div>
-
-
-<script>
-
-const ADMIN_PASSWORD = "7031993a";
-
-const DEFAULT_WA = "212650443149";
-
-const FIXED_PLANS = {
-
-  1: 14522,
-
-  3: 10891,
-
-  6: 9681,
-
-  12: 18153
-
-};
-
-const DEFAULT_SUB_BASE = FIXED_PLANS[1] + FIXED_PLANS[3] + FIXED_PLANS[6] + FIXED_PLANS[12];
-
-const MS_PER_12H = 12 * 60 * 60 * 1000;
-
-const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
-
-
-const KEY_PRODUCTS = "fpd_store_products_v1";
-
-const KEY_SETTINGS = "fpd_store_settings_v1";
-
-const KEY_SUB_STATE = "fpd_subscribers_12h_v4";
-
-const DB_NAME = "YTStoreDB_v1";
-
-const DB_STORE = "products";
-
-
-const WA_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.332 4.986L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.664-1.037-5.168-2.92-7.051A9.905 9.905 0 0 0 12.031 2zm5.818 14.273c-.246.693-1.428 1.326-1.984 1.408-.506.076-1.148.107-1.853-.117-.428-.135-.977-.316-1.68-.619-2.953-1.275-4.881-4.248-5.029-4.445-.148-.197-1.201-1.598-1.201-3.049 0-1.451.76-2.164 1.031-2.461.271-.295.59-.369.787-.369.197 0 .394.002.566.01.182.008.426-.069.666.508.246.592.838 2.043.912 2.191.074.148.123.32.025.518-.098.197-.148.32-.295.492-.148.172-.311.385-.443.517-.148.148-.302.308-.13.604.172.295.765 1.262 1.643 2.045 1.129 1.006 2.081 1.318 2.377 1.466.295.148.467.123.64-.074.172-.197.738-.861.935-1.156.197-.295.394-.246.664-.148.271.098 1.723.812 2.018.96.295.148.492.221.566.344.074.123.074.713-.172 1.406z"/></svg>`;
-
-const ICON_GIFT = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>`;
-
-const ICON_PLAY = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
-
-const ICON_TV = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="2" y="7" width="20" height="13" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>`;
-
-const ICON_ANDROID = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="6" y="4" width="12" height="16" rx="2"/><line x1="10" y1="17" x2="14" y2="17"/></svg>`;
-
-const ICON_ZAP = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
-
-const ICON_APP_GRID = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`;
-
-const ICON_MEDIA = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
-
-
-const DEFAULT_PRODUCTS = [
-
-  {id:1,name:"TOD Player",desc:"Lecteur multimédia ultra-rapide pour Smart TV, Android et box compatibles.",image:"",video:"",prices:{1:"",3:"",6:"",12:"",24:""}},
-
-  {id:2,name:"Ultra VIP",desc:"Application haute stabilité avec interface fluide et utilisation simple.",image:"",video:"",prices:{1:"",3:"",6:"",12:"",24:""}},
-
-  {id:3,name:"Pipo Player",desc:"Lecteur IPTV moderne optimisé pour tous vos écrans.",image:"",video:"",prices:{1:"",3:"",6:"",12:"",24:""}}
-
-];
-
-
-let products = JSON.parse(localStorage.getItem(KEY_PRODUCTS) || "null") || [...DEFAULT_PRODUCTS];
-
-let settings = JSON.parse(localStorage.getItem(KEY_SETTINGS) || "null") || {wa:DEFAULT_WA};
-
-let dbInstance = null;
-
-
-function openStoreDB(){
-
-  return new Promise((resolve, reject) => {
-
-    if(!("indexedDB" in window)){ resolve(null); return; }
-
-    if(dbInstance){ resolve(dbInstance); return; }
-
-    const req = indexedDB.open(DB_NAME, 1);
-
-    req.onupgradeneeded = () => {
-
-      const db = req.result;
-
-      if(!db.objectStoreNames.contains(DB_STORE)){
-
-        db.createObjectStore(DB_STORE, {keyPath: "id"});
+        supportMessage: "مرحباً Younes Technique\n\nأحتاج إلى مساعدة تقنية.\n\nالمشكلة التي أواجهها: "
 
       }
 
     };
 
-    req.onsuccess = () => {
 
-      dbInstance = req.result;
+    function renderAppsLabels() {
 
-      resolve(dbInstance);
+      const t = translations[currentLanguage];
 
-    };
+      document.querySelectorAll("[data-app-copy]").forEach((btn) => {
 
-    req.onerror = () => reject(req.error);
+        const appName = btn.getAttribute("data-app-copy");
 
-  });
+        btn.title = `${t.copyTitle} — ${appName}`;
 
-}
+        btn.setAttribute("aria-label", `${t.copyTitle} ${appName}`);
 
+      });
 
-async function loadProductsFromDB(){
+      document.querySelectorAll("[data-app-dl]").forEach((link) => {
 
-  try{
+        const appName = link.getAttribute("data-app-dl");
 
-    const db = await openStoreDB();
+        link.title = `${t.downloadTitle} — ${appName}`;
 
-    if(!db) return;
+        link.setAttribute("aria-label", `${t.downloadTitle} ${appName}`);
 
-    const tx = db.transaction(DB_STORE, "readonly");
-
-    const store = tx.objectStore(DB_STORE);
-
-    const all = await new Promise((resolve, reject) => {
-
-      const r = store.getAll();
-
-      r.onsuccess = () => resolve(r.result || []);
-
-      r.onerror = () => reject(r.error);
-
-    });
-
-    if(all.length){
-
-      products = all.sort((a, b) => (b._order ?? b.id) - (a._order ?? a.id));
-
-      renderStore();
-
-      renderAdmin();
-
-    } else if(products.length){
-
-      await syncAllProductsToDB();
+      });
 
     }
 
-  }catch(_e){}
 
-}
+    function renderPanelClock() {
 
+      const now = new Date();
 
-async function syncAllProductsToDB(){
+      const locale = currentLanguage === "ar" ? "ar-MA" : "fr-FR";
 
-  try{
+      const timeStr = new Intl.DateTimeFormat(locale, {
 
-    const db = await openStoreDB();
+        timeZone: PANEL_TIMEZONE,
 
-    if(!db) return true;
+        hour: "2-digit",
 
-    const tx = db.transaction(DB_STORE, "readwrite");
+        minute: "2-digit",
 
-    const store = tx.objectStore(DB_STORE);
+        second: "2-digit",
 
-    await new Promise((resolve, reject) => {
+        hour12: false
 
-      const clearReq = store.clear();
+      }).format(now);
 
-      clearReq.onsuccess = () => resolve();
 
-      clearReq.onerror = () => reject(clearReq.error);
+      const dateStr = new Intl.DateTimeFormat(locale, {
 
-    });
+        timeZone: PANEL_TIMEZONE,
 
-    products.forEach((p, idx) => {
+        weekday: "long",
 
-      store.put({...p, _order: p._order ?? (Date.now() - idx)});
+        day: "numeric",
 
-    });
+        month: "long",
 
-    await new Promise((resolve, reject) => {
+        year: "numeric"
 
-      tx.oncomplete = () => resolve();
+      }).format(now);
 
-      tx.onerror = () => reject(tx.error);
 
-    });
+      document.getElementById("liveClockDigits").textContent = timeStr;
 
-    return true;
-
-  }catch(_e){
-
-    return false;
-
-  }
-
-}
-
-
-function halfDayStepFor(periodIndex, seed){
-
-  const hash = Math.abs(Math.sin((periodIndex + 1) * 9301 + (seed % 997) * 49297));
-
-  return 5 + Math.floor(hash * 2);
-
-}
-
-
-function loadSubscriberState(){
-
-  const saved = JSON.parse(localStorage.getItem(KEY_SUB_STATE) || "null");
-
-  if(saved && saved.plans && typeof saved.anchor === "number"){
-
-    return saved;
-
-  }
-
-  const initial = {
-
-    plans: {...FIXED_PLANS},
-
-    extraTotal: 0,
-
-    anchor: Date.now()
-
-  };
-
-  localStorage.setItem(KEY_SUB_STATE, JSON.stringify(initial));
-
-  return initial;
-
-}
-
-
-let subState = loadSubscriberState();
-
-let editingId = null;
-
-let uploadedImages = {1:"",2:"",3:""};
-
-let uploadedVideo = "";
-
-let modalMedia = [];
-
-let activeModalSlide = 0;
-
-
-const $ = id => document.getElementById(id);
-
-
-function getComputedPlansAndTotal(){
-
-  const basePlans = {
-
-    1: Number(subState.plans?.[1] ?? FIXED_PLANS[1]),
-
-    3: Number(subState.plans?.[3] ?? FIXED_PLANS[3]),
-
-    6: Number(subState.plans?.[6] ?? FIXED_PLANS[6]),
-
-    12: Number(subState.plans?.[12] ?? FIXED_PLANS[12])
-
-  };
-
-  const baseSum = basePlans[1] + basePlans[3] + basePlans[6] + basePlans[12];
-
-  const elapsedMs = Math.max(0, Date.now() - Number(subState.anchor || Date.now()));
-
-  const completed12hPeriods = Math.floor(elapsedMs / MS_PER_12H);
-
-  let periodAdded = 0;
-
-  for(let p = 0; p < completed12hPeriods; p++){
-
-    periodAdded += halfDayStepFor(p, baseSum);
-
-  }
-
-  const extra = Number(subState.extraTotal || 0) + periodAdded;
-
-  const keys = [1, 3, 6, 12];
-
-  const finalPlans = {...basePlans};
-
-  for(let i = 0; i < extra; i++){
-
-    finalPlans[keys[i % keys.length]] += 1;
-
-  }
-
-  const total = finalPlans[1] + finalPlans[3] + finalPlans[6] + finalPlans[12];
-
-  return {plans: finalPlans, total};
-
-}
-
-
-function renderSubscriberCounter(){
-
-  const {plans, total} = getComputedPlansAndTotal();
-
-  const formattedTotal = total.toLocaleString("en-US");
-
-  if($("liveSubscribersCount")) $("liveSubscribersCount").textContent = formattedTotal;
-
-  if($("sideSubscribersMini")) $("sideSubscribersMini").textContent = formattedTotal;
-
-
-  [1, 3, 6, 12].forEach(m => {
-
-    const el = $("subPlan" + m);
-
-    if(el) el.textContent = Number(plans[m] || 0).toLocaleString("en-US");
-
-  });
-
-}
-
-
-function resetSubscribersCycle(){
-
-  subState = {
-
-    plans: {...FIXED_PLANS},
-
-    extraTotal: 0,
-
-    anchor: Date.now()
-
-  };
-
-  localStorage.setItem(KEY_SUB_STATE, JSON.stringify(subState));
-
-  if($("subBaseInput")) $("subBaseInput").value = DEFAULT_SUB_BASE;
-
-  renderSubscriberCounter();
-
-  showToast("Chiffres fixes réinitialisés !");
-
-}
-
-
-function showToast(msg){
-
-  const t = $("toast");
-
-  t.textContent = msg;
-
-  t.classList.add("show");
-
-  clearTimeout(t._timer);
-
-  t._timer = setTimeout(() => t.classList.remove("show"), 2600);
-
-}
-
-
-function buildLightweightSnapshot(list){
-
-  return list.map(p => ({
-
-    ...p,
-
-    video: (p.video && p.video.length > 350000) ? "" : (p.video || "")
-
-  }));
-
-}
-
-
-async function persist(){
-
-  let savedToDB = false;
-
-  try{
-
-    savedToDB = await syncAllProductsToDB();
-
-  }catch(_e){
-
-    savedToDB = false;
-
-  }
-
-
-  let savedToLS = false;
-
-  try{
-
-    localStorage.setItem(KEY_PRODUCTS, JSON.stringify(products));
-
-    savedToLS = true;
-
-  }catch(_e){
-
-    try{
-
-      localStorage.setItem(KEY_PRODUCTS, JSON.stringify(buildLightweightSnapshot(products)));
-
-      savedToLS = true;
-
-    }catch(__e){
-
-      savedToLS = false;
+      document.getElementById("liveClockDate").textContent = dateStr;
 
     }
 
-  }
 
+    function popEl(el) {
 
-  renderStore();
+      if (!el) return;
 
-  renderAdmin();
+      el.classList.remove("pop");
 
-  return savedToDB || savedToLS;
+      void el.offsetWidth;
 
-}
+      el.classList.add("pop");
 
-
-function escapeHtml(s){
-
-  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-}
-
-
-function getProductImages(p){
-
-  const list = Array.isArray(p.images) && p.images.length
-
-    ? p.images
-
-    : [p.image, p.image2, p.image3].filter(Boolean);
-
-  return list.slice(0, 3);
-
-}
-
-
-function getProductVideo(p){
-
-  return p.video || "";
-
-}
-
-
-function getProductMediaItems(p){
-
-  const items = getProductImages(p).map((src, idx) => ({
-
-    type: "image",
-
-    src,
-
-    label: `Photo ${idx + 1}`
-
-  }));
-
-  const vid = getProductVideo(p);
-
-  if(vid){
-
-    items.push({
-
-      type: "video",
-
-      src: vid,
-
-      label: "Vidéo"
-
-    });
-
-  }
-
-  return items;
-
-}
-
-
-function getConfiguredDurations(p){
-
-  const list = [
-
-    {duration: "24 heures", price: "GRATUIT", isFree: true}
-
-  ];
-
-  const paidSteps = [
-
-    {key: "1", duration: "1 mois"},
-
-    {key: "3", duration: "3 mois"},
-
-    {key: "6", duration: "6 mois"},
-
-    {key: "12", duration: "12 mois"},
-
-    {key: "24", duration: "24 mois"}
-
-  ];
-
-  paidSteps.forEach(step => {
-
-    const raw = (p.prices?.[step.key] || "").trim();
-
-    if(raw){
-
-      list.push({duration: step.duration, price: raw, isFree: false});
+      setTimeout(() => el.classList.remove("pop"), 240);
 
     }
 
-  });
 
-  return list;
+    function renderStatsCards(bumpedKey = null) {
 
-}
+      const total = statsData.tier3 + statsData.tier6 + statsData.tier12;
 
+      const testEl = document.getElementById("test24hCount");
 
-function renderStore(){
+      const totalEl = document.getElementById("subscribersTotalCount");
 
-  renderSubscriberCounter();
+      const t3El = document.getElementById("tier3Count");
 
-  const query = ($("searchInput")?.value || "").trim().toLowerCase();
+      const t6El = document.getElementById("tier6Count");
 
-  const filtered = query
+      const t12El = document.getElementById("tier12Count");
 
-    ? products.filter(p => p.name.toLowerCase().includes(query) || (p.desc || "").toLowerCase().includes(query))
 
-    : products;
+      if (testEl) testEl.textContent = String(statsData.test24h);
 
+      totalEl.textContent = String(total);
 
-  $("productCount").textContent = filtered.length + " " + (filtered.length > 1 ? "apps" : "app");
+      t3El.textContent = String(statsData.tier3);
 
-  const root = $("products");
+      t6El.textContent = String(statsData.tier6);
 
+      t12El.textContent = String(statsData.tier12);
 
-  if(!filtered.length){
 
-    root.innerHTML = `<div class="empty">${query ? "Aucune application ne correspond à votre recherche." : "Les applications seront bientôt disponibles."}</div>`;
+      if (bumpedKey === "all") {
 
-    return;
+        popEl(totalEl); popEl(t3El); popEl(t6El); popEl(t12El);
 
-  }
+      } else if (bumpedKey) {
 
+        popEl(totalEl);
 
-  root.innerHTML = filtered.map(p => {
+        if (bumpedKey === "tier3") popEl(t3El);
 
-    const imgs = getProductImages(p);
+        if (bumpedKey === "tier6") popEl(t6El);
 
-    const hasVid = Boolean(getProductVideo(p));
-
-    const firstImg = imgs[0] || "";
-
-    const extraCount = (imgs.length > 1 ? imgs.length - 1 : 0) + (hasVid ? 1 : 0);
-
-    const initials = escapeHtml((p.name || "YT").trim().slice(0, 2).toUpperCase());
-
-    return `<article class="card" role="button" tabindex="0" onclick="openProductModal(${p.id}, 0)">
-
-      <span class="card-quality">${hasVid ? `${ICON_PLAY}<span>4K / VIDÉO</span>` : `${ICON_TV}<span>4K / FHD</span>`}</span>
-
-      <div class="photo">
-
-        ${firstImg
-
-          ? `<img src="${firstImg}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`
-
-          : `<div class="app-icon-tile" aria-hidden="true">
-
-               <span class="app-icon-letters">${initials}</span>
-
-               <span class="app-icon-tag">IPTV APP</span>
-
-             </div>`}
-
-        ${extraCount ? `<span class="gallery-hint">${ICON_MEDIA}<span>+${extraCount}</span></span>` : ""}
-
-      </div>
-
-      <div class="info">
-
-        <span class="card-bottom-badge">${ICON_GIFT}<span>24H GRATUIT</span></span>
-
-        <div class="card-title-row">
-
-          <h3>${escapeHtml(p.name)}</h3>
-
-          <span class="card-mini-icon" aria-hidden="true">${ICON_APP_GRID}</span>
-
-        </div>
-
-        <div class="desc">${escapeHtml(p.desc || "Application disponible sur demande.")}</div>
-
-        <div class="card-platform-icons" aria-hidden="true">
-
-          <span class="plat-chip">${ICON_TV}<span>TV</span></span>
-
-          <span class="plat-chip cyan-ic">${ICON_ANDROID}<span>Mobile</span></span>
-
-          <span class="plat-chip">${ICON_ZAP}<span>Rapide</span></span>
-
-        </div>
-
-        <div class="card-cta">
-
-          <div class="card-cta-inner">
-
-            <span class="card-cta-left">${WA_ICON}<span>24h gratuit &amp; tarifs</span></span>
-
-            <span>→</span>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </article>`;
-
-  }).join("");
-
-}
-
-
-function openWhatsAppUrl(url){
-
-  const popup = window.open(url, "_blank", "noopener,noreferrer");
-
-  if(!popup){
-
-    const link = document.createElement("a");
-
-    link.href = url;
-
-    link.target = "_blank";
-
-    link.rel = "noopener noreferrer";
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-  }
-
-}
-
-
-function sendWhatsAppOrder(p, selectedOption){
-
-  const opts = getConfiguredDurations(p);
-
-  const chosen = opts.find(o => `${o.duration} — ${o.price}` === selectedOption) || opts[0];
-
-  const msg = `Bonjour YOUNES TECHNIQUE,\nJe souhaite demander :\n• Application : ${p.name}\n• Option / Durée : ${chosen.duration}\n• Tarif : ${chosen.price}`;
-
-  const phone = (settings.wa || "").replace(/\D/g, "");
-
-  if(!phone){ showToast("Numéro WhatsApp non configuré."); return; }
-
-  const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
-
-  closeProductModal();
-
-  openWhatsAppUrl(url);
-
-}
-
-
-function orderFeaturedAd(){
-
-  const featured = products[0];
-
-  if(featured){
-
-    sendWhatsAppOrder(featured, "24 heures — GRATUIT");
-
-  } else {
-
-    directWhatsApp();
-
-  }
-
-}
-
-
-function directWhatsApp(){
-
-  const phone = (settings.wa || "").replace(/\D/g, "");
-
-  if(!phone){ showToast("Numéro WhatsApp non configuré."); return; }
-
-  openWhatsAppUrl("https://wa.me/" + phone + "?text=" + encodeURIComponent("Bonjour YOUNES TECHNIQUE, je souhaite demander 24 heures — GRATUIT."));
-
-}
-
-
-function renderModalStage(productName){
-
-  const item = modalMedia[activeModalSlide];
-
-  const stage = $("modalStage");
-
-  const counter = $("modalStageCounter");
-
-  if(!item || !stage) return;
-
-
-  if(item.type === "video"){
-
-    stage.innerHTML = `
-
-      <video src="${item.src}" controls autoplay playsinline preload="metadata"></video>
-
-      <span class="stage-counter" id="modalStageCounter">${activeModalSlide + 1} / ${modalMedia.length} • VIDÉO</span>
-
-    `;
-
-  } else {
-
-    stage.innerHTML = `
-
-      <img src="${item.src}" alt="${escapeHtml(productName)}">
-
-      <span class="stage-counter" id="modalStageCounter">${activeModalSlide + 1} / ${modalMedia.length}</span>
-
-    `;
-
-  }
-
-  if(counter) counter.textContent = `${activeModalSlide + 1} / ${modalMedia.length}`;
-
-  document.querySelectorAll(".thumb-item").forEach((el, idx) => {
-
-    el.classList.toggle("active", idx === activeModalSlide);
-
-  });
-
-}
-
-
-function selectModalSlide(index, productName = ""){
-
-  if(!modalMedia.length) return;
-
-  activeModalSlide = Math.max(0, Math.min(index, modalMedia.length - 1));
-
-  renderModalStage(productName || $("modalName").textContent);
-
-}
-
-
-function buildDurationOptions(p){
-
-  const list = getConfiguredDurations(p);
-
-  return list.map(o => {
-
-    const val = `${o.duration} — ${o.price}`;
-
-    return `<option value="${escapeHtml(val)}">${escapeHtml(val)}</option>`;
-
-  }).join("");
-
-}
-
-
-function openProductModal(id, startIndex = 0){
-
-  const p = products.find(x => x.id === id);
-
-  if(!p) return;
-
-  modalMedia = getProductMediaItems(p);
-
-  activeModalSlide = 0;
-
-
-  $("modalName").textContent = p.name;
-
-  $("modalDesc").textContent = p.desc || "Application disponible sur demande.";
-
-  const gallery = $("modalGallery");
-
-
-  if(modalMedia.length){
-
-    gallery.innerHTML = `
-
-      <div class="main-stage" id="modalStage"></div>
-
-      ${modalMedia.length > 1 ? `
-
-        <div class="thumbs-row">
-
-          ${modalMedia.map((m, i) => m.type === "video"
-
-            ? `<button type="button" class="thumb-item video-thumb ${i === 0 ? "active" : ""}" onclick="selectModalSlide(${i}, '${escapeHtml(p.name).replace(/'/g, "\\'")}')">▶ Vidéo</button>`
-
-            : `<button type="button" class="thumb-item ${i === 0 ? "active" : ""}" onclick="selectModalSlide(${i}, '${escapeHtml(p.name).replace(/'/g, "\\'")}')">
-
-                 <img src="${m.src}" alt="${escapeHtml(p.name)}">
-
-               </button>`
-
-          ).join("")}
-
-        </div>
-
-      ` : ""}
-
-    `;
-
-    if(startIndex > 0 && startIndex < modalMedia.length){
-
-      activeModalSlide = startIndex;
-
-    }
-
-    renderModalStage(p.name);
-
-  } else {
-
-    gallery.innerHTML = `<div class="empty" style="padding:14px;font-size:11.5px">Aperçu de l'application bientôt disponible.</div>`;
-
-  }
-
-
-  $("modalDuration").innerHTML = buildDurationOptions(p);
-
-  const modalBtn = $("modalOrder");
-
-  modalBtn.innerHTML = `${WA_ICON} Demander via WhatsApp`;
-
-  modalBtn.onclick = () => sendWhatsAppOrder(p, $("modalDuration").value);
-
-  const modal = $("productModal");
-
-  modal.classList.add("show");
-
-  modal.querySelector(".modal-box").scrollTop = 0;
-
-}
-
-
-function closeProductModal(){
-
-  const vid = $("modalStage")?.querySelector("video");
-
-  if(vid) vid.pause();
-
-  $("productModal").classList.remove("show");
-
-}
-
-
-document.addEventListener("keydown", e => {
-
-  if(e.key === "Escape" && $("productModal")?.classList.contains("show")){
-
-    closeProductModal();
-
-  }
-
-});
-
-
-window.addEventListener("scroll", () => {
-
-  $("scrollTopBtn")?.classList.toggle("show", window.scrollY > 240);
-
-});
-
-
-function login(){
-
-  if($("password").value === ADMIN_PASSWORD){
-
-    $("login").classList.add("hidden");
-
-    $("dashboard").classList.remove("hidden");
-
-    $("waNumber").value = settings.wa;
-
-    $("subBaseInput").value = getComputedPlansAndTotal().total;
-
-    renderAdmin();
-
-    refreshBuilderPreviews();
-
-    showToast("Connecté !");
-
-  } else {
-
-    $("loginError").textContent = "Mot de passe incorrect.";
-
-  }
-
-}
-
-
-function logout(){
-
-  $("dashboard").classList.add("hidden");
-
-  $("login").classList.remove("hidden");
-
-  $("password").value = "";
-
-}
-
-
-function saveSettings(){
-
-  settings.wa = $("waNumber").value.trim();
-
-  localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
-
-  const rawTotal = $("subBaseInput").value.trim();
-
-  if(rawTotal !== ""){
-
-    const parsedTotal = Math.max(0, parseInt(rawTotal, 10) || 0);
-
-    const fixedSum = FIXED_PLANS[1] + FIXED_PLANS[3] + FIXED_PLANS[6] + FIXED_PLANS[12];
-
-    subState = {
-
-      plans: {...FIXED_PLANS},
-
-      extraTotal: Math.max(0, parsedTotal - fixedSum),
-
-      anchor: Date.now()
-
-    };
-
-    localStorage.setItem(KEY_SUB_STATE, JSON.stringify(subState));
-
-    renderSubscriberCounter();
-
-  }
-
-  showToast("Paramètres enregistrés !");
-
-}
-
-
-function renderAdmin(){
-
-  if($("adminCount")) $("adminCount").textContent = products.length;
-
-  $("adminProducts").innerHTML = products.length
-
-    ? products.map(p => {
-
-        const imgCount = getProductImages(p).length;
-
-        const vidTag = getProductVideo(p) ? " • Vidéo" : "";
-
-        const paidSummary = [1,3,6,12,24]
-
-          .filter(m => (p.prices?.[m] || "").trim())
-
-          .map(m => `${m}M: ${p.prices[m].trim()}`)
-
-          .join(" • ");
-
-        return `<div class="admin-row">
-
-          <div>
-
-            <strong>${escapeHtml(p.name)}</strong>
-
-            <div style="font-size:12px;color:var(--muted);margin-top:2px">${imgCount}/3 photos${vidTag} • 24h: GRATUIT${paidSummary ? ` • ${escapeHtml(paidSummary)}` : ""}</div>
-
-          </div>
-
-          <div class="admin-row-actions">
-
-            <button class="smallbtn" onclick="editProduct(${p.id})">Modifier</button>
-
-            <button class="smallbtn delete" onclick="deleteProduct(${p.id})">Supprimer</button>
-
-          </div>
-
-        </div>`;
-
-      }).join("")
-
-    : `<p class="tag">Aucune application enregistrée.</p>`;
-
-}
-
-
-const URL_INPUT_IDS = {1:"pImage", 2:"pImage2", 3:"pImage3"};
-
-const FILE_INPUT_IDS = {1:"pFile", 2:"pFile2", 3:"pFile3"};
-
-
-function refreshBuilderPreviews(){
-
-  [1,2,3].forEach(slot => {
-
-    const src = uploadedImages[slot] || $(URL_INPUT_IDS[slot]).value.trim();
-
-    const label = `Aperçu photo ${slot}`;
-
-    $("previewBox" + slot).innerHTML = src
-
-      ? `<img src="${escapeHtml(src)}" alt="${label}" onerror="this.parentElement.textContent='${label}'">`
-
-      : label;
-
-  });
-
-  const vBox = $("videoPreviewBox");
-
-  if(vBox){
-
-    vBox.innerHTML = uploadedVideo
-
-      ? `<video src="${uploadedVideo}" controls muted playsinline preload="metadata"></video>`
-
-      : "Aperçu vidéo";
-
-  }
-
-}
-
-
-function clearMediaSlot(slot){
-
-  uploadedImages[slot] = "";
-
-  $(FILE_INPUT_IDS[slot]).value = "";
-
-  $(URL_INPUT_IDS[slot]).value = "";
-
-  refreshBuilderPreviews();
-
-}
-
-
-function clearVideoSlot(){
-
-  uploadedVideo = "";
-
-  if($("pVideoFile")) $("pVideoFile").value = "";
-
-  refreshBuilderPreviews();
-
-}
-
-
-async function saveProduct(){
-
-  const name = $("pName").value.trim();
-
-  if(!name){ showToast("Entrez le nom de l'application."); return; }
-
-  const previousProducts = [...products];
-
-  const old = products.find(p => p.id === editingId);
-
-  const oldImages = old ? getProductImages(old) : [];
-
-  const oldVideo = old ? getProductVideo(old) : "";
-
-
-  const resolvedSlots = [1,2,3].map((slot, idx) =>
-
-    uploadedImages[slot] || $(URL_INPUT_IDS[slot]).value.trim() || oldImages[idx] || ""
-
-  );
-
-  const images = resolvedSlots.filter(Boolean);
-
-  const finalVideo = uploadedVideo || oldVideo || "";
-
-
-  const item = {
-
-    id: editingId || Date.now(),
-
-    _order: old?._order ?? Date.now(),
-
-    name,
-
-    desc: $("pDesc").value.trim(),
-
-    images,
-
-    image: resolvedSlots[0] || "",
-
-    image2: resolvedSlots[1] || "",
-
-    image3: resolvedSlots[2] || "",
-
-    video: finalVideo,
-
-    prices: {
-
-      1: $("pPrice1").value.trim(),
-
-      3: $("pPrice3").value.trim(),
-
-      6: $("pPrice6").value.trim(),
-
-      12: $("pPrice12").value.trim(),
-
-      24: $("pPrice24").value.trim()
-
-    }
-
-  };
-
-  if(editingId) products = products.map(p => p.id === editingId ? item : p);
-
-  else products.unshift(item);
-
-
-  const savedOk = await persist();
-
-  if(!savedOk && !("indexedDB" in window)){
-
-    products = previousProducts;
-
-    renderStore();
-
-    renderAdmin();
-
-    showToast("Mémoire insuffisante pour enregistrer l'application.");
-
-    return;
-
-  }
-
-  if($("searchInput")) $("searchInput").value = "";
-
-  renderStore();
-
-  resetForm();
-
-  showToast("Application enregistrée avec succès !");
-
-}
-
-
-function editProduct(id){
-
-  const p = products.find(x => x.id === id);
-
-  if(!p) return;
-
-  editingId = id;
-
-  uploadedImages = {1:"",2:"",3:""};
-
-  uploadedVideo = getProductVideo(p);
-
-  const imgs = getProductImages(p);
-
-  $("pName").value = p.name;
-
-  $("pDesc").value = p.desc || "";
-
-  [1,2,3].forEach((slot, idx) => {
-
-    $(URL_INPUT_IDS[slot]).value = imgs[idx] || "";
-
-    $(FILE_INPUT_IDS[slot]).value = "";
-
-  });
-
-  if($("pVideoFile")) $("pVideoFile").value = "";
-
-  $("pPrice1").value = p.prices?.[1] || "";
-
-  $("pPrice3").value = p.prices?.[3] || "";
-
-  $("pPrice6").value = p.prices?.[6] || "";
-
-  $("pPrice12").value = p.prices?.[12] || "";
-
-  $("pPrice24").value = p.prices?.[24] || "";
-
-  $("formTitle").textContent = "Modifier : " + p.name;
-
-  $("cancelEdit").classList.remove("hidden");
-
-  refreshBuilderPreviews();
-
-  window.scrollTo({top:0, behavior:"smooth"});
-
-}
-
-
-function resetForm(){
-
-  editingId = null;
-
-  uploadedImages = {1:"",2:"",3:""};
-
-  uploadedVideo = "";
-
-  ["pName","pImage","pImage2","pImage3","pPrice1","pPrice3","pPrice6","pPrice12","pPrice24","pDesc","pFile","pFile2","pFile3","pVideoFile"].forEach(id => {
-
-    if($(id)) $(id).value = "";
-
-  });
-
-  $("formTitle").textContent = "Ajouter une nouvelle application";
-
-  $("cancelEdit").classList.add("hidden");
-
-  refreshBuilderPreviews();
-
-}
-
-
-async function deleteProduct(id){
-
-  if(confirm("Supprimer cette application ?")){
-
-    products = products.filter(p => p.id !== id);
-
-    try{
-
-      const db = await openStoreDB();
-
-      if(db){
-
-        const tx = db.transaction(DB_STORE, "readwrite");
-
-        tx.objectStore(DB_STORE).delete(id);
+        if (bumpedKey === "tier12") popEl(t12El);
 
       }
 
-    }catch(_e){}
-
-    await persist();
-
-    showToast("Application supprimée.");
-
-  }
-
-}
+    }
 
 
-function readProductImage(slot){
+    function incrementTestCounter() {
 
-  const inputId = FILE_INPUT_IDS[slot];
+      statsData.test24h += 1;
 
-  const file = $(inputId).files[0];
+      saveStats(statsData);
 
-  if(!file) return;
+      renderStatsCards();
 
-  if(file.size > 2500000){
-
-    showToast("Image trop lourde (max 2,5 Mo).");
-
-    $(inputId).value = "";
-
-    return;
-
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-
-    uploadedImages[slot] = reader.result;
-
-    refreshBuilderPreviews();
-
-    showToast(`Photo ${slot} chargée !`);
-
-  };
-
-  reader.readAsDataURL(file);
-
-}
+    }
 
 
-function readProductVideo(){
+    function incrementSubscribersAutomatically(durationValue = "") {
 
-  const file = $("pVideoFile")?.files?.[0];
+      let tierKey = "tier12";
 
-  if(!file) return;
+      if (durationValue.includes("3")) tierKey = "tier3";
 
-  if(file.size > MAX_VIDEO_BYTES){
+      else if (durationValue.includes("6")) tierKey = "tier6";
 
-    showToast("Vidéo trop lourde (max 25 Mo).");
+      statsData[tierKey] += 1;
 
-    $("pVideoFile").value = "";
+      saveStats(statsData);
 
-    return;
+      renderStatsCards(tierKey);
 
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-
-    uploadedVideo = reader.result;
-
-    refreshBuilderPreviews();
-
-    showToast("Vidéo chargée depuis l'appareil !");
-
-  };
-
-  reader.onerror = () => {
-
-    showToast("Impossible de lire ce fichier vidéo.");
-
-  };
-
-  reader.readAsDataURL(file);
-
-}
+    }
 
 
-[1,2,3].forEach(slot => {
+    function changeLanguage() {
 
-  $(FILE_INPUT_IDS[slot]).addEventListener("change", () => readProductImage(slot));
+      currentLanguage = currentLanguage === "fr" ? "ar" : "fr";
 
-});
+      const t = translations[currentLanguage];
 
-$("pVideoFile")?.addEventListener("change", readProductVideo);
+      document.documentElement.lang = currentLanguage;
+
+      document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
+      document.getElementById("languageBtnLabel").textContent = t.languageButton;
 
 
-if(new URLSearchParams(location.search).get("admin") === "1"){
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
 
-  $("storeView").classList.add("hidden");
+        const key = el.getAttribute("data-i18n");
 
-  $("adminView").style.display = "block";
+        if (t[key] !== undefined) el.innerHTML = t[key];
 
-  $("waNumber").value = settings.wa;
+      });
 
-  $("subBaseInput").value = getComputedPlansAndTotal().total;
 
-  $("ytAdminLogo").href = "?";
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
 
-  $("ytAdminLogo").title = "Retour à la boutique";
+        const key = el.getAttribute("data-i18n-placeholder");
 
-}
+        if (t[key] !== undefined) el.placeholder = t[key];
 
-renderStore();
+      });
 
-loadProductsFromDB();
 
-setInterval(renderSubscriberCounter, 60000);
+      renderAppsLabels();
 
-</script>
+      renderPanelClock();
+
+    }
+
+
+    function copyAppCode(code, appName) {
+
+      const prefix = translations[currentLanguage].copiedCodeToast;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+
+        navigator.clipboard.writeText(code).catch(() => {});
+
+      }
+
+      showToast(`${prefix} ${appName} (${code})`, false);
+
+    }
+
+
+    function showToast(message, isError = false) {
+
+      const toast = document.getElementById("toast");
+
+      const toastBox = document.getElementById("toastBox");
+
+      document.getElementById("toastMessage").textContent = message;
+
+      toastBox.classList.toggle("err", isError);
+
+      toast.classList.add("open");
+
+      if (toastTimer) clearTimeout(toastTimer);
+
+      toastTimer = setTimeout(hideToast, 3400);
+
+    }
+
+
+    function hideToast() {
+
+      document.getElementById("toast").classList.remove("open");
+
+    }
+
+
+    function clearProblemError() {
+
+      document.getElementById("problem").classList.remove("error");
+
+      document.getElementById("problemError").classList.remove("show");
+
+    }
+
+
+    function openWhatsApp(message) {
+
+      const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message);
+
+      showToast(translations[currentLanguage].openingWhatsApp, false);
+
+      window.open(url, "_blank", "noopener,noreferrer");
+
+    }
+
+
+    function sendTest() {
+
+      incrementTestCounter();
+
+      openWhatsApp(translations[currentLanguage].testMessage);
+
+    }
+
+
+    function sendSubscription() {
+
+      const sel = document.getElementById("duration");
+
+      const val = sel.value;
+
+      const txt = sel.options[sel.selectedIndex]?.textContent || val;
+
+      const t = translations[currentLanguage];
+
+      incrementSubscribersAutomatically(val);
+
+      openWhatsApp(t.subMessage + (currentLanguage === "ar" ? txt : val) + t.subEnd);
+
+    }
+
+
+    function sendSupport() {
+
+      const ta = document.getElementById("problem");
+
+      const problem = ta.value.trim();
+
+      const t = translations[currentLanguage];
+
+      if (!problem) {
+
+        ta.classList.add("error");
+
+        document.getElementById("problemError").classList.add("show");
+
+        ta.focus();
+
+        showToast(t.emptyProblem, true);
+
+        return;
+
+      }
+
+      clearProblemError();
+
+      incrementSubscribersAutomatically("12 mois");
+
+      openWhatsApp(t.supportMessage + problem);
+
+    }
+
+
+    syncAutoHalfHourSubscribers(false);
+
+    renderAppsLabels();
+
+    renderPanelClock();
+
+    renderStatsCards();
+
+
+    setInterval(() => {
+
+      renderPanelClock();
+
+      syncAutoHalfHourSubscribers(true);
+
+    }, 1000);
+
+  </script>
 
 </body>
 
