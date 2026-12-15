@@ -30,13 +30,17 @@
 
       --bg-void: #060911;
 
-      --bg-surface: #0c1220;
+      --bg-surface: rgba(12, 18, 32, 0.72);
 
-      --bg-surface-2: #121b2e;
+      --bg-surface-2: rgba(18, 28, 49, 0.76);
 
-      --glass: rgba(13, 20, 36, 0.78);
+      --glass: rgba(14, 22, 40, 0.56);
 
-      --glass-hover: rgba(18, 28, 49, 0.92);
+      --glass-hover: rgba(20, 31, 56, 0.72);
+
+      --glass-strong: rgba(15, 24, 44, 0.64);
+
+      --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 
       --accent: #34d399;
 
@@ -58,7 +62,7 @@
 
       --text-dim: #6b7d96;
 
-      --line: rgba(148, 163, 184, 0.14);
+      --line: rgba(226, 232, 240, 0.15);
 
       --danger: #fb7185;
 
@@ -70,7 +74,7 @@
 
       --r-md: 12px;
 
-      --shadow-main: 0 24px 60px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-main: 0 24px 60px -18px rgba(0, 0, 0, 0.78), var(--glass-shine);
 
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -103,11 +107,11 @@
 
       background-image:
 
-        radial-gradient(circle at 50% -8%, rgba(52, 211, 153, 0.16), transparent 52%),
+        radial-gradient(circle at 50% -8%, rgba(52, 211, 153, 0.2), transparent 52%),
 
-        radial-gradient(circle at 90% 18%, rgba(129, 140, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 90% 18%, rgba(129, 140, 248, 0.18), transparent 45%),
 
-        radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.08), transparent 48%);
+        radial-gradient(circle at 10% 80%, rgba(16, 185, 129, 0.11), transparent 48%);
 
       color: var(--text-main);
 
@@ -164,11 +168,13 @@
 
       border-radius: var(--r-lg);
 
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(22px) saturate(155%);
+
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
 
       box-shadow: var(--shadow-main);
 
-      margin-bottom: 12px;
+      margin-bottom: 10px;
 
     }
 
@@ -207,6 +213,8 @@
       padding: 4px 10px;
 
       border-radius: 999px;
+
+      backdrop-filter: blur(10px);
 
     }
 
@@ -263,6 +271,10 @@
 
       cursor: pointer;
 
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
+
       transition: all 180ms var(--ease);
 
     }
@@ -293,15 +305,19 @@
 
       padding: 10px 14px;
 
-      background: rgba(11, 18, 33, 0.85);
+      background: var(--glass);
 
       border: 1px solid var(--line);
 
       border-radius: var(--r-lg);
 
-      margin-bottom: 22px;
+      margin-bottom: 10px;
 
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(22px) saturate(155%);
+
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+
+      box-shadow: var(--shadow-main);
 
     }
 
@@ -354,7 +370,7 @@
 
       background: var(--violet-soft);
 
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      border: 1px solid rgba(129, 140, 248, 0.32);
 
       color: #c7d2fe;
 
@@ -367,13 +383,79 @@
     }
 
 
+    /* Frameless Automatic Image Showcase (Images Only) */
+
+    .auto-ticker {
+
+      position: relative;
+
+      display: flex;
+
+      flex-direction: column;
+
+      padding: 4px 0 6px;
+
+      margin-bottom: 22px;
+
+      overflow: hidden;
+
+      pointer-events: none;
+
+      user-select: none;
+
+    }
+
+
+    .ticker-thumb-wrap {
+
+      width: 100%;
+
+      height: 210px;
+
+      border-radius: var(--r-lg);
+
+      overflow: hidden;
+
+      background: transparent;
+
+    }
+
+
+    .ticker-thumb {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      opacity: 1;
+
+      transform: scale(1);
+
+      transition: opacity 240ms var(--ease), transform 320ms var(--ease);
+
+    }
+
+
+    .ticker-thumb.swap-out {
+
+      opacity: 0.2;
+
+      transform: scale(1.03);
+
+    }
+
+
     /* Hero Section */
 
     .brand-hero {
 
       text-align: center;
 
-      margin-bottom: 22px;
+      margin-bottom: 20px;
 
     }
 
@@ -388,15 +470,19 @@
 
       border-radius: 18px;
 
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(129, 140, 248, 0.14));
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(129, 140, 248, 0.16));
 
-      border: 1px solid var(--accent-border);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+
+      backdrop-filter: blur(18px);
+
+      -webkit-backdrop-filter: blur(18px);
 
       display: grid;
 
       place-items: center;
 
-      box-shadow: 0 14px 32px -10px rgba(52, 211, 153, 0.35);
+      box-shadow: 0 14px 32px -10px rgba(52, 211, 153, 0.35), var(--glass-shine);
 
     }
 
@@ -456,9 +542,13 @@
 
       color: var(--accent-bright);
 
-      background: rgba(52, 211, 153, 0.09);
+      background: rgba(52, 211, 153, 0.1);
 
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
 
     }
 
@@ -483,19 +573,23 @@
     }
 
 
-    /* Subscribers Showcase Banner (Auto +4 every 30m silently all year) */
+    /* Subscribers Showcase Banner */
 
     .subs-panel {
 
-      background: linear-gradient(135deg, rgba(16, 26, 46, 0.92), rgba(11, 18, 33, 0.95));
+      background: linear-gradient(135deg, rgba(20, 32, 56, 0.64), rgba(11, 18, 33, 0.56));
 
-      border: 1px solid var(--accent-border);
+      border: 1px solid rgba(110, 231, 183, 0.34);
 
       border-radius: var(--r-xl);
 
       padding: 16px;
 
       margin-bottom: 18px;
+
+      backdrop-filter: blur(24px) saturate(160%);
+
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
 
       box-shadow: var(--shadow-main);
 
@@ -624,9 +718,13 @@
 
       border-radius: var(--r-md);
 
-      background: rgba(52, 211, 153, 0.07);
+      background: rgba(52, 211, 153, 0.08);
 
-      border: 1px solid rgba(52, 211, 153, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
 
       color: var(--text-main);
 
@@ -652,17 +750,21 @@
 
     .subs-item {
 
-      background: rgba(6, 9, 17, 0.65);
+      background: rgba(10, 16, 30, 0.48);
 
       border: 1px solid var(--line);
 
       border-radius: var(--r-md);
 
-      padding: 8px 6px;
+      padding: 9px 7px;
 
       text-align: center;
 
-      transition: border-color 180ms var(--ease);
+      backdrop-filter: blur(14px);
+
+      box-shadow: var(--glass-shine);
+
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
 
     }
 
@@ -670,6 +772,8 @@
     .subs-item:hover {
 
       border-color: var(--accent-border);
+
+      background: rgba(16, 26, 46, 0.62);
 
     }
 
@@ -691,7 +795,7 @@
 
       font-family: "Plus Jakarta Sans", sans-serif;
 
-      font-size: 14px;
+      font-size: 15px;
 
       font-weight: 800;
 
@@ -711,6 +815,73 @@
       transform: scale(1.12);
 
       color: var(--accent-bright);
+
+    }
+
+
+    .tier-speed-box {
+
+      margin-top: 7px;
+
+      padding-top: 7px;
+
+      border-top: 1px dashed rgba(226, 232, 240, 0.16);
+
+    }
+
+
+    .tier-speed-val {
+
+      font-family: "Plus Jakarta Sans", sans-serif;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      color: var(--accent-bright);
+
+      margin-top: 1px;
+
+      font-variant-numeric: tabular-nums;
+
+      transition: transform 220ms var(--ease);
+
+    }
+
+
+    .tier-speed-val.pop {
+
+      transform: scale(1.12);
+
+    }
+
+
+    .tier-speed-track {
+
+      height: 4px;
+
+      border-radius: 999px;
+
+      background: rgba(148, 163, 184, 0.16);
+
+      overflow: hidden;
+
+      margin-top: 5px;
+
+    }
+
+
+    .tier-speed-fill {
+
+      height: 100%;
+
+      width: 75%;
+
+      border-radius: 999px;
+
+      background: linear-gradient(90deg, var(--accent-bright), var(--violet));
+
+      transition: width 300ms var(--ease);
 
     }
 
@@ -738,7 +909,9 @@
 
       padding: 18px;
 
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(22px) saturate(155%);
+
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
 
       box-shadow: var(--shadow-main);
 
@@ -753,7 +926,263 @@
 
       background: var(--glass-hover);
 
-      border-color: rgba(52, 211, 153, 0.35);
+      border-color: rgba(110, 231, 183, 0.36);
+
+    }
+
+
+    /* Reseller Panels Card */
+
+    .panels-list {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 8px;
+
+    }
+
+
+    .panel-link-row {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      padding: 10px 12px;
+
+      border-radius: var(--r-md);
+
+      background: rgba(10, 16, 30, 0.46);
+
+      border: 1px solid var(--line);
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
+
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
+
+    }
+
+
+    .panel-link-row:hover {
+
+      border-color: var(--accent-border);
+
+      background: rgba(16, 26, 46, 0.62);
+
+    }
+
+
+    .panel-link-name {
+
+      font-family: "Plus Jakarta Sans", sans-serif;
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      color: var(--text-main);
+
+    }
+
+
+    .panel-link-actions {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      flex-shrink: 0;
+
+    }
+
+
+    /* Collapsible Vendors Card */
+
+    .vendors-toggle-btn {
+
+      width: 100%;
+
+      background: transparent;
+
+      border: none;
+
+      padding: 0;
+
+      color: inherit;
+
+      font-family: inherit;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      cursor: pointer;
+
+      text-align: inherit;
+
+    }
+
+
+    .vendors-chevron {
+
+      width: 28px;
+
+      height: 28px;
+
+      border-radius: 9px;
+
+      background: var(--bg-surface-2);
+
+      border: 1px solid var(--line);
+
+      color: var(--accent-bright);
+
+      display: grid;
+
+      place-items: center;
+
+      flex-shrink: 0;
+
+      box-shadow: var(--glass-shine);
+
+      transition: transform 220ms var(--ease), background 180ms var(--ease);
+
+    }
+
+
+    .vendors-toggle-btn[aria-expanded="true"] .vendors-chevron {
+
+      transform: rotate(180deg);
+
+      background: var(--accent-soft);
+
+      border-color: var(--accent-border);
+
+    }
+
+
+    .vendors-collapse-body {
+
+      display: none;
+
+      margin-top: 13px;
+
+      padding-top: 12px;
+
+      border-top: 1px solid var(--line);
+
+    }
+
+
+    .vendors-collapse-body.open {
+
+      display: block;
+
+    }
+
+
+    .vendors-form-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      gap: 10px;
+
+      margin-bottom: 10px;
+
+    }
+
+
+    .vendors-field label {
+
+      display: block;
+
+      margin-bottom: 5px;
+
+      font-size: 10.5px;
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+      letter-spacing: 0.5px;
+
+      color: var(--accent-bright);
+
+    }
+
+
+    html[dir="rtl"] .vendors-field label {
+
+      letter-spacing: 0;
+
+      text-transform: none;
+
+      font-size: 11.5px;
+
+    }
+
+
+    .vendors-field input {
+
+      width: 100%;
+
+      background: var(--bg-surface);
+
+      color: var(--text-main);
+
+      border: 1px solid rgba(226, 232, 240, 0.2);
+
+      border-radius: var(--r-md);
+
+      padding: 9px 11px;
+
+      font-family: inherit;
+
+      font-size: 12.5px;
+
+      font-weight: 700;
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
+
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+
+    }
+
+
+    .vendors-field input:focus {
+
+      outline: none;
+
+      border-color: var(--accent);
+
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--glass-shine);
+
+    }
+
+
+    .vendors-field input.error {
+
+      border-color: var(--danger);
+
+      box-shadow: 0 0 0 3px var(--danger-soft);
 
     }
 
@@ -794,7 +1223,7 @@
 
       background: var(--accent-soft);
 
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      border: 1px solid rgba(110, 231, 183, 0.32);
 
       color: var(--accent-bright);
 
@@ -804,6 +1233,8 @@
 
       flex-shrink: 0;
 
+      box-shadow: var(--glass-shine);
+
     }
 
 
@@ -811,7 +1242,7 @@
 
       background: var(--violet-soft);
 
-      border-color: rgba(129, 140, 248, 0.35);
+      border-color: rgba(165, 180, 252, 0.36);
 
       color: #a5b4fc;
 
@@ -916,11 +1347,15 @@
 
       padding: 6px 12px;
 
-      background: rgba(6, 9, 17, 0.55);
+      background: rgba(10, 16, 30, 0.44);
 
       border: 1px solid var(--line);
 
       border-radius: var(--r-lg);
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
 
     }
 
@@ -939,7 +1374,7 @@
 
       color: var(--text-main);
 
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 
     }
 
@@ -968,9 +1403,289 @@
     }
 
 
+    /* Two Stacked Player Icon Buttons: SANS PLAYER then AVEC PLAYER */
+
+    .player-icons-stack {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 8px;
+
+      margin-bottom: 12px;
+
+    }
+
+
+    .player-icon-card {
+
+      width: 100%;
+
+      background: rgba(12, 18, 32, 0.64);
+
+      color: var(--text-sub);
+
+      border: 1px solid var(--line);
+
+      border-radius: var(--r-lg);
+
+      padding: 10px 13px;
+
+      font-family: "Plus Jakarta Sans", sans-serif;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      letter-spacing: 0.4px;
+
+      cursor: pointer;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 10px;
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
+
+      transition: all 180ms var(--ease);
+
+    }
+
+
+    .player-icon-card:hover {
+
+      border-color: var(--accent-border);
+
+      color: var(--text-main);
+
+      transform: translateY(-1px);
+
+    }
+
+
+    .player-icon-card.active {
+
+      background: var(--accent-soft);
+
+      color: var(--accent-bright);
+
+      border-color: var(--accent-border);
+
+    }
+
+
+    .player-icon-left {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+    }
+
+
+    .player-icon-glyph {
+
+      width: 32px;
+
+      height: 32px;
+
+      border-radius: 10px;
+
+      display: grid;
+
+      place-items: center;
+
+      flex-shrink: 0;
+
+      background: rgba(148, 163, 184, 0.14);
+
+      border: 1px solid rgba(255, 255, 255, 0.14);
+
+      color: var(--text-sub);
+
+      transition: all 180ms var(--ease);
+
+    }
+
+
+    .player-icon-card.active .player-icon-glyph {
+
+      background: rgba(52, 211, 153, 0.22);
+
+      border-color: var(--accent-border);
+
+      color: var(--accent-bright);
+
+    }
+
+
+    .player-state-dot {
+
+      width: 8px;
+
+      height: 8px;
+
+      border-radius: 50%;
+
+      background: rgba(148, 163, 184, 0.35);
+
+      flex-shrink: 0;
+
+      transition: all 180ms var(--ease);
+
+    }
+
+
+    .player-icon-card.active .player-state-dot {
+
+      background: var(--accent);
+
+      box-shadow: 0 0 8px var(--accent);
+
+    }
+
+
+    .test-creds-box {
+
+      background: rgba(10, 16, 30, 0.48);
+
+      border: 1px solid rgba(110, 231, 183, 0.26);
+
+      border-radius: var(--r-lg);
+
+      padding: 12px;
+
+      margin-bottom: 14px;
+
+      backdrop-filter: blur(14px);
+
+      box-shadow: var(--glass-shine);
+
+    }
+
+
+    .no-app-note {
+
+      background: rgba(10, 16, 30, 0.44);
+
+      border: 1px solid rgba(165, 180, 252, 0.26);
+
+      border-radius: var(--r-lg);
+
+      padding: 11px 12px;
+
+      margin-bottom: 14px;
+
+      color: var(--text-sub);
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
+
+    }
+
+
+    .creds-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 10px;
+
+      margin-top: 10px;
+
+    }
+
+
     .form-row {
 
       margin-bottom: 12px;
+
+    }
+
+
+    .creds-grid .form-row {
+
+      margin-bottom: 0;
+
+    }
+
+
+    .form-row-full {
+
+      grid-column: 1 / -1;
+
+    }
+
+
+    .label-with-paste {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 8px;
+
+      margin-bottom: 6px;
+
+    }
+
+
+    .label-with-paste label {
+
+      margin-bottom: 0;
+
+    }
+
+
+    .paste-mini-btn {
+
+      background: var(--bg-surface-2);
+
+      color: var(--accent-bright);
+
+      border: 1px solid var(--accent-border);
+
+      border-radius: 7px;
+
+      padding: 2px 8px;
+
+      font-family: inherit;
+
+      font-size: 10.5px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      box-shadow: var(--glass-shine);
+
+      transition: background 150ms var(--ease), transform 150ms var(--ease);
+
+    }
+
+
+    .paste-mini-btn:hover {
+
+      background: var(--accent-soft);
+
+      transform: translateY(-1px);
 
     }
 
@@ -1005,7 +1720,7 @@
     }
 
 
-    select, textarea {
+    select, input[type="text"], input[type="number"], textarea {
 
       width: 100%;
 
@@ -1013,7 +1728,7 @@
 
       color: var(--text-main);
 
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      border: 1px solid rgba(226, 232, 240, 0.2);
 
       border-radius: var(--r-md);
 
@@ -1021,7 +1736,33 @@
 
       font-size: 13px;
 
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
+
       transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+
+    }
+
+
+    input[type="text"], input[type="number"] {
+
+      padding: 10px 12px;
+
+      font-weight: 700;
+
+    }
+
+
+    .mono-input {
+
+      font-family: "Plus Jakarta Sans", monospace;
+
+      letter-spacing: 0.8px;
+
+      direction: ltr;
+
+      text-align: left;
 
     }
 
@@ -1048,18 +1789,18 @@
     }
 
 
-    select:focus, textarea:focus {
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
 
       outline: none;
 
       border-color: var(--accent);
 
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--glass-shine);
 
     }
 
 
-    textarea.error {
+    input[type="text"].error, input[type="number"].error, textarea.error {
 
       border-color: var(--danger);
 
@@ -1072,7 +1813,7 @@
 
       display: none;
 
-      margin-top: 6px;
+      margin-top: 8px;
 
       padding: 7px 10px;
 
@@ -1131,11 +1872,13 @@
 
     .btn-go {
 
-      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      background: linear-gradient(135deg, rgba(110, 231, 183, 0.94), rgba(52, 211, 153, 0.86));
 
       color: #05110c;
 
-      box-shadow: 0 10px 24px -8px rgba(52, 211, 153, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+
+      box-shadow: 0 10px 24px -8px rgba(52, 211, 153, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 
     }
 
@@ -1156,6 +1899,10 @@
       color: var(--accent-bright);
 
       border: 1px solid var(--accent-border);
+
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
 
     }
 
@@ -1196,11 +1943,15 @@
 
       border-radius: var(--r-md);
 
-      background: rgba(6, 9, 17, 0.6);
+      background: rgba(10, 16, 30, 0.46);
 
       border: 1px solid var(--line);
 
-      transition: border-color 180ms var(--ease);
+      backdrop-filter: blur(12px);
+
+      box-shadow: var(--glass-shine);
+
+      transition: border-color 180ms var(--ease), background 180ms var(--ease);
 
     }
 
@@ -1208,6 +1959,8 @@
     .app-item:hover {
 
       border-color: var(--accent-border);
+
+      background: rgba(16, 26, 46, 0.62);
 
     }
 
@@ -1252,6 +2005,10 @@
 
       cursor: pointer;
 
+      backdrop-filter: blur(10px);
+
+      box-shadow: var(--glass-shine);
+
       transition: transform 150ms var(--ease), background 150ms var(--ease);
 
     }
@@ -1266,9 +2023,9 @@
 
     .copy-btn {
 
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.14);
 
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.16);
 
       color: var(--text-main);
 
@@ -1292,9 +2049,19 @@
 
       margin-top: 26px;
 
-      padding-top: 18px;
+      padding: 18px 16px;
 
-      border-top: 1px solid var(--line);
+      background: rgba(12, 18, 32, 0.42);
+
+      border: 1px solid var(--line);
+
+      border-radius: var(--r-xl);
+
+      backdrop-filter: blur(18px);
+
+      -webkit-backdrop-filter: blur(18px);
+
+      box-shadow: var(--glass-shine);
 
       text-align: center;
 
@@ -1376,9 +2143,13 @@
 
       border-radius: 12px;
 
-      background: #0d1526;
+      background: rgba(13, 21, 38, 0.78);
 
       border: 1px solid var(--accent-border);
+
+      backdrop-filter: blur(20px);
+
+      -webkit-backdrop-filter: blur(20px);
 
       color: var(--text-main);
 
@@ -1386,7 +2157,7 @@
 
       font-weight: 700;
 
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), var(--glass-shine);
 
     }
 
@@ -1415,6 +2186,17 @@
     }
 
 
+    @media (max-width: 580px) {
+
+      .vendors-form-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+    }
+
+
     @media (max-width: 520px) {
 
       .utility-bar {
@@ -1427,6 +2209,20 @@
       .time-strip {
 
         padding: 9px 11px;
+
+      }
+
+
+      .auto-ticker {
+
+        padding: 4px 0 6px;
+
+      }
+
+
+      .ticker-thumb-wrap {
+
+        height: 175px;
 
       }
 
@@ -1445,6 +2241,13 @@
         flex-direction: column;
 
         align-items: flex-start;
+
+      }
+
+
+      .creds-grid {
+
+        grid-template-columns: 1fr;
 
       }
 
@@ -1507,6 +2310,17 @@
     </div>
 
 
+    <div class="auto-ticker" aria-hidden="true">
+
+      <div class="ticker-thumb-wrap">
+
+        <img id="tickerPromoImg" class="ticker-thumb" src="" alt="" />
+
+      </div>
+
+    </div>
+
+
     <header class="brand-hero">
 
       <div class="brand-emblem" aria-hidden="true">
@@ -1528,7 +2342,7 @@
     </header>
 
 
-    <!-- Subscribers Showcase (Auto +4 every 30 min silently all year) -->
+    <!-- Subscribers Showcase -->
 
     <section class="subs-panel" aria-labelledby="subs-heading">
 
@@ -1548,7 +2362,7 @@
 
         </div>
 
-        <div id="subscribersTotalCount" class="subs-total">1535</div>
+        <div id="subscribersTotalCount" class="subs-total">3900</div>
 
       </div>
 
@@ -1566,23 +2380,61 @@
 
           <div class="subs-item-label" lang="fr">3 MOIS</div>
 
-          <div id="tier3Count" class="subs-item-num">460</div>
+          <div id="tier3Count" class="subs-item-num">1250</div>
+
+          <div class="tier-speed-box">
+
+            <div id="tier3SpeedVal" class="tier-speed-val">400 Mbps</div>
+
+            <div class="tier-speed-track" aria-hidden="true">
+
+              <div id="tier3SpeedFill" class="tier-speed-fill"></div>
+
+            </div>
+
+          </div>
 
         </div>
+
 
         <div class="subs-item">
 
           <div class="subs-item-label" lang="fr">6 MOIS</div>
 
-          <div id="tier6Count" class="subs-item-num">537</div>
+          <div id="tier6Count" class="subs-item-num">1300</div>
+
+          <div class="tier-speed-box">
+
+            <div id="tier6SpeedVal" class="tier-speed-val">416 Mbps</div>
+
+            <div class="tier-speed-track" aria-hidden="true">
+
+              <div id="tier6SpeedFill" class="tier-speed-fill"></div>
+
+            </div>
+
+          </div>
 
         </div>
+
 
         <div class="subs-item">
 
           <div class="subs-item-label" lang="fr">12 MOIS</div>
 
-          <div id="tier12Count" class="subs-item-num">538</div>
+          <div id="tier12Count" class="subs-item-num">1350</div>
+
+          <div class="tier-speed-box">
+
+            <div id="tier12SpeedVal" class="tier-speed-val">432 Mbps</div>
+
+            <div class="tier-speed-track" aria-hidden="true">
+
+              <div id="tier12SpeedFill" class="tier-speed-fill"></div>
+
+            </div>
+
+          </div>
 
         </div>
 
@@ -1623,7 +2475,7 @@
 
           <div class="test-right">
 
-            <span id="test24hCount" class="test-pill">513</span>
+            <span id="test24hCount" class="test-pill">553</span>
 
             <span class="free-chip" data-i18n="freeTag">ESSAI GRATUIT 24H</span>
 
@@ -1632,7 +2484,7 @@
         </div>
 
 
-        <p class="panel-desc" data-i18n="testDescription">Profitez d'une période d'essai de 24 heures pour découvrir notre expérience de divertissement.</p>
+        <p class="panel-desc" data-i18n="testDescription">Choisissez SANS PLAYER ou AVEC PLAYER pour recevoir votre test 24H.</p>
 
 
         <ul class="perks">
@@ -1648,6 +2500,219 @@
           <li data-i18n="test5">Appareils compatibles</li>
 
         </ul>
+
+
+        <!-- أيقونتان عموديتان: SANS PLAYER ثم AVEC PLAYER -->
+
+        <div class="player-icons-stack" role="group" aria-label="SANS PLAYER and AVEC PLAYER Icons">
+
+          <button
+
+            type="button"
+
+            class="player-icon-card"
+
+            id="modeWithoutAppBtn"
+
+            onclick="setTestAppMode('without_app')"
+
+          >
+
+            <span class="player-icon-left">
+
+              <span class="player-icon-glyph" aria-hidden="true">
+
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                  <rect x="2" y="4" width="20" height="14" rx="2"/>
+
+                  <line x1="8" y1="8" x2="16" y2="14"/>
+
+                  <line x1="16" y1="8" x2="8" y2="14"/>
+
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+
+                </svg>
+
+              </span>
+
+              <span>SANS PLAYER</span>
+
+            </span>
+
+            <span class="player-state-dot" aria-hidden="true"></span>
+
+          </button>
+
+
+          <button
+
+            type="button"
+
+            class="player-icon-card active"
+
+            id="modeWithAppBtn"
+
+            onclick="setTestAppMode('with_app')"
+
+          >
+
+            <span class="player-icon-left">
+
+              <span class="player-icon-glyph" aria-hidden="true">
+
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                  <rect x="2" y="4" width="20" height="14" rx="2"/>
+
+                  <polygon points="10 8.5 15.5 11.5 10 14.5 10 8.5" fill="currentColor"/>
+
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+
+                </svg>
+
+              </span>
+
+              <span>AVEC PLAYER</span>
+
+            </span>
+
+            <span class="player-state-dot" aria-hidden="true"></span>
+
+          </button>
+
+        </div>
+
+
+        <!-- FENÊTRE DES DONNÉES POUR TEST 24H (AVEC PLAYER) -->
+
+        <div class="test-creds-box" id="testWithAppBox">
+
+          <div class="form-row" style="margin-bottom: 0;">
+
+            <div class="label-with-paste">
+
+              <label for="testAppName" data-i18n="testAppLabel">NOM DE L'APPLICATION :</label>
+
+              <button type="button" class="paste-mini-btn" onclick="pasteToField('testAppName', false)" data-i18n="pasteBtn">Coller</button>
+
+            </div>
+
+            <input
+
+              type="text"
+
+              id="testAppName"
+
+              list="clientAppsList"
+
+              data-i18n-placeholder="testAppPlaceholder"
+
+              placeholder="Écrivez le nom de l'application..."
+
+              oninput="clearTestFieldError('testAppName')"
+
+            />
+
+            <datalist id="clientAppsList">
+
+              <option value="Ultra vip"></option>
+
+              <option value="Pipo player"></option>
+
+              <option value="BIGO 12K"></option>
+
+              <option value="Lamyar web"></option>
+
+              <option value="IboPro"></option>
+
+              <option value="Hot IPTV"></option>
+
+            </datalist>
+
+          </div>
+
+
+          <div class="creds-grid">
+
+            <div class="form-row">
+
+              <div class="label-with-paste">
+
+                <label for="testMac" data-i18n="testMacLabel">MAC ADDRESS :</label>
+
+                <button type="button" class="paste-mini-btn" onclick="pasteToField('testMac', true)" data-i18n="pasteBtn">Coller</button>
+
+              </div>
+
+              <input
+
+                type="text"
+
+                id="testMac"
+
+                class="mono-input"
+
+                value=""
+
+                data-i18n-placeholder="testMacPlaceholder"
+
+                placeholder="Entrez la MAC Address"
+
+                oninput="handleMacInput(this)"
+
+              />
+
+            </div>
+
+
+            <div class="form-row">
+
+              <div class="label-with-paste">
+
+                <label for="testKey" data-i18n="testKeyLabel">KEY :</label>
+
+                <button type="button" class="paste-mini-btn" onclick="pasteToField('testKey', false)" data-i18n="pasteBtn">Coller</button>
+
+              </div>
+
+              <input
+
+                type="text"
+
+                id="testKey"
+
+                class="mono-input"
+
+                data-i18n-placeholder="testKeyPlaceholder"
+
+                placeholder="Entrez la Key"
+
+                oninput="clearTestFieldError('testKey')"
+
+              />
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- MODE SANS PLAYER : إرسال مباشر لتثبيت التطبيق على الجهاز -->
+
+        <div class="no-app-note" id="testWithoutAppBox" style="display: none;" data-i18n="noAppDirectNote">
+
+          SANS PLAYER : Cliquez directement sur le bouton pour nous contacter et nous installerons l'application sur votre appareil.
+
+        </div>
+
+
+        <div id="testCredsError" class="err-msg" role="alert" style="margin-bottom: 12px;">
+
+          <span id="testCredsErrorText"></span>
+
+        </div>
 
 
         <button type="button" class="btn btn-go" onclick="sendTest()">
@@ -1736,11 +2801,25 @@
       </section>
 
 
-      <!-- SUPPORT -->
+      <!-- SECTION DES VENDEURS -->
 
-      <section class="panel" aria-labelledby="sup-h">
+      <section class="panel" id="vendorsSection" aria-labelledby="vendors-h">
 
-        <div class="panel-head">
+        <button
+
+          type="button"
+
+          class="vendors-toggle-btn"
+
+          id="vendorsToggleBtn"
+
+          aria-expanded="false"
+
+          aria-controls="vendorsCollapseBody"
+
+          onclick="toggleVendorsSection()"
+
+        >
 
           <div class="panel-title-wrap">
 
@@ -1748,7 +2827,7 @@
 
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
 
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
 
               </svg>
 
@@ -1756,9 +2835,137 @@
 
             <div>
 
-              <h2 id="sup-h" data-i18n="supportTitle">SUPPORT TECHNIQUE</h2>
+              <h2 id="vendors-h">Section des vendeurs</h2>
 
-              <small class="panel-sub" data-i18n="supportSubtitle">Nous sommes à votre écoute</small>
+              <small class="panel-sub" data-i18n="vendorsSubtitle">Commande de crédits (minimum 10)</small>
+
+            </div>
+
+          </div>
+
+          <span class="vendors-chevron" aria-hidden="true">
+
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+
+              <polyline points="6 9 12 15 18 9"/>
+
+            </svg>
+
+          </span>
+
+        </button>
+
+
+        <div class="vendors-collapse-body" id="vendorsCollapseBody">
+
+          <div class="vendors-form-grid">
+
+            <div class="vendors-field">
+
+              <label for="vendorWorkerName">NOM DU TRAVAILLEUR :</label>
+
+              <input
+
+                type="text"
+
+                id="vendorWorkerName"
+
+                placeholder="Nom du travailleur..."
+
+                oninput="clearVendorFieldError('vendorWorkerName')"
+
+              />
+
+            </div>
+
+
+            <div class="vendors-field">
+
+              <label for="vendorPanelName">NOM DU PANEL :</label>
+
+              <input
+
+                type="text"
+
+                id="vendorPanelName"
+
+                placeholder="Nom du panel..."
+
+                oninput="clearVendorFieldError('vendorPanelName')"
+
+              />
+
+            </div>
+
+
+            <div class="vendors-field">
+
+              <label for="vendorCreditsCount">CRÉDITS</label>
+
+              <input
+
+                type="number"
+
+                id="vendorCreditsCount"
+
+                min="10"
+
+                step="1"
+
+                value="10"
+
+                placeholder="10+"
+
+                oninput="clearVendorFieldError('vendorCreditsCount')"
+
+              />
+
+            </div>
+
+          </div>
+
+
+          <div id="vendorError" class="err-msg" role="alert">
+
+            <span id="vendorErrorText"></span>
+
+          </div>
+
+
+          <button type="button" class="btn btn-go" onclick="sendVendorCredits()">
+
+            <span data-i18n="vendorButton">ENVOYER COMMANDE CRÉDITS</span>
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- PANELS REVENDEURS -->
+
+      <section class="panel" id="resellerPanelsSection" aria-labelledby="panels-h">
+
+        <div class="panel-head">
+
+          <div class="panel-title-wrap">
+
+            <div class="badge-icon alt">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2 id="panels-h" data-i18n="resellerPanelsTitle">PANELS REVENDEURS</h2>
+
+              <small class="panel-sub" data-i18n="resellerPanelsSubtitle">Accès direct aux panels</small>
 
             </div>
 
@@ -1767,54 +2974,66 @@
         </div>
 
 
-        <p class="panel-desc" data-i18n="supportDescription">Vous rencontrez un problème avec votre application ou votre abonnement ? Contactez notre support technique pour obtenir de l'aide.</p>
+        <div class="panels-list">
+
+          <div class="panel-link-row">
+
+            <span class="panel-link-name">panel Eagle 4k</span>
+
+            <div class="panel-link-actions">
+
+              <a
+
+                class="icon-btn dl-btn"
+
+                data-panel-open="panel Eagle 4k"
+
+                href="https://manager-eagle.com/pntv/reseller/subresellers.php"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+
+              >
+
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+
+              </a>
+
+            </div>
+
+          </div>
 
 
-        <ul class="perks">
+          <div class="panel-link-row">
 
-          <li data-i18n="support1">Problème d'installation</li>
+            <span class="panel-link-name">Panel premuim</span>
 
-          <li data-i18n="support2">Problème de connexion</li>
+            <div class="panel-link-actions">
 
-          <li data-i18n="support3">Problème de lecture</li>
+              <a
 
-          <li data-i18n="support4">Configuration de l'application</li>
+                class="icon-btn dl-btn"
 
-          <li data-i18n="support5">Assistance et informations</li>
+                data-panel-open="Panel premuim"
 
-        </ul>
+                href="https://e4kpremuim.com/e4k/login.php?referrer=index.php"
 
+                target="_blank"
 
-        <div class="form-row">
+                rel="noopener noreferrer"
 
-          <label for="problem" data-i18n="problemLabel">DÉCRIVEZ VOTRE PROBLÈME :</label>
+              >
 
-          <textarea
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 
-            id="problem"
+              </a>
 
-            data-i18n-placeholder="problemPlaceholder"
-
-            placeholder="Bonjour, j'ai un problème avec..."
-
-            oninput="clearProblemError()"
-
-          ></textarea>
-
-          <div id="problemError" class="err-msg" role="alert">
-
-            <span id="problemErrorText" data-i18n="emptyProblem">Veuillez décrire votre problème avant d'envoyer.</span>
+            </div>
 
           </div>
 
         </div>
-
-
-        <button type="button" class="btn btn-ghost" onclick="sendSupport()">
-
-          <span data-i18n="supportButton">CONTACTER LE SUPPORT</span>
-
-        </button>
 
       </section>
 
@@ -1839,7 +3058,7 @@
 
             <div>
 
-              <h2 id="apps-h" data-i18n="appsTitle">TÉLÉCHARGEMENT APPLICATION</h2>
+              <h2 id="apps-h" data-i18n="appsTitle">APPLICATION_APK</h2>
 
               <small class="panel-sub" data-i18n="appsSubtitle">Icônes de téléchargement et copie du code</small>
 
@@ -1947,6 +3166,89 @@
 
       </section>
 
+
+      <!-- SUPPORT -->
+
+      <section class="panel" aria-labelledby="sup-h">
+
+        <div class="panel-head">
+
+          <div class="panel-title-wrap">
+
+            <div class="badge-icon">
+
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+
+              </svg>
+
+            </div>
+
+            <div>
+
+              <h2 id="sup-h" data-i18n="supportTitle">SUPPORT TECHNIQUE</h2>
+
+              <small class="panel-sub" data-i18n="supportSubtitle">Nous sommes à votre écoute</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <p class="panel-desc" data-i18n="supportDescription">Vous rencontrez un problème avec votre application ou votre abonnement ? Contactez notre support technique pour obtenir de l'aide.</p>
+
+
+        <ul class="perks">
+
+          <li data-i18n="support1">Problème d'installation</li>
+
+          <li data-i18n="support2">Problème de connexion</li>
+
+          <li data-i18n="support3">Problème de lecture</li>
+
+          <li data-i18n="support4">Configuration de l'application</li>
+
+          <li data-i18n="support5">Assistance et informations</li>
+
+        </ul>
+
+
+        <div class="form-row">
+
+          <label for="problem" data-i18n="problemLabel">DÉCRIVEZ VOTRE PROBLÈME :</label>
+
+          <textarea
+
+            id="problem"
+
+            data-i18n-placeholder="problemPlaceholder"
+
+            placeholder="Bonjour, j'ai un problème avec..."
+
+            oninput="clearProblemError()"
+
+          ></textarea>
+
+          <div id="problemError" class="err-msg" role="alert">
+
+            <span id="problemErrorText" data-i18n="emptyProblem">Veuillez décrire votre problème avant d'envoyer.</span>
+
+          </div>
+
+        </div>
+
+
+        <button type="button" class="btn btn-ghost" onclick="sendSupport()">
+
+          <span data-i18n="supportButton">CONTACTER LE SUPPORT</span>
+
+        </button>
+
+      </section>
+
     </main>
 
 
@@ -1954,7 +3256,7 @@
 
       <span class="brand-foot">YOUNES TECHNIQUE</span>
 
-      <div data-i18n="footerServices">IPTV SERVICES • TEST • ACTIVATION • SUPPORT</div>
+      <div data-i18n="footerServices">IPTV SERVICES • ACTIVATION •PLAYLIST ©SUPPORT</div>
 
       <div data-i18n="footerCopyright">© 2026 - Tous droits réservés.</div>
 
@@ -1980,20 +3282,116 @@
 
     const whatsapp = "212650443149";
 
+    const vendorsWhatsapp = "2120666336181";
+
     const PANEL_TIMEZONE = "Africa/Casablanca";
 
     const HALF_HOUR_MS = 30 * 60 * 1000;
 
 
+    const DEVICE_SLIDES = [
+
+      {
+
+        id: "APPAREILS#1",
+
+        url: "https://i.ibb.co/mFq47TW3/Screenshot-20261215-105220.webp",
+
+        hidden: false
+
+      },
+
+      {
+
+        id: "APPAREILS#2",
+
+        url: "https://i.ibb.co/8RwZ138/Screenshot-20261215-105447.webp",
+
+        hidden: false
+
+      },
+
+      {
+
+        id: "APPAREILS#3",
+
+        url: "https://i.ibb.co/HDRkLyTd/Screenshot-20261215-105604.webp",
+
+        hidden: false
+
+      },
+
+      {
+
+        id: "APPAREILS#4",
+
+        url: "https://i.ibb.co/DPY3jf5Z/Screenshot-20261215-105703.webp",
+
+        hidden: false
+
+      },
+
+      {
+
+        id: "APPAREILS#5",
+
+        url: "https://i.ibb.co/W4YnLXzM/Screenshot-20261215-105512.webp",
+
+        hidden: false
+
+      },
+
+      {
+
+        id: "APPAREILS#6",
+
+        url: "https://i.ibb.co/s7Y2zd8/Screenshot-20261215-105537.webp",
+
+        hidden: true
+
+      }
+
+    ];
+
+
+    function getVisibleSlides() {
+
+      const seenUrls = new Set();
+
+      return DEVICE_SLIDES.filter((item) => {
+
+        if (item.hidden || !item.url || seenUrls.has(item.url)) return false;
+
+        seenUrls.add(item.url);
+
+        return true;
+
+      });
+
+    }
+
+
+    const AUTO_SLIDE_INTERVAL_MS = 3200;
+
+    const SLIDE_TICK_MS = 100;
+
+
+    let activeDeviceIndex = 0;
+
+    let elapsedSlideMs = 0;
+
+    let testAppMode = "with_app";
+
+
     const DEFAULT_STATS = {
 
-      test24h: 513,
+      test24h: 553,
 
-      tier3: 460,
+      tier3: 1250,
 
-      tier6: 537,
+      tier6: 1300,
 
-      tier12: 538,
+      tier12: 1350,
 
       autoStartTimestamp: Date.now(),
 
@@ -2001,7 +3399,7 @@
 
     };
 
-    const STORAGE_KEY = "younes_technique_stats_v8";
+    const STORAGE_KEY = "younes_technique_stats_v44";
 
 
     function loadStats() {
@@ -2065,8 +3463,6 @@
     let toastTimer = null;
 
 
-    // زيادة تلقائية صامتة: +4 مشتركين كل 30 دقيقة على مدار السنة (1 لـ 3 أشهر، 1 لـ 6 أشهر، 2 لـ 12 شهراً)
-
     function syncAutoHalfHourSubscribers(animate = true) {
 
       const now = Date.now();
@@ -2080,11 +3476,11 @@
 
         for (let i = 0; i < pendingHalfHours; i++) {
 
-          statsData.tier3 += 1;
+          statsData.tier3 += 2;
 
-          statsData.tier6 += 1;
+          statsData.tier6 += 2;
 
-          statsData.tier12 += 2;
+          statsData.tier12 += 1;
 
         }
 
@@ -2107,6 +3503,24 @@
 
         liveStatus: "Service actif",
 
+        resellerPanelsTitle: "PANELS REVENDEURS",
+
+        resellerPanelsSubtitle: "Accès direct aux panels",
+
+        openUrlTitle: "Ouvrir le panel",
+
+        vendorsSubtitle: "Commande de crédits (minimum 10)",
+
+        vendorButton: "ENVOYER COMMANDE CRÉDITS",
+
+        emptyVendorFields: "Veuillez saisir le nom du travailleur, le nom du panel et un nombre de crédits d'au moins 10.",
+
+        minVendorCreditsError: "Le nombre de crédits doit être d'au moins 10.",
+
+        buildVendorMessage: ({ workerName, panelName, credits }) =>
+
+          `Bonjour Section des vendeurs\n\nJe souhaite commander des crédits.\n\n• NOM DU TRAVAILLEUR : ${workerName}\n• NOM DU PANEL : ${panelName}\n• CRÉDITS : ${credits}\n\nMerci de traiter la commande.`,
+
         brandTag: "IPTV PREMIUM SERVICES",
 
         intro: "Bienvenue chez Younes Technique. Découvrez nos services IPTV et choisissez l'offre qui vous convient.",
@@ -2119,7 +3533,7 @@
 
         freeTag: "ESSAI GRATUIT 24H",
 
-        testDescription: "Profitez d'une période d'essai de 24 heures pour découvrir notre expérience de divertissement.",
+        testDescription: "Choisissez SANS PLAYER ou AVEC PLAYER pour recevoir votre test 24H.",
 
         test1: "Chaînes TV en direct",
 
@@ -2130,6 +3544,28 @@
         test4: "Qualité de diffusion selon votre connexion",
 
         test5: "Appareils compatibles",
+
+        testAppLabel: "NOM DE L'APPLICATION :",
+
+        testAppPlaceholder: "Écrivez le nom de l'application...",
+
+        pasteBtn: "Coller",
+
+        pasteSuccess: "Collé depuis le presse-papiers.",
+
+        pasteDenied: "Autorisez l'accès au presse-papiers ou collez directement dans le champ.",
+
+        testMacLabel: "MAC ADDRESS :",
+
+        testMacPlaceholder: "Entrez la MAC Address",
+
+        testKeyLabel: "KEY :",
+
+        testKeyPlaceholder: "Entrez la Key",
+
+        noAppDirectNote: "SANS PLAYER : Cliquez directement sur le bouton pour nous contacter et nous installerons l'application sur votre appareil.",
+
+        emptyTestFields: "Veuillez écrire le nom de l'application, le MAC Address et la Key.",
 
         testButton: "DEMANDER MON TEST 24H",
 
@@ -2187,7 +3623,7 @@
 
         openingWhatsApp: "Ouverture de WhatsApp avec votre message...",
 
-        appsTitle: "TÉLÉCHARGEMENT APPLICATION",
+        appsTitle: "APPLICATION_APK",
 
         appsSubtitle: "Icônes de téléchargement et copie du code",
 
@@ -2197,11 +3633,17 @@
 
         copiedCodeToast: "Code copié :",
 
-        footerServices: "IPTV SERVICES • TEST • ACTIVATION • SUPPORT",
+        footerServices: "IPTV SERVICES • ACTIVATION •PLAYLIST ©SUPPORT",
 
         footerCopyright: "© 2026 - Tous droits réservés.",
 
-        testMessage: "Bonjour Younes Technique\n\nJe souhaite demander un test IPTV gratuit de 24H.\nMerci de me contacter.",
+        buildTestMessage: ({ appName, mac, key }) =>
+
+          `Bonjour Younes Technique\n\nJe souhaite recevoir un compte TEST IPTV gratuit de 24H (AVEC PLAYER).\nJ'ai déjà l'application lecteur player et j'ai ajouté les informations de l'application :\n\n• Application (lecteur player) : ${appName}\n• MAC Address : ${mac}\n• Key : ${key}\n\nMerci d'activer et m'envoyer le test 24h.`,
+
+        buildNoAppDirectMessage: () =>
+
+          `Bonjour Younes Technique\n\nJe souhaite recevoir un compte TEST IPTV gratuit de 24H (SANS PLAYER).\nJe n'ai pas d'application du tout, merci de me contacter pour m'installer l'application sur mon appareil.`,
 
         subMessage: "Bonjour Younes Technique\n\nJe souhaite demander l'activation d'un abonnement IPTV.\nDurée choisie : ",
 
@@ -2217,6 +3659,24 @@
 
         liveStatus: "الخدمة متاحة",
 
+        resellerPanelsTitle: "روابط البانيل",
+
+        resellerPanelsSubtitle: "وصول مباشر للبانيل",
+
+        openUrlTitle: "دخول",
+
+        vendorsSubtitle: "طلب شحن الكريديات (يبدأ من 10)",
+
+        vendorButton: "إرسال طلب الكريديات",
+
+        emptyVendorFields: "المرجو إدخال NOM DU TRAVAILLEUR و NOM DU PANEL و CRÉDITS.",
+
+        minVendorCreditsError: "عدد CRÉDITS يجب أن يبدأ من 10 فما فوق.",
+
+        buildVendorMessage: ({ workerName, panelName, credits }) =>
+
+          `مرحباً Section des vendeurs\n\nأرغب في طلب شحن كريديات.\n\n• NOM DU TRAVAILLEUR : ${workerName}\n• NOM DU PANEL : ${panelName}\n• CRÉDITS : ${credits}\n\nالمرجو إتمام الطلب.`,
+
         brandTag: "خدمات IPTV المميزة",
 
         intro: "مرحباً بكم لدى Younes Technique. اكتشفوا خدمات IPTV واختاروا الخدمة المناسبة لكم.",
@@ -2229,7 +3689,7 @@
 
         freeTag: "تجربة مجانية 24 ساعة",
 
-        testDescription: "استمتع بتجربة مجانية لمدة 24 ساعة لاكتشاف خدمة الترفيه والمشاهدة.",
+        testDescription: "اختر SANS PLAYER أو AVEC PLAYER للحصول على تجربة 24 ساعة.",
 
         test1: "قنوات تلفزيونية مباشرة",
 
@@ -2240,6 +3700,28 @@
         test4: "جودة البث حسب سرعة الإنترنت",
 
         test5: "أجهزة متوافقة",
+
+        testAppLabel: "اسم التطبيق:",
+
+        testAppPlaceholder: "اكتب اسم التطبيق...",
+
+        pasteBtn: "بيست",
+
+        pasteSuccess: "تم اللصق بنجاح.",
+
+        pasteDenied: "اضغط داخل الحقل ثم اختر لصق (Paste) من لوحة المفاتيح.",
+
+        testMacLabel: "MAC ADDRESS:",
+
+        testMacPlaceholder: "أدخل MAC Address",
+
+        testKeyLabel: "KEY:",
+
+        testKeyPlaceholder: "أدخل الـ Key",
+
+        noAppDirectNote: "SANS PLAYER : اضغط مباشرة على زر الإرسال لنتواصل معك ونقوم بتثبيت التطبيق على جهازك.",
+
+        emptyTestFields: "المرجو كتابة اسم التطبيق و MAC Address و Key قبل الإرسال.",
 
         testButton: "اطلب تجربة 24 ساعة",
 
@@ -2297,7 +3779,7 @@
 
         openingWhatsApp: "جاري فتح واتساب وإعداد رسالتك...",
 
-        appsTitle: "تحميل تطبيق",
+        appsTitle: "APPLICATION_APK",
 
         appsSubtitle: "أيقونات التحميل والنسخ المباشرة",
 
@@ -2307,11 +3789,17 @@
 
         copiedCodeToast: "تم نسخ الكود:",
 
-        footerServices: "خدمات IPTV • تجربة • تفعيل • دعم تقني",
+        footerServices: "IPTV SERVICES • ACTIVATION •PLAYLIST ©SUPPORT",
 
         footerCopyright: "© 2026 - جميع الحقوق محفوظة.",
 
-        testMessage: "مرحباً Younes Technique\n\nأرغب في طلب تجربة IPTV مجانية لمدة 24 ساعة.\nالمرجو التواصل معي.",
+        buildTestMessage: ({ appName, mac, key }) =>
+
+          `مرحباً Younes Technique\n\nأرغب في الحصول على حساب تجربة IPTV مجانية لمدة 24 ساعة (AVEC PLAYER).\nلدي تطبيق lecteur player وقد أضفت معلومات التطبيق:\n\n• التطبيق (lecteur player): ${appName}\n• MAC Address: ${mac}\n• Key: ${key}\n\nالمرجو التفعيل وإرسال حساب التجربة 24 ساعة.`,
+
+        buildNoAppDirectMessage: () =>
+
+          `مرحباً Younes Technique\n\nأرغب في الحصول على حساب تجربة IPTV مجانية لمدة 24 ساعة (SANS PLAYER).\nما عنديش ديجا تطبيق بتاتاً، المرجو التواصل معي لتثبيت التطبيق على جهازي.`,
 
         subMessage: "مرحباً Younes Technique\n\nأرغب في طلب تفعيل اشتراك IPTV.\nمدة الاشتراك المختارة: ",
 
@@ -2322,6 +3810,330 @@
       }
 
     };
+
+
+    function setTestAppMode(mode) {
+
+      testAppMode = mode === "without_app" ? "without_app" : "with_app";
+
+      const withAppBtn = document.getElementById("modeWithAppBtn");
+
+      const withoutAppBtn = document.getElementById("modeWithoutAppBtn");
+
+      const withAppBox = document.getElementById("testWithAppBox");
+
+      const withoutAppBox = document.getElementById("testWithoutAppBox");
+
+
+      withAppBtn?.classList.toggle("active", testAppMode === "with_app");
+
+      withoutAppBtn?.classList.toggle("active", testAppMode === "without_app");
+
+
+      if (withAppBox) withAppBox.style.display = testAppMode === "with_app" ? "" : "none";
+
+      if (withoutAppBox) withoutAppBox.style.display = testAppMode === "without_app" ? "" : "none";
+
+
+      ["testAppName", "testMac", "testKey"].forEach((id) => {
+
+        document.getElementById(id)?.classList.remove("error");
+
+      });
+
+      document.getElementById("testCredsError")?.classList.remove("show");
+
+    }
+
+
+    function toggleVendorsSection() {
+
+      const btn = document.getElementById("vendorsToggleBtn");
+
+      const body = document.getElementById("vendorsCollapseBody");
+
+      const section = document.getElementById("vendorsSection");
+
+      const nextExpanded = btn.getAttribute("aria-expanded") !== "true";
+
+
+      btn.setAttribute("aria-expanded", String(nextExpanded));
+
+      body.classList.toggle("open", nextExpanded);
+
+
+      if (nextExpanded) {
+
+        section.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        setTimeout(() => {
+
+          document.getElementById("vendorWorkerName")?.focus();
+
+        }, 120);
+
+      }
+
+    }
+
+
+    function clearVendorFieldError(fieldId) {
+
+      const el = document.getElementById(fieldId);
+
+      if (el) el.classList.remove("error");
+
+      const workerVal = document.getElementById("vendorWorkerName").value.trim();
+
+      const panelVal = document.getElementById("vendorPanelName").value.trim();
+
+      const creditsNum = parseInt(document.getElementById("vendorCreditsCount").value, 10);
+
+      if (workerVal && panelVal && Number.isFinite(creditsNum) && creditsNum >= 10) {
+
+        document.getElementById("vendorError").classList.remove("show");
+
+      }
+
+    }
+
+
+    function showVendorError(msg, focusEl) {
+
+      const btn = document.getElementById("vendorsToggleBtn");
+
+      const body = document.getElementById("vendorsCollapseBody");
+
+      if (btn && body && !body.classList.contains("open")) {
+
+        btn.setAttribute("aria-expanded", "true");
+
+        body.classList.add("open");
+
+      }
+
+      const errBox = document.getElementById("vendorError");
+
+      const errText = document.getElementById("vendorErrorText");
+
+      errText.textContent = msg;
+
+      errBox.classList.add("show");
+
+      if (focusEl) focusEl.focus();
+
+      showToast(msg, true);
+
+    }
+
+
+    function sendVendorCredits() {
+
+      const workerInput = document.getElementById("vendorWorkerName");
+
+      const panelInput = document.getElementById("vendorPanelName");
+
+      const creditsInput = document.getElementById("vendorCreditsCount");
+
+      const t = translations[currentLanguage];
+
+
+      const workerName = workerInput.value.trim();
+
+      const panelName = panelInput.value.trim();
+
+      const rawCredits = creditsInput.value.trim();
+
+      const credits = parseInt(rawCredits, 10);
+
+
+      [workerInput, panelInput, creditsInput].forEach((el) => el.classList.remove("error"));
+
+
+      if (!workerName || !panelName || !rawCredits || !Number.isFinite(credits)) {
+
+        if (!workerName) workerInput.classList.add("error");
+
+        if (!panelName) panelInput.classList.add("error");
+
+        if (!rawCredits || !Number.isFinite(credits)) creditsInput.classList.add("error");
+
+        showVendorError(
+
+          t.emptyVendorFields,
+
+          !workerName ? workerInput : (!panelName ? panelInput : creditsInput)
+
+        );
+
+        return;
+
+      }
+
+
+      if (credits < 10) {
+
+        creditsInput.classList.add("error");
+
+        showVendorError(t.minVendorCreditsError, creditsInput);
+
+        return;
+
+      }
+
+
+      creditsInput.value = String(credits);
+
+      document.getElementById("vendorError").classList.remove("show");
+
+      openWhatsApp(t.buildVendorMessage({ workerName, panelName, credits }), vendorsWhatsapp);
+
+    }
+
+
+    function getTierSpeed(count) {
+
+      const safe = Math.max(0, Number(count) || 0);
+
+      const mbps = Math.round(safe * 0.32);
+
+      const pct = Math.min(98, Math.max(35, Math.round((safe / 1800) * 100)));
+
+      return { mbps, pct };
+
+    }
+
+
+    function renderTierSpeeds(bumpedKey = null) {
+
+      const tiers = [
+
+        { key: "tier3", count: statsData.tier3, valId: "tier3SpeedVal", fillId: "tier3SpeedFill" },
+
+        { key: "tier6", count: statsData.tier6, valId: "tier6SpeedVal", fillId: "tier6SpeedFill" },
+
+        { key: "tier12", count: statsData.tier12, valId: "tier12SpeedVal", fillId: "tier12SpeedFill" }
+
+      ];
+
+
+      tiers.forEach((t) => {
+
+        const { mbps, pct } = getTierSpeed(t.count);
+
+        const valEl = document.getElementById(t.valId);
+
+        const fillEl = document.getElementById(t.fillId);
+
+        if (valEl) {
+
+          valEl.textContent = `${mbps} Mbps`;
+
+          if (bumpedKey === "all" || bumpedKey === t.key) {
+
+            popEl(valEl);
+
+          }
+
+        }
+
+        if (fillEl) {
+
+          fillEl.style.width = `${pct}%`;
+
+        }
+
+      });
+
+    }
+
+
+    function renderTickerSlideImage(smooth = false) {
+
+      const visibleSlides = getVisibleSlides();
+
+      const total = visibleSlides.length;
+
+      const thumbImg = document.getElementById("tickerPromoImg");
+
+
+      if (!thumbImg) return;
+
+
+      if (!total) {
+
+        thumbImg.removeAttribute("src");
+
+        thumbImg.alt = "";
+
+        return;
+
+      }
+
+
+      activeDeviceIndex = ((activeDeviceIndex % total) + total) % total;
+
+      const currentSlide = visibleSlides[activeDeviceIndex];
+
+
+      if (smooth) {
+
+        thumbImg.classList.add("swap-out");
+
+        setTimeout(() => {
+
+          thumbImg.src = currentSlide.url;
+
+          thumbImg.alt = "";
+
+          thumbImg.classList.remove("swap-out");
+
+        }, 120);
+
+      } else {
+
+        thumbImg.src = currentSlide.url;
+
+        thumbImg.alt = "";
+
+      }
+
+    }
+
+
+    function advanceTickerCycle() {
+
+      const total = getVisibleSlides().length;
+
+      if (total > 1) {
+
+        activeDeviceIndex = (activeDeviceIndex + 1) % total;
+
+      }
+
+      renderTickerSlideImage(true);
+
+    }
+
+
+    setInterval(() => {
+
+      const total = getVisibleSlides().length;
+
+      if (document.hidden || total <= 1) return;
+
+
+      elapsedSlideMs += SLIDE_TICK_MS;
+
+      if (elapsedSlideMs >= AUTO_SLIDE_INTERVAL_MS) {
+
+        elapsedSlideMs = 0;
+
+        advanceTickerCycle();
+
+      }
+
+    }, SLIDE_TICK_MS);
 
 
     function renderAppsLabels() {
@@ -2345,6 +4157,16 @@
         link.title = `${t.downloadTitle} — ${appName}`;
 
         link.setAttribute("aria-label", `${t.downloadTitle} ${appName}`);
+
+      });
+
+      document.querySelectorAll("[data-panel-open]").forEach((link) => {
+
+        const panelName = link.getAttribute("data-panel-open");
+
+        link.title = `${t.openUrlTitle} — ${panelName}`;
+
+        link.setAttribute("aria-label", `${t.openUrlTitle} ${panelName}`);
 
       });
 
@@ -2435,6 +4257,9 @@
       t12El.textContent = String(statsData.tier12);
 
 
+      renderTierSpeeds(bumpedKey);
+
+
       if (bumpedKey === "all") {
 
         popEl(totalEl); popEl(t3El); popEl(t6El); popEl(t12El);
@@ -2513,9 +4338,13 @@
       });
 
 
+      renderTickerSlideImage(false);
+
       renderAppsLabels();
 
       renderPanelClock();
+
+      renderTierSpeeds(null);
 
     }
 
@@ -2561,6 +4390,107 @@
     }
 
 
+    function handleMacInput(input) {
+
+      const start = input.selectionStart;
+
+      const end = input.selectionEnd;
+
+      const upper = String(input.value || "").toUpperCase();
+
+      if (input.value !== upper) {
+
+        input.value = upper;
+
+        if (typeof start === "number" && typeof end === "number") {
+
+          try { input.setSelectionRange(start, end); } catch (e) {}
+
+        }
+
+      }
+
+      clearTestFieldError("testMac");
+
+    }
+
+
+    async function pasteToField(fieldId, isMac) {
+
+      const input = document.getElementById(fieldId);
+
+      const t = translations[currentLanguage];
+
+      if (!input) return;
+
+      input.focus();
+
+
+      if (navigator.clipboard && navigator.clipboard.readText) {
+
+        try {
+
+          const text = (await navigator.clipboard.readText()).trim();
+
+          if (text) {
+
+            input.value = isMac ? text.toUpperCase() : text;
+
+            clearTestFieldError(fieldId);
+
+            showToast(t.pasteSuccess, false);
+
+            return;
+
+          }
+
+        } catch (err) {}
+
+      }
+
+      showToast(t.pasteDenied, false);
+
+    }
+
+
+    function clearTestFieldError(fieldId) {
+
+      const el = document.getElementById(fieldId);
+
+      if (el) el.classList.remove("error");
+
+      const appVal = document.getElementById("testAppName").value.trim();
+
+      const macVal = document.getElementById("testMac").value.trim();
+
+      const keyVal = document.getElementById("testKey").value.trim();
+
+      if (appVal && macVal && keyVal) {
+
+        document.getElementById("testCredsError").classList.remove("show");
+
+      }
+
+    }
+
+
+    function showTestError(msg, focusEl) {
+
+      const errBox = document.getElementById("testCredsError");
+
+      const errText = document.getElementById("testCredsErrorText");
+
+      errText.textContent = msg;
+
+      errBox.classList.add("show");
+
+      if (focusEl) focusEl.focus();
+
+      showToast(msg, true);
+
+    }
+
+
     function clearProblemError() {
 
       document.getElementById("problem").classList.remove("error");
@@ -2570,9 +4500,9 @@
     }
 
 
-    function openWhatsApp(message) {
+    function openWhatsApp(message, targetNumber = whatsapp) {
 
-      const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message);
+      const url = "https://wa.me/" + targetNumber + "?text=" + encodeURIComponent(message);
 
       showToast(translations[currentLanguage].openingWhatsApp, false);
 
@@ -2583,9 +4513,61 @@
 
     function sendTest() {
 
+      const t = translations[currentLanguage];
+
+
+      if (testAppMode === "without_app") {
+
+        document.getElementById("testCredsError").classList.remove("show");
+
+        incrementTestCounter();
+
+        openWhatsApp(t.buildNoAppDirectMessage());
+
+        return;
+
+      }
+
+
+      const appInput = document.getElementById("testAppName");
+
+      const macInput = document.getElementById("testMac");
+
+      const keyInput = document.getElementById("testKey");
+
+
+      const appName = appInput.value.trim();
+
+      const mac = macInput.value.trim().toUpperCase();
+
+      macInput.value = mac;
+
+      const key = keyInput.value.trim();
+
+
+      [appInput, macInput, keyInput].forEach((el) => el.classList.remove("error"));
+
+
+      if (!appName || !mac || !key) {
+
+        if (!appName) appInput.classList.add("error");
+
+        if (!mac) macInput.classList.add("error");
+
+        if (!key) keyInput.classList.add("error");
+
+        showTestError(t.emptyTestFields, !appName ? appInput : (!mac ? macInput : keyInput));
+
+        return;
+
+      }
+
+
+      document.getElementById("testCredsError").classList.remove("show");
+
       incrementTestCounter();
 
-      openWhatsApp(translations[currentLanguage].testMessage);
+      openWhatsApp(t.buildTestMessage({ appName, mac, key }));
 
     }
 
@@ -2638,7 +4620,14 @@
     }
 
 
+    document.getElementById("testMac").value = "";
+
+
+    setTestAppMode("with_app");
+
     syncAutoHalfHourSubscribers(false);
+
+    renderTickerSlideImage(false);
 
     renderAppsLabels();
 
