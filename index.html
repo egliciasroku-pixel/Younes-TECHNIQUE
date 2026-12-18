@@ -466,7 +466,21 @@
     .special-test-row .action-mini-link { padding: 3px 7px; font-size: 10px; border-radius: 7px; gap: 3px; pointer-events: none; }
 
 
-    .table-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .table-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+
+    .table-title-left { display: flex; align-items: center; gap: 8px; }
+
+    .table-country-picker { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .table-country-select {
+
+      width: auto; min-width: 215px; padding: 7px 12px; border-radius: 999px;
+
+      background: rgba(52, 211, 132, 0.14); border: 1px solid var(--mint-bright);
+
+      color: var(--mint-bright); font-size: 12px; font-weight: 800; cursor: pointer;
+
+    }
 
     .duration-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 
@@ -569,47 +583,21 @@
 
     .client-validate-btn {
 
-      display: inline-flex;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
 
-      align-items: center;
+      border: 1px solid var(--mint-bright); background: linear-gradient(135deg, var(--mint), var(--mint-bright));
 
-      gap: 6px;
+      color: #051e14; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
 
-      padding: 8px 14px;
-
-      border-radius: 10px;
-
-      border: 1px solid var(--mint-bright);
-
-      background: linear-gradient(135deg, var(--mint), var(--mint-bright));
-
-      color: #051e14;
-
-      font-family: inherit;
-
-      font-size: 12px;
-
-      font-weight: 800;
-
-      cursor: pointer;
-
-      box-shadow: 0 6px 16px var(--mint-glow);
-
-      flex-shrink: 0;
+      box-shadow: 0 6px 16px var(--mint-glow); flex-shrink: 0;
 
     }
 
     .modal-client-card {
 
-      background: var(--tile-grad);
+      background: var(--tile-grad); border: 1px solid var(--mint-border);
 
-      border: 1px solid var(--mint-border);
-
-      border-radius: var(--r-lg);
-
-      padding: 14px;
-
-      margin-bottom: 14px;
+      border-radius: var(--r-lg); padding: 14px; margin-bottom: 14px;
 
     }
 
@@ -617,9 +605,7 @@
 
       display: flex; align-items: center; justify-content: space-between; gap: 7px;
 
-      font-size: 12px; font-weight: 800; color: var(--mint-bright);
-
-      margin-bottom: 10px;
+      font-size: 12px; font-weight: 800; color: var(--mint-bright); margin-bottom: 10px;
 
     }
 
@@ -1132,6 +1118,8 @@
 
       .services-grid, .vendors-form-grid, .creds-grid, .sub-details-grid, .playlist-plan-grid { grid-template-columns: 1fr; }
 
+      .table-country-select { width: 100%; }
+
     }
 
   </style>
@@ -1222,7 +1210,7 @@
       </div>
 
 
-      <nav class="nav-links" aria-label="Navigation">
+      <nav class="nav-links" data-i18n-aria-label="navAriaLabel" aria-label="Navigation">
 
         <a href="#top"><svg class="ico" aria-hidden="true"><use href="#i-home" /></svg><span data-i18n="navHome">Accueil</span></a>
 
@@ -1241,7 +1229,7 @@
 
         <button type="button" class="pill-btn solid" onclick="openSubDataModal()"><svg class="ico" aria-hidden="true"><use href="#i-crown" /></svg><span data-i18n="subBadgeShort">S'abonner</span></button>
 
-        <button type="button" class="pill-btn lang-switch" id="languageBtn" onclick="changeLanguage()" title="FR / AR"><span id="languageBtnLabel">FR</span></button>
+        <button type="button" class="pill-btn lang-switch" id="languageBtn" onclick="changeLanguage()" data-i18n-title="langSwitchTitle" title="FR / AR"><span id="languageBtnLabel">FR</span></button>
 
       </div>
 
@@ -1271,7 +1259,7 @@
       </div>
 
 
-      <div class="hero-stats-shell" role="region" aria-label="Stats">
+      <div class="hero-stats-shell" role="region" data-i18n-aria-label="statsAriaLabel" aria-label="Statistiques">
 
         <div class="hero-stats-top">
 
@@ -1312,7 +1300,7 @@
 
         <h2 data-i18n="popularTitle">Services les plus demandés</h2>
 
-        <p data-i18n="popularDesc">Découvrez les points forts du service et consultez les tarifs par durée en DH.</p>
+        <p data-i18n="popularDesc">Choisissez le pays où vous vous trouvez pour afficher les tarifs dans votre devise.</p>
 
       </div>
 
@@ -1340,7 +1328,7 @@
 
       <div class="popular-cards-row">
 
-        <div class="special-apps-card" role="region" aria-label="Offers">
+        <div class="special-apps-card" role="region" data-i18n-aria-label="offersAriaLabel" aria-label="Offres">
 
           <div class="special-tier-options">
 
@@ -1392,9 +1380,27 @@
 
           <div class="table-title-row">
 
-            <span class="icon-badge sm"><svg class="ico"><use href="#i-tag" /></svg></span>
+            <div class="table-title-left">
 
-            <h3 id="selectedPopularServiceTitle" style="margin: 0; font-size: 15px; font-weight: 800; color: var(--mint-bright);">PRO 4K</h3>
+              <span class="icon-badge sm"><svg class="ico"><use href="#i-tag" /></svg></span>
+
+              <h3 id="selectedPopularServiceTitle" style="margin: 0; font-size: 15px; font-weight: 800; color: var(--mint-bright);">PRO 4K</h3>
+
+            </div>
+
+            <div class="table-country-picker">
+
+              <label for="tableCountrySelect" style="font-size:11.5px;font-weight:800;color:var(--text-sub);display:inline-flex;align-items:center;gap:4px;">
+
+                <svg class="ico" style="color:var(--mint-bright)"><use href="#i-pin" /></svg>
+
+                <span data-i18n="yourCountryLbl">RÉGIONS / INTL.</span>
+
+              </label>
+
+              <select id="tableCountrySelect" class="table-country-select" onchange="setCountryCurrency(this.value)"></select>
+
+            </div>
 
           </div>
 
@@ -1441,7 +1447,7 @@
 
             <h2 class="subs-title" data-i18n="subsShowcaseTitle">Abonnés actifs</h2>
 
-            <span class="subs-live-pill"><span class="subs-live-dot"></span><span data-i18n="activePlansBadge">Formules actives</span></span>
+            <span class="subs-live-pill"><span class="subs-live-dot"></span><span data-i18n="activePlansBadge">+60 / 24h</span></span>
 
           </div>
 
@@ -1584,7 +1590,7 @@
 
         <div id="subscription-section" class="sub-column-stack">
 
-          <div class="panel-card client-identity-card" role="region" aria-label="COMPTE ABONNEMENT">
+          <div class="panel-card client-identity-card" role="region" data-i18n-aria-label="clientCardTitle" aria-label="COMPTE ABONNEMENT">
 
             <div class="panel-head">
 
@@ -1596,13 +1602,13 @@
 
                   <h3 data-i18n="clientCardTitle">COMPTE ABONNEMENT</h3>
 
-                  <small class="panel-sub" data-i18n="clientCardSubtitle">PRÉNOM • NOM • APPLICATION BANCAIRE</small>
+                  <small class="panel-sub" data-i18n="clientCardSubtitle">PRÉNOM • NOM • APPLICATION BANCAIRE • RÉGIONS / INTL.</small>
 
                 </div>
 
               </div>
 
-              <button type="button" class="client-validate-btn" onclick="validateClientAndGoToOffers()" title="Valider et choisir l'abonnement" aria-label="Valider">
+              <button type="button" class="client-validate-btn" onclick="validateClientAndGoToOffers()" data-i18n-title="validateTitle" title="Valider et choisir l'abonnement" data-i18n-aria-label="validateBtn" aria-label="Valider">
 
                 <svg class="ico"><use href="#i-check" /></svg>
 
@@ -1631,7 +1637,7 @@
             </div>
 
 
-            <div class="form-row" style="margin-bottom:0;">
+            <div class="form-row">
 
               <label for="clientBank"><svg class="ico"><use href="#i-bank" /></svg><span data-i18n="clientBankLabel">APPLICATION BANCAIRE</span> <span class="optional-tag" data-i18n="optionalLabel">Optionnel</span></label>
 
@@ -1656,6 +1662,15 @@
               </select>
 
               <div id="bankHintBox" class="bank-hint-box" role="status" aria-live="polite"></div>
+
+            </div>
+
+
+            <div class="form-row" style="margin-bottom:0;">
+
+              <label for="clientCountry"><svg class="ico"><use href="#i-pin" /></svg><span data-i18n="countryLabel">RÉGIONS / INTL.</span></label>
+
+              <select id="clientCountry" onchange="setCountryCurrency(this.value);"></select>
 
             </div>
 
@@ -1731,7 +1746,7 @@
 
               <div class="icon-badge"><svg class="ico-lg"><use href="#i-play" /></svg></div>
 
-              <div><h3 data-i18n="playlistCardTitle">Active Playlist</h3><small class="panel-sub" data-i18n="playlistCardSubtitle">Application optionnelle + adresse MAC + choix de durée (12 mois ou À vie)</small></div>
+              <div><h3 data-i18n="playlistCardTitle">Activation de playlist</h3><small class="panel-sub" data-i18n="playlistCardSubtitle">Application optionnelle + adresse MAC + choix de durée (12 mois ou À vie)</small></div>
 
             </div>
 
@@ -1767,7 +1782,7 @@
 
             <div class="label-with-paste">
 
-              <label for="playlistMacInput"><svg class="ico"><use href="#i-layers" /></svg><span data-i18n="playlistMacLabel">ADRESSE MAC (MAC ADDRESS)</span></label>
+              <label for="playlistMacInput"><svg class="ico"><use href="#i-layers" /></svg><span data-i18n="playlistMacLabel">ADRESSE MAC</span></label>
 
               <button type="button" class="paste-mini-btn" onclick="pasteToField('playlistMacInput', true)"><svg class="ico" style="width:12px;height:12px"><use href="#i-copy" /></svg><span data-i18n="pasteBtn">Coller</span></button>
 
@@ -1784,9 +1799,9 @@
 
             <div class="playlist-plan-grid">
 
-              <button type="button" class="playlist-plan-btn active" id="plPlan12m" onclick="selectPlaylistPlan('12 mois', '55 DH')"><span data-i18n="plan12mLabel">12 mois</span><span class="playlist-plan-price">55 DH</span></button>
+              <button type="button" class="playlist-plan-btn active" id="plPlan12m" onclick="selectPlaylistPlan('12 mois', 55)"><span data-i18n="plan12mLabel">12 mois</span><span class="playlist-plan-price">55 DH</span></button>
 
-              <button type="button" class="playlist-plan-btn" id="plPlanLife" onclick="selectPlaylistPlan('À vie', '90 DH')"><span data-i18n="planLifeLabel">À vie</span><span class="playlist-plan-price">90 DH</span></button>
+              <button type="button" class="playlist-plan-btn" id="plPlanLife" onclick="selectPlaylistPlan('À vie', 90)"><span data-i18n="planLifeLabel">À vie</span><span class="playlist-plan-price">90 DH</span></button>
 
             </div>
 
@@ -1930,14 +1945,14 @@
 
       <div class="data-modal-head">
 
-        <div style="display:flex;align-items:center;gap:10px;"><span class="icon-badge sm"><svg class="ico"><use href="#i-crown" /></svg></span><div><h3 style="margin:0;" data-i18n="subTitle">ACTIVATION D'ABONNEMENT</h3><small class="panel-sub" data-i18n="subSubtitle">Sélectionnez votre offre et votre durée (DH)</small></div></div>
+        <div style="display:flex;align-items:center;gap:10px;"><span class="icon-badge sm"><svg class="ico"><use href="#i-crown" /></svg></span><div><h3 style="margin:0;" data-i18n="subTitle">ACTIVATION D'ABONNEMENT</h3><small class="panel-sub" data-i18n="subSubtitle">Sélectionnez votre offre, région et durée</small></div></div>
 
         <button type="button" class="data-modal-close" onclick="closeSubDataModal()" data-i18n="closeBtn">Fermer</button>
 
       </div>
 
 
-      <div class="modal-client-card" role="region" aria-label="COMPTE ABONNEMENT">
+      <div class="modal-client-card" role="region" data-i18n-aria-label="clientCardTitle" aria-label="COMPTE ABONNEMENT">
 
         <div class="modal-client-title"><span style="display:inline-flex;align-items:center;gap:6px;"><svg class="ico"><use href="#i-crown" /></svg><span data-i18n="clientCardTitle">COMPTE ABONNEMENT</span></span></div>
 
@@ -1957,7 +1972,7 @@
 
         </div>
 
-        <div class="form-row" style="margin-bottom:0;">
+        <div class="form-row">
 
           <label for="modalClientBank"><svg class="ico"><use href="#i-bank" /></svg><span data-i18n="clientBankLabel">APPLICATION BANCAIRE</span> <span class="optional-tag" data-i18n="optionalLabel">Optionnel</span></label>
 
@@ -1982,6 +1997,14 @@
           </select>
 
           <div id="modalBankHintBox" class="bank-hint-box" role="status" aria-live="polite"></div>
+
+        </div>
+
+        <div class="form-row" style="margin-bottom:0;">
+
+          <label for="modalClientCountry"><svg class="ico"><use href="#i-pin" /></svg><span data-i18n="countryLabel">RÉGIONS / INTL.</span></label>
+
+          <select id="modalClientCountry" onchange="setCountryCurrency(this.value);"></select>
 
         </div>
 
@@ -2037,7 +2060,7 @@
 
           <svg class="ico" aria-hidden="true"><use href="#i-bank" /></svg>
 
-          <span>RIB CIH BANK</span>
+          <span data-i18n="ribBtnLabel">RIB CIH BANK</span>
 
         </button>
 
@@ -2048,7 +2071,7 @@
 
         <div class="cih-head">
 
-          <span class="cih-badge"><svg class="ico"><use href="#i-bank" /></svg><span>CIH BANK — RIB</span></span>
+          <span class="cih-badge"><svg class="ico"><use href="#i-bank" /></svg><span data-i18n="ribBoxBadge">CIH BANK — RIB</span></span>
 
           <span class="cih-verify-note" data-i18n="cihVerifyNote">Vérification du virement sur CIH MOBILE avant confirmation — Bénéficiaire : Younes</span>
 
@@ -2120,7 +2143,11 @@
 
     const PANEL_TIMEZONE = "Africa/Casablanca";
 
-    const CURRENCY_LABEL = "DH";
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const DAILY_SUBS_TOTAL = 60;
+
+    const DAILY_TIER_SHARE = DAILY_SUBS_TOTAL / 3; // +20 per tier (3 mois, 6 mois, 12 mois)
 
 
     const CIH_PAYMENT = {
@@ -2138,43 +2165,132 @@
     };
 
 
+    const COUNTRY_CURRENCY = {
+
+      MA: { flag: "🇲🇦", countryFr: "Maroc", countryAr: "المغرب", currencyLabel: "DH", rate: 1, decimals: 0 },
+
+      FR: { flag: "🇫🇷", countryFr: "France", countryAr: "فرنسا", currencyLabel: "€", rate: 0.0903, decimals: 2 },
+
+      IT: { flag: "🇮🇹", countryFr: "Italie", countryAr: "إيطاليا", currencyLabel: "€", rate: 0.0903, decimals: 2 },
+
+      NL: { flag: "🇳🇱", countryFr: "Pays-Bas", countryAr: "هولندا", currencyLabel: "€", rate: 0.0903, decimals: 2 },
+
+      ES: { flag: "🇪🇸", countryFr: "Espagne", countryAr: "إسبانيا", currencyLabel: "€", rate: 0.0903, decimals: 2 },
+
+      DE: { flag: "🇩🇪", countryFr: "Allemagne", countryAr: "ألمانيا", currencyLabel: "€", rate: 0.0903, decimals: 2 },
+
+      BE: { flag: "🇧🇪", countryFr: "Belgique", countryAr: "بلجيكا", currencyLabel: "€", rate: 0.0903, decimals: 2 },
+
+      CA: { flag: "🇨🇦", countryFr: "Canada", countryAr: "كندا", currencyLabel: "CAD $", rate: 0.1395, decimals: 2 },
+
+      GB: { flag: "🇬🇧", countryFr: "Angleterre", countryAr: "إنجلترا", currencyLabel: "GBP £", rate: 0.0755, decimals: 2 },
+
+      US: { flag: "🇺🇸", countryFr: "États-Unis", countryAr: "أمريكا", currencyLabel: "USD $", rate: 0.0995, decimals: 2 },
+
+      SN: { flag: "🇸🇳", countryFr: "Sénégal", countryAr: "السنغال", currencyLabel: "FCFA", rate: 59.2, decimals: 0 },
+
+      CI: { flag: "🇨🇮", countryFr: "Côte d'Ivoire", countryAr: "كوت ديفوار", currencyLabel: "FCFA", rate: 59.2, decimals: 0 },
+
+      CM: { flag: "🇨🇲", countryFr: "Cameroun", countryAr: "الكاميرون", currencyLabel: "FCFA", rate: 59.2, decimals: 0 }
+
+    };
+
+
+    let selectedCountryCode = "MA";
+
+
+    function getCountryConfig(code = selectedCountryCode) {
+
+      return COUNTRY_CURRENCY[code] || COUNTRY_CURRENCY.MA;
+
+    }
+
+
+    function formatPriceFromMad(madAmount, code = selectedCountryCode) {
+
+      const cfg = getCountryConfig(code);
+
+      const converted = Number(madAmount) * cfg.rate;
+
+      const formatted = cfg.decimals === 0
+
+        ? String(Math.round(converted))
+
+        : converted.toFixed(cfg.decimals);
+
+      if (cfg.currencyLabel === "€") return `${formatted} €`;
+
+      if (cfg.currencyLabel === "DH") return `${formatted} DH`;
+
+      if (cfg.currencyLabel === "FCFA") return `${formatted} FCFA`;
+
+      return `${cfg.currencyLabel.replace(/\s*\$$/, "")} $${formatted}`;
+
+    }
+
+
+    function renderCountrySelects() {
+
+      const selects = ["tableCountrySelect", "clientCountry", "modalClientCountry"];
+
+      selects.forEach((id) => {
+
+        const sel = document.getElementById(id);
+
+        if (!sel) return;
+
+        sel.innerHTML = Object.entries(COUNTRY_CURRENCY).map(([code, cfg]) => {
+
+          const name = currentLanguage === "ar" ? cfg.countryAr : cfg.countryFr;
+
+          return `<option value="${code}">${cfg.flag} ${name} — ${cfg.currencyLabel}</option>`;
+
+        }).join("");
+
+        sel.value = selectedCountryCode;
+
+      });
+
+    }
+
+
     const OFFER_CATALOG = {
 
       "Abonnement Normal": {
 
-        1:  { months: 1,  price: `50 ${CURRENCY_LABEL}`,  fr: "1 mois",   ar: "شهر واحد" },
+        1:  { months: 1,  mad: 50,   fr: "1 mois",   ar: "شهر واحد" },
 
-        3:  { months: 3,  price: `120 ${CURRENCY_LABEL}`, fr: "3 mois",   ar: "3 أشهر" },
+        3:  { months: 3,  mad: 120,  fr: "3 mois",   ar: "3 أشهر" },
 
-        6:  { months: 6,  price: `200 ${CURRENCY_LABEL}`, fr: "6 mois",   ar: "6 أشهر" },
+        6:  { months: 6,  mad: 200,  fr: "6 mois",   ar: "6 أشهر" },
 
-        12: { months: 12, price: `370 ${CURRENCY_LABEL}`, fr: "12 mois",  ar: "12 شهراً" },
+        12: { months: 12, mad: 370,  fr: "12 mois",  ar: "12 شهراً" },
 
-        24: { months: 24, price: `600 ${CURRENCY_LABEL}`, fr: "24 mois",  ar: "24 شهراً" }
+        24: { months: 24, mad: 600,  fr: "24 mois",  ar: "24 شهراً" }
 
       },
 
       "PRO 4K": {
 
-        1:  { months: 1,  price: `110 ${CURRENCY_LABEL}`,  fr: "1 mois",   ar: "شهر واحد" },
+        1:  { months: 1,  mad: 110,  fr: "1 mois",   ar: "شهر واحد" },
 
-        3:  { months: 3,  price: `220 ${CURRENCY_LABEL}`,  fr: "3 mois",   ar: "3 أشهر" },
+        3:  { months: 3,  mad: 220,  fr: "3 mois",   ar: "3 أشهر" },
 
-        6:  { months: 6,  price: `390 ${CURRENCY_LABEL}`,  fr: "6 mois",   ar: "6 أشهر" },
+        6:  { months: 6,  mad: 390,  fr: "6 mois",   ar: "6 أشهر" },
 
-        12: { months: 12, price: `720 ${CURRENCY_LABEL}`,  fr: "12 mois",  ar: "12 شهراً" },
+        12: { months: 12, mad: 720,  fr: "12 mois",  ar: "12 شهراً" },
 
-        24: { months: 24, price: `1000 ${CURRENCY_LABEL}`, fr: "24 mois",  ar: "24 شهراً" }
+        24: { months: 24, mad: 1000, fr: "24 mois",  ar: "24 شهراً" }
 
       },
 
       "PREMIUM VIP": {
 
-        3:  { months: 3,  price: `330 ${CURRENCY_LABEL}`,  fr: "3 mois",   ar: "3 أشهر" },
+        3:  { months: 3,  mad: 330,  fr: "3 mois",   ar: "3 أشهر" },
 
-        6:  { months: 6,  price: `665 ${CURRENCY_LABEL}`,  fr: "6 mois",   ar: "6 أشهر" },
+        6:  { months: 6,  mad: 665,  fr: "6 mois",   ar: "6 أشهر" },
 
-        12: { months: 12, price: `885 ${CURRENCY_LABEL}`,  fr: "12 mois",  ar: "12 شهراً" }
+        12: { months: 12, mad: 885,  fr: "12 mois",  ar: "12 شهراً" }
 
       }
 
@@ -2183,11 +2299,11 @@
 
     const BANK_FEATURES = {
 
-      "CIH Mobile": { fr: "Virement direct vers CIH BANK (Bénéficiaire : Younes) avec copie rapide du RIB.", ar: "تحويل مباشر نحو CIH BANK (المستفيد: Younes) مع نسخ سريع لرقم RIB." },
+      "CIH Mobile": { fr: "Virement direct vers CIH BANK (Bénéficiaire : Younes) avec copie rapide du RIB.", ar: "تحويل مباشر إلى CIH BANK (المستفيد: Younes) مع نسخ سريع لرقم RIB." },
 
       "Pocke Bank": { fr: "Transfert mobile simple — envoyez le reçu de paiement sur WhatsApp.", ar: "تحويل عبر الهاتف — أرسل وصل الدفع عبر واتساب للتأكيد." },
 
-      "Attijari mobile": { fr: "Virement interbancaire depuis Attijari — joignez la capture d'écran.", ar: "تحويل بين البنوك من Attijari — أرفق لقطة الوصل في واتساب." },
+      "Attijari mobile": { fr: "Virement interbancaire depuis Attijari — joignez la capture d'écran.", ar: "تحويل بين البنوك من Attijari — أرفق صورة الوصل في واتساب." },
 
       "Barid Bank mobile": { fr: "Transfert via Barid Bank Mobile — confirmation après réception du reçu.", ar: "تحويل عبر Barid Bank Mobile — التأكيد بعد إرسال الوصل." },
 
@@ -2206,12 +2322,12 @@
 
     let selectedPlaylistApp = "";
 
-    let selectedPlaylistPlan = { duration: "12 mois", price: `55 ${CURRENCY_LABEL}` };
+    let selectedPlaylistPlan = { duration: "12 mois", mad: 55 };
 
 
-    const DEFAULT_STATS = { test24h: 553, tier3: 1250, tier6: 1300, tier12: 1350 };
+    const DEFAULT_STATS = { test24h: 553, tier3: 1250, tier6: 1300, tier12: 1350, lastDailyBoostAt: Date.now() };
 
-    const STORAGE_KEY = "younes_technique_stats_v85";
+    const STORAGE_KEY = "younes_technique_stats_v89";
 
 
     function loadStats() {
@@ -2220,7 +2336,7 @@
 
         const raw = localStorage.getItem(STORAGE_KEY);
 
-        if (!raw) return { ...DEFAULT_STATS };
+        if (!raw) return { ...DEFAULT_STATS, lastDailyBoostAt: Date.now() };
 
         const p = JSON.parse(raw);
 
@@ -2232,11 +2348,13 @@
 
           tier6: Number(p.tier6) >= 0 ? Number(p.tier6) : DEFAULT_STATS.tier6,
 
-          tier12: Number(p.tier12) >= 0 ? Number(p.tier12) : DEFAULT_STATS.tier12
+          tier12: Number(p.tier12) >= 0 ? Number(p.tier12) : DEFAULT_STATS.tier12,
+
+          lastDailyBoostAt: Number(p.lastDailyBoostAt) > 0 ? Number(p.lastDailyBoostAt) : Date.now()
 
         };
 
-      } catch (e) { return { ...DEFAULT_STATS }; }
+      } catch (e) { return { ...DEFAULT_STATS, lastDailyBoostAt: Date.now() }; }
 
     }
 
@@ -2250,6 +2368,61 @@
     let toastTimer = null;
 
 
+    function applyDailySubscribersBoost() {
+
+      const now = Date.now();
+
+      const elapsed = now - (statsData.lastDailyBoostAt || now);
+
+      if (elapsed < DAY_MS) return false;
+
+      const cycles = Math.floor(elapsed / DAY_MS);
+
+      const addPerTier = cycles * DAILY_TIER_SHARE;
+
+      statsData.tier3 += addPerTier;
+
+      statsData.tier6 += addPerTier;
+
+      statsData.tier12 += addPerTier;
+
+      statsData.lastDailyBoostAt = (statsData.lastDailyBoostAt || now) + cycles * DAY_MS;
+
+      saveStats(statsData);
+
+      return true;
+
+    }
+
+
+    function setCountryCurrency(countryCode) {
+
+      selectedCountryCode = COUNTRY_CURRENCY[countryCode] ? countryCode : "MA";
+
+      renderCountrySelects();
+
+      renderSpecialPlanTable(selectedPopularPlan || "PRO 4K");
+
+      syncDurationOptionsForOffer("modalSubOffer", "modalSubDuration", "modalOfferPriceBanner");
+
+      updatePlaylistPrices();
+
+    }
+
+
+    function updatePlaylistPrices() {
+
+      const p12 = document.querySelector("#plPlan12m .playlist-plan-price");
+
+      const pLife = document.querySelector("#plPlanLife .playlist-plan-price");
+
+      if (p12) p12.textContent = formatPriceFromMad(55);
+
+      if (pLife) pLife.textContent = formatPriceFromMad(90);
+
+    }
+
+
     function getClientInfo(inModal = false) {
 
       const firstName = (document.getElementById(inModal ? "modalClientFirstName" : "clientFirstName")?.value || document.getElementById(inModal ? "clientFirstName" : "modalClientFirstName")?.value || "").trim();
@@ -2258,7 +2431,11 @@
 
       const bank = (document.getElementById(inModal ? "modalClientBank" : "clientBank")?.value || document.getElementById(inModal ? "clientBank" : "modalClientBank")?.value || "").trim();
 
-      return { firstName, lastName, bank };
+      const cfg = getCountryConfig(selectedCountryCode);
+
+      const countryLabel = `${cfg.flag} ${currentLanguage === "ar" ? cfg.countryAr : cfg.countryFr} (${cfg.currencyLabel})`;
+
+      return { firstName, lastName, bank, countryCode: selectedCountryCode, countryLabel };
 
     }
 
@@ -2326,6 +2503,8 @@
       syncSubInputs("clientLastName", "modalClientLastName");
 
       syncSubInputs("clientBank", "modalClientBank");
+
+      renderCountrySelects();
 
       openSubDataModal();
 
@@ -2399,7 +2578,11 @@
 
         pageTitle: "YOUNES TECHNIQUE | Tableau de Bord & Services IPTV",
 
-        languageButton: "AR", navHome: "Accueil", navInstallation: "Installation", navReseller: "Revendeurs", navSupport: "Support",
+        languageButton: "AR", langSwitchTitle: "Passer en arabe (AR)",
+
+        navAriaLabel: "Navigation principale", statsAriaLabel: "Statistiques en direct", offersAriaLabel: "Offres IPTV",
+
+        navHome: "Accueil", navInstallation: "Installation", navReseller: "Revendeurs", navSupport: "Support",
 
         testBadgeShort: "Test 24H", subBadgeShort: "S'abonner", liveStatus: "Service opérationnel", cityCasablanca: "Casablanca",
 
@@ -2411,7 +2594,9 @@
 
         subsLabelShort: "Abonnés", testCountShort: "Tests 24H", supportShort: "Assistance",
 
-        popularTitle: "Services les plus demandés", popularDesc: "Découvrez les points forts du service et consultez les tarifs par durée en DH.",
+        popularTitle: "Services les plus demandés", popularDesc: "Choisissez le pays où vous vous trouvez pour afficher les tarifs dans votre devise.",
+
+        yourCountryLbl: "RÉGIONS / INTL.",
 
         feat1Desc: "Accès direct aux chaînes sportives, d'information et de divertissement.", feat2Title: "Qualité HD et 4K",
 
@@ -2423,7 +2608,7 @@
 
         normalLabel: "Abonnement Normal", premiumLabel: "Premium VIP", testActionBtn: "Tester", colDuration: "Durée", colPrice: "Tarif", colAction: "Action", orderBtn: "Commander",
 
-        subsShowcaseTitle: "Abonnés actifs", activePlansBadge: "Formules actives", totalCaption: "Total",
+        subsShowcaseTitle: "Abonnés actifs", activePlansBadge: "+60 / 24h", totalCaption: "Total",
 
         tier3Label: "3 MOIS", tier6Label: "6 MOIS", tier12Label: "12 MOIS",
 
@@ -2463,7 +2648,9 @@
 
         emptyTestFields: "Veuillez saisir le nom de l'application, l'adresse MAC et la clé.", testButton: "DEMANDER MON TEST 24H",
 
-        clientCardTitle: "COMPTE ABONNEMENT", clientCardSubtitle: "PRÉNOM • NOM • APPLICATION BANCAIRE", validateBtn: "Valider",
+        clientCardTitle: "COMPTE ABONNEMENT", clientCardSubtitle: "PRÉNOM • NOM • APPLICATION BANCAIRE • RÉGIONS / INTL.",
+
+        validateBtn: "Valider", validateTitle: "Valider et choisir l'abonnement",
 
         emptyClientIdentity: "Veuillez saisir le prénom et le nom avant de choisir l'abonnement.",
 
@@ -2473,13 +2660,17 @@
 
         clientBankLabel: "APPLICATION BANCAIRE", optionalLabel: "Optionnel",
 
+        countryLabel: "RÉGIONS / INTL.",
+
         bankPlaceholder: "-- Choisir une banque (optionnel) --",
+
+        ribBtnLabel: "RIB CIH BANK", ribBoxBadge: "CIH BANK — RIB",
 
         beneficiaryLbl: "BÉNÉFICIAIRE", swiftLbl: "CODE SWIFT",
 
         cihVerifyNote: "Vérification du virement sur CIH MOBILE avant confirmation — Bénéficiaire : Younes",
 
-        subTitle: "ACTIVATION D'ABONNEMENT", subSubtitle: "Sélectionnez votre offre et votre durée (DH)", subDetailsHeading: "Détails de l'abonnement",
+        subTitle: "ACTIVATION D'ABONNEMENT", subSubtitle: "Sélectionnez votre offre, région et durée", subDetailsHeading: "Détails de l'abonnement",
 
         detailOfferLbl: "Offre", detailDurationLbl: "Durée", detailPriceLbl: "Tarif",
 
@@ -2509,9 +2700,9 @@
 
         footerServices: "SERVICES IPTV — ACTIVATION — ASSISTANCE PLAYLIST", footerCopyright: "2026 — Tous droits réservés.",
 
-        buildPlaylistMessage: ({ app, mac, duration, price }) =>
+        buildPlaylistMessage: ({ countryLabel, app, mac, duration, price }) =>
 
-          `Bonjour Younes Technique,\n\nPaiement bancaire — Activation Playlist (CIH BANK) :\n- Bénéficiaire : ${CIH_PAYMENT.beneficiary}\n- Vérification : ${CIH_PAYMENT.verifyChannel} avant confirmation\n- Application : ${app || "Non précisée (optionnel)"}\n- Adresse MAC : ${mac}\n- Durée : ${duration}\n- Tarif : ${price}\n- RIB CIH BANK : ${CIH_PAYMENT.rib}\n- SWIFT : ${CIH_PAYMENT.swift}`,
+          `Bonjour Younes Technique,\n\nPaiement bancaire — Activation Playlist (CIH BANK) :\n- Bénéficiaire : ${CIH_PAYMENT.beneficiary}\n- Vérification : ${CIH_PAYMENT.verifyChannel} avant confirmation\n- RÉGIONS / INTL. : ${countryLabel}\n- Application : ${app || "Non précisée (optionnel)"}\n- Adresse MAC : ${mac}\n- Durée : ${duration}\n- Tarif : ${price}\n- RIB CIH BANK : ${CIH_PAYMENT.rib}\n- SWIFT : ${CIH_PAYMENT.swift}`,
 
         buildVendorMessage: ({ panelName, credits }) =>
 
@@ -2529,9 +2720,9 @@
 
           `Bonjour Younes Technique,\n\nDemande :\n${plan ? `- Offre : ${plan}\n` : ""}- Choix : ${serviceName}`,
 
-        buildSubMessage: ({ firstName, lastName, bank, offer, durationLabel, price }) =>
+        buildSubMessage: ({ firstName, lastName, bank, countryLabel, offer, durationLabel, price }) =>
 
-          `Bonjour Younes Technique,\n\nCOMPTE ABONNEMENT — Paiement bancaire (RIB CIH BANK) :\n- Bénéficiaire : ${CIH_PAYMENT.beneficiary}\n- Vérification : ${CIH_PAYMENT.verifyChannel} avant confirmation\n- Prénom : ${firstName || "Non précisé"}\n- Nom : ${lastName || "Non précisé"}\n- Application bancaire : ${bank || "Non précisée (optionnel)"}\n- Offre : ${offer}\n- Durée : ${durationLabel}\n- Tarif : ${price}\n- RIB CIH BANK : ${CIH_PAYMENT.rib}\n- SWIFT : ${CIH_PAYMENT.swift}`,
+          `Bonjour Younes Technique,\n\nCOMPTE ABONNEMENT — Paiement bancaire (RIB CIH BANK) :\n- Bénéficiaire : ${CIH_PAYMENT.beneficiary}\n- Vérification : ${CIH_PAYMENT.verifyChannel} avant confirmation\n- Prénom : ${firstName || "Non précisé"}\n- Nom : ${lastName || "Non précisé"}\n- RÉGIONS / INTL. : ${countryLabel}\n- Application bancaire : ${bank || "Non précisée (optionnel)"}\n- Offre : ${offer}\n- Durée : ${durationLabel}\n- Tarif : ${price}\n- RIB CIH BANK : ${CIH_PAYMENT.rib}\n- SWIFT : ${CIH_PAYMENT.swift}`,
 
         supportMessage: "Bonjour Younes Technique,\n\nAssistance technique :\n"
 
@@ -2541,7 +2732,11 @@
 
         pageTitle: "YOUNES TECHNIQUE | لوحة خدمات IPTV",
 
-        languageButton: "FR", navHome: "الرئيسية", navInstallation: "التثبيت", navReseller: "الموزعون", navSupport: "الدعم",
+        languageButton: "FR", langSwitchTitle: "التحويل إلى الفرنسية (FR)",
+
+        navAriaLabel: "القائمة الرئيسية", statsAriaLabel: "إحصائيات مباشرة", offersAriaLabel: "عروض IPTV",
+
+        navHome: "الرئيسية", navInstallation: "التثبيت", navReseller: "الموزعون", navSupport: "الدعم",
 
         testBadgeShort: "تجربة 24H", subBadgeShort: "اشتراك", liveStatus: "الخدمة تعمل بكفاءة", cityCasablanca: "الدار البيضاء",
 
@@ -2553,7 +2748,9 @@
 
         subsLabelShort: "المشتركون", testCountShort: "تجارب 24H", supportShort: "الدعم",
 
-        popularTitle: "الخدمات الأكثر طلباً", popularDesc: "استعرض أبرز مزايا الخدمة والمدد والأسعار المتاحة لكل عرض بالدرهم (DH).",
+        popularTitle: "الخدمات الأكثر طلباً", popularDesc: "اختر الدولة التي تتواجد فيها لعرض الأسعار والعملة المناسبة.",
+
+        yourCountryLbl: "المناطق / الدولي",
 
         feat1Desc: "وصول مباشر إلى القنوات الرياضية والإخبارية والترفيهية.", feat2Title: "جودة عالية HD و 4K",
 
@@ -2565,7 +2762,7 @@
 
         normalLabel: "باقة عادية", premiumLabel: "باقة VIP", testActionBtn: "تجربة", colDuration: "المدة", colPrice: "الثمن", colAction: "الطلب", orderBtn: "اطلب",
 
-        subsShowcaseTitle: "المشتركون النشطون", activePlansBadge: "الباقات النشطة", totalCaption: "الإجمالي",
+        subsShowcaseTitle: "المشتركون النشطون", activePlansBadge: "+60 / 24 ساعة", totalCaption: "الإجمالي",
 
         tier3Label: "3 أشهر", tier6Label: "6 أشهر", tier12Label: "12 شهراً",
 
@@ -2575,7 +2772,7 @@
 
         plan12mLabel: "12 شهراً", planLifeLabel: "مدى الحياة",
 
-        playlistSendBtn: "الدفع من بنك إلى بنك", emptyPlaylistMac: "يرجى إدخال عنوان MAC الخاص بالجهاز.",
+        playlistSendBtn: "الدفع البنكي (CIH BANK)", emptyPlaylistMac: "يرجى إدخال عنوان MAC الخاص بالجهاز.",
 
         resellerPanelsTitle: "لوحات الموزعين", resellerPanelsSubtitle: "وصول مباشر إلى لوحات الإدارة", openLinkBtn: "فتح", openingPanel: "جاري فتح:",
 
@@ -2605,7 +2802,9 @@
 
         emptyTestFields: "يرجى إدخال اسم التطبيق وعنوان MAC ومفتاح التفعيل.", testButton: "اطلب تجربة 24 ساعة",
 
-        clientCardTitle: "COMPTE ABONNEMENT", clientCardSubtitle: "الاسم الشخصي • الاسم العائلي • تطبيق البنك", validateBtn: "تأكيد",
+        clientCardTitle: "حساب الاشتراك", clientCardSubtitle: "الاسم الشخصي • الاسم العائلي • تطبيق البنك • المناطق / الدولي",
+
+        validateBtn: "تأكيد", validateTitle: "تأكيد البيانات واختيار الاشتراك",
 
         emptyClientIdentity: "يرجى إدخال الاسم الشخصي والعائلي قبل اختيار الاشتراك.",
 
@@ -2615,13 +2814,17 @@
 
         clientBankLabel: "تطبيق البنك", optionalLabel: "اختياري",
 
+        countryLabel: "المناطق / الدولي",
+
         bankPlaceholder: "-- اختر البنك (اختياري) --",
+
+        ribBtnLabel: "رقم RIB — CIH BANK", ribBoxBadge: "CIH BANK — رقم RIB",
 
         beneficiaryLbl: "المستفيد", swiftLbl: "رمز SWIFT",
 
-        cihVerifyNote: "يتم التحقق من التحويل في CIH MOBILE وتأكيد العملية — المستفيد: Younes",
+        cihVerifyNote: "يتم التحقق من التحويل في CIH MOBILE قبل التأكيد — المستفيد: Younes",
 
-        subTitle: "تفعيل الاشتراك", subSubtitle: "اختر العرض والمدة المناسبة (DH)", subDetailsHeading: "تفاصيل الاشتراك",
+        subTitle: "تفعيل الاشتراك", subSubtitle: "اختر العرض والمنطقة والمدة المناسبة", subDetailsHeading: "تفاصيل الاشتراك",
 
         detailOfferLbl: "العرض", detailDurationLbl: "المدة", detailPriceLbl: "الثمن",
 
@@ -2631,7 +2834,7 @@
 
         sub1: "قنوات تلفزيونية", sub2: "مكتبة أفلام متنوعة", sub3: "مسلسلات ومحتوى ترفيهي", sub4: "مزايا حسب العرض المختار",
 
-        subButton: "الدفع من بنك إلى بنك", faqTitle: "الأسئلة الشائعة", faqHide: "إخفاء", faqShow: "عرض",
+        subButton: "الدفع البنكي (CIH BANK)", faqTitle: "الأسئلة الشائعة", faqHide: "إخفاء", faqShow: "عرض",
 
         faq1Q: "كيف تعمل تجربة IPTV لمدة 24 ساعة؟", faq1A: "اختر (مع تطبيق) وأدخل اسم التطبيق وعنوان MAC ومفتاح التفعيل، أو اختر (بدون تطبيق) للحصول على المساعدة في التثبيت.",
 
@@ -2651,9 +2854,9 @@
 
         footerServices: "خدمات IPTV — تفعيل الاشتراكات — دعم فني", footerCopyright: "2026 — جميع الحقوق محفوظة.",
 
-        buildPlaylistMessage: ({ app, mac, duration, price }) =>
+        buildPlaylistMessage: ({ countryLabel, app, mac, duration, price }) =>
 
-          `مرحباً Younes Technique\n\nالدفع من بنك إلى بنك — تفعيل قائمة التشغيل (CIH BANK):\n- المستفيد: ${CIH_PAYMENT.beneficiary}\n- التحقق: ${CIH_PAYMENT.verifyChannel} قبل التأكيد\n- التطبيق: ${app || "غير محدد (اختياري)"}\n- عنوان MAC: ${mac}\n- المدة: ${duration}\n- الثمن: ${price}\n- RIB CIH BANK: ${CIH_PAYMENT.rib}\n- SWIFT: ${CIH_PAYMENT.swift}`,
+          `مرحباً Younes Technique\n\nالدفع البنكي — تفعيل قائمة التشغيل (CIH BANK):\n- المستفيد: ${CIH_PAYMENT.beneficiary}\n- التحقق: ${CIH_PAYMENT.verifyChannel} قبل التأكيد\n- المناطق / الدولي: ${countryLabel}\n- التطبيق: ${app || "غير محدد (اختياري)"}\n- عنوان MAC: ${mac}\n- المدة: ${duration}\n- الثمن: ${price}\n- RIB CIH BANK: ${CIH_PAYMENT.rib}\n- SWIFT: ${CIH_PAYMENT.swift}`,
 
         buildVendorMessage: ({ panelName, credits }) =>
 
@@ -2671,9 +2874,9 @@
 
           `مرحباً Younes Technique\n\nطلب:\n${plan ? `- العرض: ${plan}\n` : ""}- الاختيار: ${serviceName}`,
 
-        buildSubMessage: ({ firstName, lastName, bank, offer, durationLabel, price }) =>
+        buildSubMessage: ({ firstName, lastName, bank, countryLabel, offer, durationLabel, price }) =>
 
-          `مرحباً Younes Technique\n\nCOMPTE ABONNEMENT — الدفع من بنك إلى بنك (RIB CIH BANK):\n- المستفيد: ${CIH_PAYMENT.beneficiary}\n- التحقق: ${CIH_PAYMENT.verifyChannel} قبل التأكيد\n- الاسم الشخصي: ${firstName || "غير محدد"}\n- الاسم العائلي: ${lastName || "غير محدد"}\n- تطبيق البنك: ${bank || "غير محدد (اختياري)"}\n- العرض: ${offer}\n- المدة: ${durationLabel}\n- الثمن: ${price}\n- RIB CIH BANK: ${CIH_PAYMENT.rib}\n- SWIFT: ${CIH_PAYMENT.swift}`,
+          `مرحباً Younes Technique\n\nحساب الاشتراك — الدفع البنكي (RIB CIH BANK):\n- المستفيد: ${CIH_PAYMENT.beneficiary}\n- التحقق: ${CIH_PAYMENT.verifyChannel} قبل التأكيد\n- الاسم الشخصي: ${firstName || "غير محدد"}\n- الاسم العائلي: ${lastName || "غير محدد"}\n- المناطق / الدولي: ${countryLabel}\n- تطبيق البنك: ${bank || "غير محدد (اختياري)"}\n- العرض: ${offer}\n- المدة: ${durationLabel}\n- الثمن: ${price}\n- RIB CIH BANK: ${CIH_PAYMENT.rib}\n- SWIFT: ${CIH_PAYMENT.swift}`,
 
         supportMessage: "مرحباً Younes Technique\n\nمساعدة تقنية:\n"
 
@@ -2699,17 +2902,19 @@
 
       const months = Number(document.getElementById(durId)?.value || document.getElementById("modalSubDuration")?.value || 1);
 
-      const price = OFFER_CATALOG[offer]?.[months]?.price || `110 ${CURRENCY_LABEL}`;
+      const entry = OFFER_CATALOG[offer]?.[months] || OFFER_CATALOG["PRO 4K"][1];
+
+      const price = formatPriceFromMad(entry.mad);
 
       const durationLabel = formatDurationLabel(months, currentLanguage);
 
-      const { firstName, lastName, bank } = getClientInfo(inModal);
+      const { firstName, lastName, bank, countryLabel } = getClientInfo(inModal);
 
       const t = translations[currentLanguage];
 
       incrementSubscribersAutomatically(months);
 
-      openWhatsApp(t.buildSubMessage({ firstName, lastName, bank, offer: getOfferDisplayName(offer, currentLanguage), durationLabel, price }));
+      openWhatsApp(t.buildSubMessage({ firstName, lastName, bank, countryLabel, offer: getOfferDisplayName(offer, currentLanguage), durationLabel, price }));
 
     }
 
@@ -2744,9 +2949,13 @@
 
       incrementSubscribersAutomatically(12);
 
+      const { countryLabel } = getClientInfo(false);
+
       const durationText = selectedPlaylistPlan.duration === "À vie" ? t.planLifeLabel : t.plan12mLabel;
 
-      openWhatsApp(t.buildPlaylistMessage({ app: selectedPlaylistApp, mac, duration: durationText, price: selectedPlaylistPlan.price }));
+      const priceText = formatPriceFromMad(selectedPlaylistPlan.mad);
+
+      openWhatsApp(t.buildPlaylistMessage({ countryLabel, app: selectedPlaylistApp, mac, duration: durationText, price: priceText }));
 
     }
 
@@ -2832,19 +3041,21 @@
     }
 
 
-    function quickOrderOffer(offerName, months, priceVal = "") {
+    function quickOrderOffer(offerName, months, madVal = 0) {
 
-      const resolvedPrice = priceVal || OFFER_CATALOG[offerName]?.[months]?.price || "";
+      const resolvedMad = madVal || OFFER_CATALOG[offerName]?.[months]?.mad || 110;
+
+      const resolvedPrice = formatPriceFromMad(resolvedMad);
 
       const durLabel = formatDurationLabel(months, currentLanguage);
 
-      const { firstName, lastName, bank } = getClientInfo(false);
+      const { firstName, lastName, bank, countryLabel } = getClientInfo(false);
 
       const t = translations[currentLanguage];
 
       incrementSubscribersAutomatically(months);
 
-      openWhatsApp(t.buildSubMessage({ firstName, lastName, bank, offer: getOfferDisplayName(offerName, currentLanguage), durationLabel: durLabel, price: resolvedPrice }));
+      openWhatsApp(t.buildSubMessage({ firstName, lastName, bank, countryLabel, offer: getOfferDisplayName(offerName, currentLanguage), durationLabel: durLabel, price: resolvedPrice }));
 
     }
 
@@ -2863,7 +3074,7 @@
 
       const entries = Object.values(cat);
 
-      durSel.innerHTML = entries.map((e) => `<option value="${e.months}">${formatDurationLabel(e.months, currentLanguage)} (${e.price})</option>`).join("");
+      durSel.innerHTML = entries.map((e) => `<option value="${e.months}">${formatDurationLabel(e.months, currentLanguage)} (${formatPriceFromMad(e.mad)})</option>`).join("");
 
       durSel.value = String(cat[prev] ? prev : entries[0].months);
 
@@ -2878,7 +3089,9 @@
 
       const months = Number(document.getElementById(durId)?.value || 1);
 
-      const price = OFFER_CATALOG[offer]?.[months]?.price || `110 ${CURRENCY_LABEL}`;
+      const entry = OFFER_CATALOG[offer]?.[months] || OFFER_CATALOG["PRO 4K"][1];
+
+      const price = formatPriceFromMad(entry.mad);
 
       const durLabel = formatDurationLabel(months, currentLanguage);
 
@@ -2915,19 +3128,25 @@
 
       document.getElementById("selectedPopularServiceTitle").textContent = displayName;
 
-      document.getElementById("popularTableBody").innerHTML = Object.values(OFFER_CATALOG[plan]).map((entry) => `
+      document.getElementById("popularTableBody").innerHTML = Object.values(OFFER_CATALOG[plan]).map((entry) => {
+
+        const price = formatPriceFromMad(entry.mad);
+
+        return `
 
         <tr>
 
           <td>${formatDurationLabel(entry.months, currentLanguage)}</td>
 
-          <td style="color:var(--mint-bright);font-weight:800;">${entry.price}</td>
+          <td style="color:var(--mint-bright);font-weight:800;">${price}</td>
 
-          <td><button type="button" class="${entry.months === 12 ? "pill-btn solid" : "pill-btn"}" onclick="quickOrderOffer('${plan.replace(/'/g, "\\'")}', ${entry.months}, '${entry.price}')">${t.orderBtn}</button></td>
+          <td><button type="button" class="${entry.months === 12 ? "pill-btn solid" : "pill-btn"}" onclick="quickOrderOffer('${plan.replace(/'/g, "\\'")}', ${entry.months}, ${entry.mad})">${t.orderBtn}</button></td>
 
         </tr>
 
-      `).join("");
+      `;
+
+      }).join("");
 
     }
 
@@ -2954,13 +3173,15 @@
     }
 
 
-    function selectPlaylistPlan(duration, price) {
+    function selectPlaylistPlan(duration, mad) {
 
-      selectedPlaylistPlan = { duration, price };
+      selectedPlaylistPlan = { duration, mad };
 
       document.getElementById("plPlan12m")?.classList.toggle("active", duration === "12 mois");
 
       document.getElementById("plPlanLife")?.classList.toggle("active", duration === "À vie");
+
+      updatePlaylistPrices();
 
     }
 
@@ -3000,7 +3221,7 @@
 
     function closeTestDataModal() { document.getElementById("testDataModal")?.classList.remove("open"); }
 
-    function openSubDataModal() { revealRibBox("modal"); updateBankHints(); document.getElementById("subDataModal")?.classList.add("open"); }
+    function openSubDataModal() { revealRibBox("modal"); updateBankHints(); renderCountrySelects(); document.getElementById("subDataModal")?.classList.add("open"); }
 
     function closeSubDataModal() { document.getElementById("subDataModal")?.classList.remove("open"); }
 
@@ -3122,9 +3343,17 @@
 
       document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { const k = el.getAttribute("data-i18n-placeholder"); if (t[k] !== undefined) el.setAttribute("placeholder", t[k]); });
 
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => { const k = el.getAttribute("data-i18n-aria-label"); if (t[k] !== undefined) el.setAttribute("aria-label", t[k]); });
+
+      document.querySelectorAll("[data-i18n-title]").forEach((el) => { const k = el.getAttribute("data-i18n-title"); if (t[k] !== undefined) el.setAttribute("title", t[k]); });
+
+      renderCountrySelects();
+
       syncDurationOptionsForOffer("modalSubOffer", "modalSubDuration", "modalOfferPriceBanner");
 
       renderSpecialPlanTable(selectedPopularPlan || "PRO 4K");
+
+      updatePlaylistPrices();
 
       updateBankHints();
 
@@ -3200,11 +3429,19 @@
     }
 
 
+    applyDailySubscribersBoost();
+
     applyTranslations();
 
     renderStatsCards();
 
     setInterval(renderPanelClock, 1000);
+
+    setInterval(() => {
+
+      if (applyDailySubscribersBoost()) renderStatsCards();
+
+    }, 60 * 1000);
 
   </script>
 
