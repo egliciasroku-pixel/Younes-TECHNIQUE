@@ -43,7 +43,7 @@
     *, *::before, *::after {
       box-sizing: border-box;
       border: none !important;
-      outline: none;
+      outline: none !important;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -96,7 +96,7 @@
     body.panel-admin-auth #supportModal.open,
     body.panel-admin-auth #vendorsModal.open { display: flex !important; }
 
-    /* وضع العميل: دخول مباشر للوحة، وإخفاء الإدارة ورقم الإدارة العامة وأزرار التعديل/الحذف والرجوع للإدارة */
+    /* وضع العميل */
     body.panel-client-mode #officialGateScreen,
     body.panel-client-mode .official-blackout-screen,
     body.panel-client-mode .gate-admin-only,
@@ -138,7 +138,7 @@
     }
     .official-gate-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .gate-brand-wrap { display: inline-flex; align-items: center; gap: 8px; }
-    .gate-logo { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+    .gate-logo { width: 54px; height: 32px; border-radius: 9px; object-fit: contain; background: #050807; }
     .gate-brand { font-size: 13.5px; font-weight: 800; letter-spacing: 0.5px; }
     .gate-brand span { color: var(--mint-bright); }
     .decoy-status-bar {
@@ -149,9 +149,9 @@
     .official-gate-login-sub { margin: 0 0 14px; font-size: 11.5px; color: var(--text-sub); text-align: center; }
     .official-gate-login-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 
-    /* ===== لوحة إدارة YOUNES TECHNIQUE (زر كبير فاخر + بطاقات مربعة مصغرة) ===== */
+    /* ===== لوحة إدارة YOUNES TECHNIQUE ===== */
     .panel-admin-page {
-      position: fixed; inset: 0; z-index: 3400; flex-direction: column;
+      position: fixed; inset: 0; z-index: 3400; flex-direction: column; justify-content: space-between;
       background: radial-gradient(circle at 12% 8%, rgba(43, 196, 120, 0.18), transparent 42%), radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.12), transparent 40%), var(--bg-dark);
       overflow-y: auto; font-family: "Tajawal", "Cairo", "Plus Jakarta Sans", sans-serif;
     }
@@ -161,14 +161,36 @@
       55%, 100% { transform: translateX(260%) skewX(-22deg); }
     }
 
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
     .admin-hero-gate-wrap {
-      max-width: 960px; width: 100%; margin: 28px auto 12px; padding: 0 14px;
-      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      max-width: 960px; width: 100%; margin: auto; padding: 28px 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 20px;
+    }
+
+    .admin-glass-logo-frame {
+      position: relative; width: 100%; max-width: 480px; aspect-ratio: 16 / 9; border-radius: 28px; padding: 12px;
+      background: linear-gradient(145deg, rgba(163, 230, 53, 0.24), rgba(10, 38, 32, 0.9), rgba(43, 196, 120, 0.2));
+      backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px);
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.72), 0 0 46px rgba(163, 230, 53, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      animation: logoFloat 4.2s var(--luxury-ease) infinite;
+    }
+    .admin-glass-logo-frame::before {
+      content: ""; position: absolute; inset: 0; width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      animation: lightSweep 4.6s var(--luxury-ease) infinite; pointer-events: none; z-index: 2;
+    }
+    .admin-glass-logo-img {
+      position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 20px;
+      object-fit: contain; background: #050807; display: block; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .admin-enter-hero-btn {
-      position: relative; overflow: hidden;
-      width: 100%; max-width: 520px; min-height: 112px; padding: 24px 28px;
+      position: relative; overflow: hidden; width: 100%; max-width: 520px; min-height: 116px; padding: 24px 28px;
       border-radius: 26px; cursor: pointer; font-family: inherit;
       background: linear-gradient(135deg, rgba(24, 96, 78, 0.88), rgba(7, 32, 27, 0.96), rgba(43, 196, 120, 0.25));
       backdrop-filter: blur(26px);
@@ -179,36 +201,22 @@
     .admin-enter-hero-btn::before {
       content: ""; position: absolute; inset: 0; width: 42%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), rgba(94, 238, 166, 0.35), transparent);
-      animation: lightSweep 3.8s var(--luxury-ease) infinite;
-      pointer-events: none;
+      animation: lightSweep 3.8s var(--luxury-ease) infinite; pointer-events: none;
     }
-    .admin-enter-hero-btn:hover {
-      transform: translateY(-3px) scale(1.012);
-      box-shadow: 0 30px 76px rgba(0, 0, 0, 0.75), 0 0 48px rgba(94, 238, 166, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-    .admin-enter-hero-title {
-      position: relative; z-index: 1; font-size: clamp(1.3rem, 2.8vw, 1.85rem); font-weight: 800;
-      color: var(--mint-bright); letter-spacing: 0.4px;
-    }
-    .admin-enter-hero-sub {
-      position: relative; z-index: 1; font-size: 12px; font-weight: 700; color: var(--text-sub);
-    }
+    .admin-enter-hero-btn:hover { transform: translateY(-3px) scale(1.012); }
+    .admin-enter-hero-title { position: relative; z-index: 1; font-size: clamp(1.35rem, 2.8vw, 1.9rem); font-weight: 800; color: var(--mint-bright); letter-spacing: 0.4px; }
+    .admin-enter-hero-sub { position: relative; z-index: 1; font-size: 12px; font-weight: 700; color: var(--text-sub); }
 
-    .admin-cards-vault {
-      width: 100%; display: none; flex-direction: column; gap: 16px;
-    }
-    .admin-cards-vault.open { display: flex; }
+    .admin-cards-vault { width: 100%; display: none !important; flex-direction: column; gap: 16px; }
+    .admin-cards-vault.open { display: flex !important; }
 
     .admin-vault-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
       padding: 12px 16px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(16, 56, 48, 0.82), rgba(5, 20, 17, 0.96));
-      box-shadow: var(--card-shadow);
+      background: linear-gradient(135deg, rgba(16, 56, 48, 0.82), rgba(5, 20, 17, 0.96)); box-shadow: var(--card-shadow);
     }
 
-    .admin-squares-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-    }
+    .admin-squares-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 900px) { .admin-squares-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .admin-square-tile {
@@ -220,36 +228,92 @@
       text-align: center; cursor: pointer; font-family: inherit; color: var(--text-main);
       transition: transform 220ms var(--luxury-ease), box-shadow 220ms var(--luxury-ease);
     }
-    .admin-square-tile::before {
-      content: ""; position: absolute; inset: 0; width: 38%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-      transform: translateX(-160%) skewX(-20deg);
-      transition: transform 650ms var(--luxury-ease);
-      pointer-events: none;
-    }
-    .admin-square-tile:hover::before { transform: translateX(280%) skewX(-20deg); }
-    .admin-square-tile:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(94, 238, 166, 0.25) inset; }
-    .admin-square-tile.active { background: linear-gradient(145deg, rgba(43, 196, 120, 0.28), rgba(8, 34, 28, 0.98)); box-shadow: 0 0 28px rgba(43, 196, 120, 0.25), inset 0 1px 0 rgba(94, 238, 166, 0.42); }
+    .admin-square-tile:hover { transform: translateY(-4px) scale(1.02); }
+    .admin-square-tile.active { background: linear-gradient(145deg, rgba(43, 196, 120, 0.28), rgba(8, 34, 28, 0.98)); }
     .admin-square-tile.gold .admin-tile-ico { color: var(--amber-bright); }
     .admin-square-tile.danger .admin-tile-ico { color: var(--danger); }
     .admin-tile-ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: rgba(43, 196, 120, 0.14); color: var(--mint-bright); }
     .admin-tile-label { font-size: 12px; font-weight: 800; line-height: 1.25; }
     .admin-tile-hint { font-size: 10px; font-weight: 600; color: var(--text-dim); }
 
-    .admin-wrap { max-width: 1180px; width: 100%; margin: 0 auto; padding: 12px 14px 54px; display: flex; flex-direction: column; gap: 14px; }
+    .admin-wrap { max-width: 1180px; width: 100%; margin: 0 auto; padding: 12px 14px 40px; display: flex; flex-direction: column; gap: 14px; }
     .admin-card { background: var(--card-grad); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--card-shadow); }
     .admin-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .admin-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 780px) { .admin-grid-2, .admin-grid-3 { grid-template-columns: 1fr; } }
 
-    /* ===== APPS STORE ===== */
-    .apps-store-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 11px;
-      border-radius: 999px; background: linear-gradient(135deg, var(--mint), var(--mint-bright)); color: #031910;
-      font-family: inherit; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 18px var(--mint-glow);
+    /* ===== حقوق الحفظ الموحدة والمنظمة مع اللوكو فوقها وبدون كلمة إدارة ===== */
+    .luxury-copyright-footer {
+      width: 100%;
+      margin-top: 24px;
+      background: linear-gradient(180deg, rgba(8, 30, 26, 0.94), rgba(2, 9, 8, 0.99));
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(94, 238, 166, 0.12);
     }
+    .luxury-copyright-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .copyright-logo-badge {
+      width: 82px;
+      height: 48px;
+      padding: 4px 8px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(20, 62, 53, 0.9), rgba(4, 15, 13, 0.98));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+    }
+    .copyright-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+    }
+    .copyright-brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--mint-bright);
+      letter-spacing: 0.4px;
+    }
+    .copyright-sub-line {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .copyright-legal-line {
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    /* ===== مجموعة APPS / STORE + زر رجوع واحد برتقالي للإدارة فقط ===== */
+    .store-nav-pair { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .apps-store-btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 30px; padding: 0 7px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(22, 92, 74, 0.92), rgba(43, 196, 120, 0.34), rgba(245, 158, 11, 0.22));
+      backdrop-filter: blur(14px); color: var(--mint-bright); font-family: inherit; font-size: 7.5px; font-weight: 900;
+      letter-spacing: 0.4px; line-height: 1.02; white-space: nowrap; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+    .apps-store-btn .play-mini-ico { width: 11px; height: 11px; flex-shrink: 0; }
+    .apps-store-stack { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; }
+
+    .quick-back-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 30px; padding: 0 9px;
+      border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #fcd34d); color: #191202;
+      font-family: inherit; font-size: 9.5px; font-weight: 800; white-space: nowrap; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.26);
+    }
+
     .apps-store-page {
-      position: fixed; inset: 0; z-index: 3000; flex-direction: column;
+      position: fixed; inset: 0; z-index: 3000; flex-direction: column; justify-content: space-between;
       background: radial-gradient(circle at 15% 5%, rgba(43, 196, 120, 0.16), transparent 42%), radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.10), transparent 42%), var(--bg-dark);
       overflow-y: auto; font-family: "Tajawal", "Cairo", "Plus Jakarta Sans", sans-serif;
     }
@@ -276,7 +340,7 @@
     .store-btn-danger { background: var(--danger-soft); color: var(--danger); }
     .store-btn-sm { padding: 5px 9px; font-size: 10.5px; border-radius: 8px; }
 
-    .store-container { max-width: 1180px; width: 100%; margin: 0 auto; padding: 16px 14px 48px; }
+    .store-container { max-width: 1180px; width: 100%; margin: 0 auto; padding: 16px 14px 36px; }
     .store-hero { background: linear-gradient(135deg, #06281e, var(--store-primary)); color: #fff; border-radius: 16px; padding: 16px 20px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--card-shadow); }
     .store-hero h1 { font-size: 17.5px; font-weight: 800; margin-bottom: 2px; }
     .store-hero p { color: rgba(255, 255, 255, 0.9); font-size: 12px; max-width: 640px; margin: 0; }
@@ -316,7 +380,7 @@
     .store-close-btn { background: #08201b; color: var(--text-main); width: 30px; height: 30px; border-radius: 8px; font-size: 17px; cursor: pointer; }
     .store-modal-footer { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
 
-    /* ===== Glassmorphic Ticker & Spotlight ===== */
+    /* ===== Glassmorphic Ticker & Display-Only Apps Spotlight ===== */
     .services-glass-ticker-wrap { max-width: 1120px; margin: 10px auto 0; padding: 0 14px; }
     .services-glass-ticker { position: relative; overflow: hidden; border-radius: 20px; padding: 8px 0; min-height: 112px; background: linear-gradient(135deg, rgba(16, 56, 48, 0.76), rgba(5, 21, 18, 0.92)); backdrop-filter: blur(22px); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18); display: flex; align-items: center; }
     .ticker-track { display: flex; align-items: stretch; gap: 12px; width: max-content; padding: 2px 14px; animation: tickerMarqueeLtr 36s linear infinite; }
@@ -331,9 +395,20 @@
     .ticker-card-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ticker-card-desc { font-size: 11px; font-weight: 600; color: var(--text-sub); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-    .apps-glass-ticker { position: relative; overflow: hidden; border-radius: 20px; padding: 10px 16px; min-height: 122px; background: linear-gradient(135deg, rgba(16, 56, 48, 0.80), rgba(5, 21, 18, 0.95)); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.20); display: flex; align-items: center; justify-content: center; }
-    .app-spotlight-stage { width: 100%; max-width: 760px; min-height: 98px; display: flex; align-items: center; justify-content: center; }
-    .app-spotlight-card { position: relative; overflow: hidden; width: 100%; min-height: 98px; padding: 10px 16px 10px 11px; border-radius: 16px; background: linear-gradient(145deg, rgba(22, 74, 63, 0.76), rgba(6, 23, 19, 0.95)); display: flex; align-items: center; gap: 14px; cursor: pointer; animation: appLuxEnter 520ms var(--luxury-ease) both; }
+    .apps-glass-ticker {
+      position: relative; overflow: hidden; border-radius: 20px; padding: 10px 16px; min-height: 122px;
+      background: linear-gradient(135deg, rgba(16, 56, 48, 0.80), rgba(5, 21, 18, 0.95));
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none; user-select: none; -webkit-user-select: none;
+    }
+    .app-spotlight-stage { width: 100%; max-width: 760px; min-height: 98px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .app-spotlight-card {
+      position: relative; overflow: hidden; width: 100%; min-height: 98px; padding: 10px 16px 10px 11px; border-radius: 16px;
+      background: linear-gradient(145deg, rgba(22, 74, 63, 0.76), rgba(6, 23, 19, 0.95));
+      display: flex; align-items: center; gap: 14px; cursor: default; pointer-events: none;
+      animation: appLuxEnter 520ms var(--luxury-ease) both;
+    }
     @keyframes appLuxEnter { 0% { opacity: 0; transform: translateY(12px) scale(0.965); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
     .app-spotlight-thumb { width: 92px; height: 78px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #03120f; display: grid; place-items: center; }
     .app-spotlight-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -354,7 +429,6 @@
     .services-guide-lead { margin: 0; font-size: 12px; font-weight: 700; color: var(--text-sub); }
     .services-guide-cta { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--mint-bright); }
 
-    /* ===== شبكة البطاقات المربعة الموحدة والمصغرة للخدمات ===== */
     .services-square-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 900px) { .services-square-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 
@@ -366,7 +440,7 @@
       cursor: pointer; transition: transform 240ms var(--luxury-ease), box-shadow 240ms var(--luxury-ease); overflow: hidden;
     }
     .service-square-card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(94, 238, 166, 0.16), transparent 65%); pointer-events: none; }
-    .service-square-card:hover { transform: translateY(-4px) scale(1.015); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(94, 238, 166, 0.25) inset; }
+    .service-square-card:hover { transform: translateY(-4px) scale(1.015); }
     .service-square-icon { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(94, 238, 166, 0.22), rgba(245, 158, 11, 0.14)); color: var(--mint-bright); flex-shrink: 0; z-index: 1; }
     .service-square-icon.gold { color: var(--amber-bright); }
     .service-square-title { margin: 0; font-size: 12.5px; font-weight: 800; line-height: 1.25; color: var(--text-main); z-index: 1; }
@@ -379,7 +453,7 @@
     body.single-service-mode .services-glass-ticker-wrap,
     body.single-service-mode .hero-grid,
     body.single-service-mode .sub-wa-showcase,
-    body.single-service-mode .site-footer { display: none !important; }
+    body.single-service-mode .luxury-copyright-footer { display: none !important; }
     body.single-service-mode .service-detail-panel.is-active-service { display: block !important; }
 
     .service-focus-card-header { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding: 12px 14px; border-radius: var(--r-lg); background: linear-gradient(145deg, rgba(16, 56, 48, 0.96), rgba(5, 20, 17, 0.98)); box-shadow: var(--card-shadow); }
@@ -408,7 +482,7 @@
     a { color: inherit; text-decoration: none; }
     .ico { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     .ico-lg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    .custom-logo-img { width: 24px; height: 24px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
+    .custom-logo-img { width: 42px; height: 25px; border-radius: 6px; object-fit: contain; background: #050807; flex-shrink: 0; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
 
     .site-header { position: sticky; top: 6px; z-index: 120; padding: 0 10px; pointer-events: none; }
@@ -424,7 +498,6 @@
     .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 999px; font-family: inherit; font-size: 10px; font-weight: 800; white-space: nowrap; cursor: pointer; background: rgba(14, 46, 39, 0.72); color: var(--text-main); }
     .pill-btn.lang-switch { color: var(--mint-bright); background: rgba(43, 196, 120, 0.16); }
-    .pill-btn.admin-back { color: var(--amber-bright); background: rgba(245, 158, 11, 0.22); }
 
     @media (max-width: 900px) { .nav-links { display: none; } .clock-date-hide { display: none; } }
     @media (max-width: 540px) { .clock-group { display: none; } }
@@ -450,12 +523,11 @@
     .subscriptions-table-card { background: linear-gradient(155deg, rgba(16, 52, 44, 0.92), rgba(5, 20, 17, 0.98)); border-radius: 15px; padding: 12px 14px; overflow-x: auto; }
     .panel-card { background: var(--card-grad); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--card-shadow); }
     .duration-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .duration-table th, .duration-table td { padding: 7px 8px; text-align: start; border-bottom: 1px solid rgba(94, 238, 166, 0.08) !important; }
+    .duration-table th, .duration-table td { padding: 7px 8px; text-align: start; box-shadow: inset 0 -1px 0 rgba(94, 238, 166, 0.08); }
     .duration-table th { color: var(--amber-bright); font-weight: 800; font-size: 10.5px; background: rgba(4, 17, 15, 0.72); }
     .pill-btn.solid { background: linear-gradient(135deg, var(--mint), var(--mint-bright)); color: #041a12; font-weight: 800; }
     .action-mini-link { padding: 5px 9px; border-radius: 7px; font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(14, 34, 29, 0.96)); color: var(--amber-bright); display: inline-flex; align-items: center; gap: 4px; }
 
-    /* ===== بطاقة الدعم الفاخرة في الأسفل ===== */
     .sub-wa-showcase {
       border-radius: 22px; padding: 18px 20px;
       background: linear-gradient(145deg, rgba(18, 62, 53, 0.94), rgba(5, 22, 18, 0.99));
@@ -470,24 +542,15 @@
     .wa-dual-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     @media (max-width: 600px) { .wa-dual-actions { width: 100%; flex-direction: column; align-items: stretch; } }
 
-    .wa-lux-trigger {
-      display: inline-flex; align-items: center; gap: 10px; border-radius: 16px; font-family: inherit; cursor: pointer; text-align: start;
-      transition: transform 200ms var(--luxury-ease), box-shadow 200ms var(--luxury-ease);
-    }
+    .wa-lux-trigger { display: inline-flex; align-items: center; gap: 10px; border-radius: 16px; font-family: inherit; cursor: pointer; text-align: start; transition: transform 200ms var(--luxury-ease), box-shadow 200ms var(--luxury-ease); }
     .wa-lux-trigger:hover { transform: translateY(-2px); }
-    .wa-lux-trigger.support-wa {
-      padding: 8px 13px 8px 9px; background: linear-gradient(135deg, rgba(16, 68, 52, 0.96), rgba(6, 28, 22, 0.99)); color: #f4fff9;
-      box-shadow: 0 10px 22px rgba(43, 196, 120, 0.16), inset 0 1px 0 rgba(94, 238, 166, 0.25); flex: 0 1 auto;
-    }
+    .wa-lux-trigger.support-wa { padding: 8px 13px 8px 9px; background: linear-gradient(135deg, rgba(16, 68, 52, 0.96), rgba(6, 28, 22, 0.99)); color: #f4fff9; box-shadow: 0 10px 22px rgba(43, 196, 120, 0.16), inset 0 1px 0 rgba(94, 238, 166, 0.25); flex: 0 1 auto; }
     .wa-lux-trigger.support-wa .wa-lux-icon-ring { width: 32px; height: 32px; border-radius: 11px; background: linear-gradient(135deg, #25d366, #16a34a); }
     .wa-lux-trigger.support-wa .wa-lux-icon-ring svg { width: 17px; height: 17px; }
     .wa-lux-trigger.support-wa .wa-btn-role { font-size: 11px; }
     .wa-lux-trigger.support-wa .wa-btn-num { font-size: 9.5px; }
 
-    .wa-lux-trigger.admin-wa {
-      padding: 11px 17px 11px 12px; background: linear-gradient(135deg, rgba(120, 72, 12, 0.92), rgba(38, 22, 6, 0.98)); color: #fffbeb;
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(252, 211, 77, 0.35); flex: 0 1 auto;
-    }
+    .wa-lux-trigger.admin-wa { padding: 11px 17px 11px 12px; background: linear-gradient(135deg, rgba(120, 72, 12, 0.92), rgba(38, 22, 6, 0.98)); color: #fffbeb; box-shadow: 0 12px 28px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(252, 211, 77, 0.35); flex: 0 1 auto; }
     .wa-lux-trigger.admin-wa .wa-lux-icon-ring { width: 38px; height: 38px; border-radius: 13px; background: linear-gradient(135deg, #f59e0b, #d97706); }
     .wa-lux-trigger.admin-wa .wa-lux-icon-ring svg { width: 20px; height: 20px; }
     .wa-lux-trigger.admin-wa .wa-btn-role { font-size: 11.5px; }
@@ -528,8 +591,6 @@
     .data-modal-card.wide-modal { max-width: 560px; }
     .data-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
     .data-modal-close { padding: 4px 10px; border-radius: 7px; background: #08201b; color: var(--text-main); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; }
-    .site-footer { background: linear-gradient(180deg, #04110f, #020908); padding: 16px 14px; text-align: center; font-size: 10.5px; color: var(--text-dim); }
-    .footer-brand { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--mint-bright); margin-bottom: 4px; }
     .toast-wrap { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(16px); z-index: 4000; width: calc(100% - 24px); max-width: 400px; opacity: 0; pointer-events: none; transition: all 220ms var(--ease); }
     .toast-wrap.open { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
     .toast-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 10px; background: var(--card-grad); color: var(--text-main); font-size: 11.5px; font-weight: 700; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); }
@@ -540,7 +601,6 @@
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 18v3"></path></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 20h16"></path></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></symbol>
     <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1"></path><rect x="2" y="13" width="4" height="7" rx="2"></rect><rect x="18" y="13" width="4" height="7" rx="2"></rect></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
@@ -571,14 +631,14 @@
     <form id="officialGateLoginForm" class="official-gate-card">
       <div class="official-gate-head">
         <div class="gate-brand-wrap">
-          <img src="https://i.ibb.co/tTWCRW36/Screenshot-20261217-165548.webp" alt="Logo YOUNES TECHNIQUE" class="gate-logo">
+          <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE" class="gate-logo">
           <div class="gate-brand">YOUNES <span>TECHNIQUE</span></div>
         </div>
         <button type="button" class="pill-btn lang-switch" onclick="changeLanguage()"><span class="js-lang-label">AR</span></button>
       </div>
       <div class="decoy-status-bar">
         <span>PORTAL VERIFICATION</span>
-        <span id="decoyCountdownText">00:56</span>
+        <span id="decoyCountdownText">00:41</span>
       </div>
       <h1 class="official-gate-login-title">بوابة الدخول الآمنة</h1>
       <p class="official-gate-login-sub">سجّل الدخول للوصول إلى الإدارة واللوحة و APPS STORE</p>
@@ -596,35 +656,42 @@
       <div class="nav-inner">
         <div class="brand-col">
           <a href="#top" class="brand-glass-icon" onclick="returnToMainMenu(event)">
-            <img src="https://i.ibb.co/tTWCRW36/Screenshot-20261217-165548.webp" alt="Logo YOUNES TECHNIQUE" class="custom-logo-img">
+            <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE" class="custom-logo-img">
             <span class="brand-glass-label">YOUNES <span>TECHNIQUE</span></span>
           </a>
-          <button type="button" class="apps-store-btn" onclick="openAppsStorePage()">
-            <svg class="ico"><use href="#i-download"></use></svg>
-            <span>APPS STORE</span>
-          </button>
+          <div class="store-nav-pair">
+            <button type="button" class="apps-store-btn" onclick="openAppsStorePage()">
+              <svg class="play-mini-ico" viewBox="0 0 24 24"><use href="#i-playstore"></use></svg>
+              <span class="apps-store-stack">
+                <span>APPS</span>
+                <span>STORE</span>
+              </span>
+            </button>
+            <button type="button" class="quick-back-btn admin-only-back" onclick="openPanelAdminDashboard()">
+              <span>← رجوع</span>
+            </button>
+          </div>
           <div class="clock-group">
             <svg class="ico" style="width:10px;height:10px;color:var(--mint-bright)"><use href="#i-clock"></use></svg>
-            <span id="liveClockDigits" class="clock-digits">17:40:13</span>
+            <span id="liveClockDigits" class="clock-digits">19:52:40</span>
             <span id="liveClockDate" class="clock-date-hide">---</span>
             <span class="clock-date-hide">Casablanca</span>
           </div>
         </div>
         <nav class="nav-links">
           <a href="#top" onclick="returnToMainMenu(event)"><svg class="ico"><use href="#i-home"></use></svg><span>Accueil</span></a>
-          <button type="button" class="nav-link-btn" onclick="openAppsStorePage()"><svg class="ico"><use href="#i-download"></use></svg><span>APPS STORE</span></button>
+          <button type="button" class="nav-link-btn" onclick="openAppsStorePage()"><svg class="ico"><use href="#i-playstore"></use></svg><span>APPS STORE</span></button>
           <button type="button" class="nav-link-btn" onclick="openVendorsModal()"><svg class="ico"><use href="#i-users"></use></svg><span>Crédit Revendeurs</span></button>
           <button type="button" class="nav-link-btn" onclick="openSupportModal()"><svg class="ico"><use href="#i-headset"></use></svg><span>Support</span></button>
         </nav>
         <div class="nav-actions">
-          <button type="button" class="pill-btn admin-back admin-only-back" onclick="openPanelAdminDashboard()"><span>رجوع إلى الإدارة</span></button>
           <button type="button" class="pill-btn lang-switch" id="languageBtn" onclick="changeLanguage()"><span class="js-lang-label">AR</span></button>
         </div>
       </div>
     </header>
 
     <div class="services-glass-ticker-wrap" role="region" aria-label="Services">
-      <div class="services-glass-ticker"><div id="servicesTickerTrack" class="ticker-track"><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-crown"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Offres PRO 4K &amp; VIP</span><span class="ticker-card-desc">Tarifs flexibles de 1 à 24 mois.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box "><svg class="ico-lg"><use href="#i-tv"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Essai Gratuit 24H</span><span class="ticker-card-desc">Testez avec MAC + Key ou aide directe.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-download"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">APPS STORE</span><span class="ticker-card-desc">Téléchargement direct et aperçu.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-crown"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Offres PRO 4K &amp; VIP</span><span class="ticker-card-desc">Tarifs flexibles de 1 à 24 mois.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box "><svg class="ico-lg"><use href="#i-tv"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Essai Gratuit 24H</span><span class="ticker-card-desc">Testez avec MAC + Key ou aide directe.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-download"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">APPS STORE</span><span class="ticker-card-desc">Téléchargement direct et aperçu.</span></span></div></div></div>
+      <div class="services-glass-ticker"><div id="servicesTickerTrack" class="ticker-track"><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-crown"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Offres PRO 4K &amp; VIP</span><span class="ticker-card-desc">Tarifs flexibles de 1 à 24 mois.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box "><svg class="ico-lg"><use href="#i-tv"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Essai Gratuit 24H</span><span class="ticker-card-desc">Testez avec MAC + Key ou aide directe.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-playstore"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">APPS STORE</span><span class="ticker-card-desc">Téléchargement direct et aperçu.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-crown"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Offres PRO 4K &amp; VIP</span><span class="ticker-card-desc">Tarifs flexibles de 1 à 24 mois.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box "><svg class="ico-lg"><use href="#i-tv"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">Essai Gratuit 24H</span><span class="ticker-card-desc">Testez avec MAC + Key ou aide directe.</span></span></div><div class="ticker-service-card"><span class="ticker-icon-box gold"><svg class="ico-lg"><use href="#i-playstore"></use></svg></span><span class="ticker-card-body"><span class="ticker-card-title">APPS STORE</span><span class="ticker-card-desc">Téléchargement direct et aperçu.</span></span></div></div></div>
     </div>
 
     <section id="top" class="section-dark">
@@ -634,8 +701,8 @@
             <h1 class="hero-glass-badge"><span class="hero-glass-line1">Bienvenue sur notre service d'abonnement</span><span class="hero-glass-line2">IPTV</span></h1>
             <p class="hero-desc">Bienvenue chez Younes Technique. Retrouvez nos offres IPTV, l'activation rapide, APPS STORE et l'espace revendeurs dans un tableau clair et réactif.</p>
           </div>
-          <div class="apps-glass-ticker" role="region" aria-label="Applications Store Spotlight">
-            <div id="appsSpotlightStage" class="app-spotlight-stage"><div class="app-spotlight-card" onclick="openAppsStorePage();setTimeout(()=&gt;openStoreDetails('tod-player',true),60)"><span class="app-spotlight-thumb"><img src="https://i.ibb.co/wFFWhgzK/IMG-20261220-162136.jpg" alt="TOD PLAYER"></span><span class="app-spotlight-body"><span class="app-spotlight-top"><span class="app-spotlight-name">TOD PLAYER</span><span class="app-spotlight-counter">2/2</span></span><span class="app-spotlight-meta">ترفيه ورياضة • Entertainment &amp; Sports • 58 MB</span><span class="app-spotlight-badges"><span class="app-spotlight-code">v3.4.0</span><span class="app-spotlight-source">APPS STORE</span></span></span></div></div>
+          <div class="apps-glass-ticker" role="region" aria-label="Applications Store Spotlight" aria-disabled="true">
+            <div id="appsSpotlightStage" class="app-spotlight-stage"><div class="app-spotlight-card" aria-hidden="true"><span class="app-spotlight-thumb"><img src="https://i.ibb.co/sJQW6tDr/IMG-20261220-WA0002.webp" alt="ULTRA VIP"></span><span class="app-spotlight-body"><span class="app-spotlight-top"><span class="app-spotlight-name">ULTRA VIP</span><span class="app-spotlight-counter">2/3</span></span><span class="app-spotlight-meta">ترفيه ورياضة • Entertainment &amp; Sports • 62 MB</span><span class="app-spotlight-badges"><span class="app-spotlight-code">v12.0.0</span><span class="app-spotlight-source">APPS STORE</span></span></span></div></div>
             <div class="app-spotlight-progress"><div id="appSpotlightProgressBar" class="app-spotlight-progress-bar"></div></div>
           </div>
         </div>
@@ -692,7 +759,7 @@
                 <button type="button" class="special-tier-option active" id="specialOptPro4k" onclick="selectSpecialPlan('PRO 4K')"><span>PRO 4K</span></button>
                 <button type="button" class="special-tier-option" id="specialOptPremium" onclick="selectSpecialPlan('PREMIUM VIP')"><span>Premium VIP</span></button>
               </div>
-              <div class="special-test-list" id="specialAppsList"><button type="button" class="special-test-row" onclick="openWhatsApp('Test ULTRA VIP', panelData.supportWhatsapp)"><span class="special-test-name">ULTRA VIP</span><span class="action-mini-link">Tester</span></button><button type="button" class="special-test-row" onclick="openWhatsApp('Test TOD PLAYER', panelData.supportWhatsapp)"><span class="special-test-name">TOD PLAYER</span><span class="action-mini-link">Tester</span></button></div>
+              <div class="special-test-list" id="specialAppsList"><button type="button" class="special-test-row" onclick="openWhatsApp('Test PIPO', panelData.supportWhatsapp)"><span class="special-test-name">PIPO</span><span class="action-mini-link">Tester</span></button><button type="button" class="special-test-row" onclick="openWhatsApp('Test ULTRA VIP', panelData.supportWhatsapp)"><span class="special-test-name">ULTRA VIP</span><span class="action-mini-link">Tester</span></button><button type="button" class="special-test-row" onclick="openWhatsApp('Test TOD PLAYER', panelData.supportWhatsapp)"><span class="special-test-name">TOD PLAYER</span><span class="action-mini-link">Tester</span></button></div>
             </div>
             <div class="subscriptions-table-card">
               <h3 id="selectedPopularServiceTitle" style="margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--mint-bright);">PRO 4K — Abonnements</h3>
@@ -808,29 +875,38 @@
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="footer-brand"><img src="https://i.ibb.co/tTWCRW36/Screenshot-20261217-165548.webp" alt="Logo" class="custom-logo-img"><span>YOUNES TECHNIQUE</span></div>
-      <div>SERVICES IPTV — ACTIVATION — ASSISTANCE PLAYLIST</div>
-      <div>2026 — Tous droits réservés.</div>
+    <footer class="luxury-copyright-footer">
+      <div class="luxury-copyright-inner">
+        <div class="copyright-logo-badge"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE"></div>
+        <div class="copyright-brand-title">YOUNES TECHNIQUE</div>
+        <div class="copyright-sub-line">SERVICES IPTV — ACTIVATION — ASSISTANCE PLAYLIST</div>
+        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — جميع حقوق الحفظ والملكية محفوظة.</div>
+      </div>
     </footer>
   </div>
 
-  <!-- لوحة إدارة YOUNES TECHNIQUE (زر كبير فاخر + بطاقات مربعة مصغرة مخفية حتى الضغط) -->
+  <!-- لوحة إدارة YOUNES TECHNIQUE -->
   <section id="panelAdminPage" class="panel-admin-page open" aria-label="إدارة اللوحة">
-    <div id="adminHeroGateWrap" class="admin-hero-gate-wrap" style="display: flex;">
+    <div id="adminHeroGateWrap" class="admin-hero-gate-wrap" style="display: none;">
+      <div class="admin-glass-logo-frame" aria-hidden="true">
+        <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="شعار YOUNES TECHNIQUE" class="admin-glass-logo-img">
+      </div>
       <button type="button" id="btnOpenAdminVault" class="admin-enter-hero-btn" onclick="toggleAdminVault(true)">
         <span class="admin-enter-hero-title">الدخول إلى الإدارة</span>
-        <span class="admin-enter-hero-sub">YOUNES TECHNIQUE • اضغط لإظهار بطاقات الإدارة</span>
+        <span class="admin-enter-hero-sub">YOUNES TECHNIQUE • اضغط لإظهار أدوات الإدارة</span>
       </button>
     </div>
 
-    <div id="adminCardsVault" class="admin-wrap admin-cards-vault">
+    <div id="adminCardsVault" class="admin-wrap admin-cards-vault open">
       <div class="admin-vault-head">
-        <div>
-          <strong style="color:var(--mint-bright);font-size:15px;">إدارة YOUNES TECHNIQUE</strong>
-          <div style="font-size:11px;color:var(--text-dim);">اضغط على أي بطاقة مربعة لإظهار محتواها</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo" style="width:60px;height:36px;border-radius:9px;object-fit:contain;background:#050807;">
+          <div>
+            <strong style="color:var(--mint-bright);font-size:15px;">إدارة YOUNES TECHNIQUE</strong>
+            <div style="font-size:11px;color:var(--text-dim);">اضغط على أي بطاقة مربعة لإظهار محتواها</div>
+          </div>
         </div>
-        <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="toggleAdminVault(false)">إخفاء البطاقات</button>
+        <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="toggleAdminVault(false)">إخفاء الإدارة</button>
       </div>
 
       <div class="admin-squares-grid">
@@ -853,7 +929,7 @@
         </button>
 
         <button type="button" class="admin-square-tile" onclick="openStoreAdminFromPanel()">
-          <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-download"></use></svg></span>
+          <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-playstore"></use></svg></span>
           <span class="admin-tile-label">إدارة المتجر</span>
           <span class="admin-tile-hint">APPS STORE</span>
         </button>
@@ -883,7 +959,6 @@
         </button>
       </div>
 
-      <!-- محتوى البطاقات يبقى مخفياً تماماً حتى الضغط على البطاقة -->
       <div id="adminTabOffers" class="admin-card store-hidden">
         <div class="data-modal-head">
           <h3 style="margin:0;color:var(--mint-bright);">إضافة / تحديث باقة</h3>
@@ -930,6 +1005,14 @@
         </div>
       </div>
     </div>
+
+    <footer class="luxury-copyright-footer">
+      <div class="luxury-copyright-inner">
+        <div class="copyright-logo-badge"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE"></div>
+        <div class="copyright-brand-title">YOUNES TECHNIQUE</div>
+        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — جميع حقوق الحفظ والملكية محفوظة.</div>
+      </div>
+    </footer>
   </section>
 
   <!-- نافذة كلمة السر لنسخ كود GitHub -->
@@ -986,40 +1069,51 @@
 
   <!-- APPS STORE -->
   <section id="appsStorePage" class="apps-store-page" aria-label="APPS STORE">
-    <header class="store-page-header">
-      <div class="store-page-header-inner">
-        <a href="#top" class="store-brand" onclick="closeAppsStorePage(event)">
-          <div class="store-brand-logo"><svg viewBox="0 0 24 24"><use href="#i-playstore"></use></svg></div>
-          <div><span class="store-brand-title">YOUNES TECHNIQUE</span><span class="store-brand-sub">APPS STORE</span></div>
-        </a>
-        <div class="store-search-box"><input id="storeSearchInput" type="search" placeholder="ابحث عن تطبيق • Search app..."></div>
-        <div id="storeAdminToolbar" class="store-toolbar">
-          <button type="button" class="store-btn store-btn-amber store-btn-sm" id="btnStoreBackHome">الرئيسية</button>
-          <button type="button" class="store-btn store-btn-primary store-btn-sm" id="btnStoreAddApp">+ إضافة</button>
-          <button type="button" class="store-btn store-btn-dark store-btn-sm" id="btnStoreCopyFullCode">نسخ الكود (GitHub)</button>
-          <button type="button" class="store-btn store-btn-soft store-btn-sm" id="btnStoreGenClientLink">رابط المتجر</button>
-          <button type="button" class="store-btn store-btn-danger store-btn-sm" id="btnStoreLogout">خروج</button>
+    <div>
+      <header class="store-page-header">
+        <div class="store-page-header-inner">
+          <a href="#top" class="store-brand" onclick="closeAppsStorePage(event)">
+            <div class="store-brand-logo"><svg viewBox="0 0 24 24"><use href="#i-playstore"></use></svg></div>
+            <div><span class="store-brand-title">YOUNES TECHNIQUE</span><span class="store-brand-sub">APPS STORE</span></div>
+          </a>
+          <div class="store-search-box"><input id="storeSearchInput" type="search" placeholder="ابحث عن تطبيق • Search app..."></div>
+          <div id="storeAdminToolbar" class="store-toolbar store-hidden">
+            <button type="button" class="store-btn store-btn-amber store-btn-sm" id="btnStoreBackHome">الرئيسية</button>
+            <button type="button" class="store-btn store-btn-primary store-btn-sm" id="btnStoreAddApp">+ إضافة</button>
+            <button type="button" class="store-btn store-btn-dark store-btn-sm" id="btnStoreCopyFullCode">نسخ الكود (GitHub)</button>
+            <button type="button" class="store-btn store-btn-soft store-btn-sm" id="btnStoreGenClientLink">رابط المتجر</button>
+            <button type="button" class="store-btn store-btn-danger store-btn-sm" id="btnStoreLogout">خروج</button>
+          </div>
+          <button type="button" class="store-btn store-btn-amber row-btn admin-only-back" id="btnStoreExitToPanel" onclick="closeAppsStorePage()">
+            <span>← رجوع</span>
+          </button>
         </div>
-        <button type="button" class="store-btn store-btn-amber row-btn" id="btnStoreExitToPanel" onclick="closeAppsStorePage()">
-          <span>Page d'accueil</span>
-        </button>
-      </div>
-    </header>
-    <div id="storeShell">
-      <main class="store-container">
-        <section class="store-hero">
-          <div><h1>APPS STORE — YOUNES TECHNIQUE</h1><p>اضغط على تحميل لعرض التفاصيل والصور ثم متابعة التثبيت.</p></div>
-          <span class="store-badge-mode store-hidden" id="storeModeBadge">Client Mode</span>
-        </section>
-        <div class="store-categories" id="storeCategoriesBar"><button type="button" class="store-chip active" data-cat="الكل • All">الكل • All</button><button type="button" class="store-chip " data-cat="ترفيه ورياضة • Entertainment &amp; Sports">ترفيه ورياضة • Entertainment &amp; Sports</button></div>
-        <div class="store-grid" id="storeAppsGrid">
+      </header>
+      <div id="storeShell">
+        <main class="store-container">
+          <section class="store-hero">
+            <div><h1>APPS STORE — YOUNES TECHNIQUE</h1><p>اضغط على تحميل لعرض التفاصيل والصور ثم متابعة التثبيت.</p></div>
+            <span class="store-badge-mode" id="storeModeBadge">Client Mode</span>
+          </section>
+          <div class="store-categories" id="storeCategoriesBar"><button type="button" class="store-chip active" data-cat="الكل • All">الكل • All</button><button type="button" class="store-chip " data-cat="ترفيه ورياضة • Entertainment &amp; Sports">ترفيه ورياضة • Entertainment &amp; Sports</button></div>
+          <div class="store-grid" id="storeAppsGrid">
+        <article class="store-card">
+          <div class="store-card-top"><div class="store-app-icon"><img src="https://i.ibb.co/ymjnghMs/IMG-20261220-WA0009.webp" alt="PIPO"></div><div><div class="store-app-name">PIPO</div><div class="store-app-meta"><span>v1.0.0</span><span>•</span><span>45 MB</span></div></div></div>
+          <p class="store-app-desc">التطبيق بث المباشر والافلام والمسلسلات بجودة عالية</p>
+          <div class="store-card-footer">
+            <button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openStoreDetails('app-1797791613449',true)">تحميل</button>
+            <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="openStoreDetails('app-1797791613449',false)">التفاصيل</button>
+            
+          </div>
+        </article>
+      
         <article class="store-card">
           <div class="store-card-top"><div class="store-app-icon"><img src="https://i.ibb.co/sJQW6tDr/IMG-20261220-WA0002.webp" alt="ULTRA VIP"></div><div><div class="store-app-name">ULTRA VIP</div><div class="store-app-meta"><span>v12.0.0</span><span>•</span><span>62 MB</span></div></div></div>
           <p class="store-app-desc">تطبيق ULTRA VIP الرسمي للبث المباشر والقنوات الرياضية والترفيهية.</p>
           <div class="store-card-footer">
             <button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openStoreDetails('ultra-vip',true)">تحميل</button>
             <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="openStoreDetails('ultra-vip',false)">التفاصيل</button>
-            <span class="store-admin-actions"><button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="openStoreForm('ultra-vip')">تعديل</button><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteStoreApp('ultra-vip')">حذف</button></span>
+            
           </div>
         </article>
       
@@ -1029,19 +1123,34 @@
           <div class="store-card-footer">
             <button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openStoreDetails('tod-player',true)">تحميل</button>
             <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="openStoreDetails('tod-player',false)">التفاصيل</button>
-            <span class="store-admin-actions"><button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="openStoreForm('tod-player')">تعديل</button><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteStoreApp('tod-player')">حذف</button></span>
+            
           </div>
         </article>
       </div>
-      </main>
+        </main>
+      </div>
     </div>
+
+    <footer class="luxury-copyright-footer">
+      <div class="luxury-copyright-inner">
+        <div class="copyright-logo-badge"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE"></div>
+        <div class="copyright-brand-title">YOUNES TECHNIQUE</div>
+        <div class="copyright-sub-line">APPS STORE</div>
+        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — جميع حقوق الحفظ والملكية محفوظة.</div>
+      </div>
+    </footer>
   </section>
 
   <!-- Modals -->
   <div id="storeDetailsModal" class="store-modal-backdrop store-hidden">
     <div class="store-modal">
       <div class="store-modal-header"><h3 id="storeDetailTitle">تفاصيل التطبيق</h3><button type="button" class="store-close-btn" data-store-close="storeDetailsModal">×</button></div>
-      <div id="storeDetailBody"></div>
+      <div id="storeDetailBody">
+        
+        <a class="store-btn store-btn-primary row-btn store-detail-install-btn" href="https://aftvnews.com" target="_blank" rel="noopener">متابعة التحميل والتثبيت</a>
+        <p style="color:var(--text-sub);font-size:13px;">التطبيق بث المباشر والافلام والمسلسلات بجودة عالية</p>
+        <div class="store-shot-preview-wrap"><img id="storeActiveShotPreview" class="store-shot-preview" src="https://i.ibb.co/vCjYx6Kk/IMG-20261220-WA0007.webp" alt="PIPO"></div><div class="store-shots-strip"><img class="store-shot-thumb active" src="https://i.ibb.co/vCjYx6Kk/IMG-20261220-WA0007.webp" onclick="document.getElementById('storeActiveShotPreview').src='https://i.ibb.co/vCjYx6Kk/IMG-20261220-WA0007.webp'"><img class="store-shot-thumb " src="https://i.ibb.co/tymtV9L/IMG-20261220-WA0008.webp" onclick="document.getElementById('storeActiveShotPreview').src='https://i.ibb.co/tymtV9L/IMG-20261220-WA0008.webp'"></div>
+      </div>
       <div class="store-modal-footer"><button type="button" class="store-btn store-btn-outline row-btn" data-store-close="storeDetailsModal">إغلاق</button></div>
     </div>
   </div>
@@ -1049,7 +1158,7 @@
     <div class="store-modal">
       <div class="store-modal-header"><h3>إضافة / تعديل تطبيق</h3><button type="button" class="store-close-btn" data-store-close="storeAppFormModal">×</button></div>
       <form id="storeAppForm">
-        <input type="hidden" id="storeAppId">
+        <input type="hidden" id="storeAppId" value="">
         <div class="store-field"><label for="storeAppName">الاسم</label><input id="storeAppName" type="text" required=""></div>
         <div class="store-field"><label for="storeAppCategory">الفئة</label><select id="storeAppCategory"><option value="ترفيه ورياضة • Entertainment &amp; Sports">ترفيه ورياضة • Entertainment &amp; Sports</option><option value="تواصل اجتماعي • Social">تواصل اجتماعي • Social</option><option value="فيديو وموسيقى • Media">فيديو وموسيقى • Media</option><option value="خرائط وتنقل • Maps &amp; Navigation">خرائط وتنقل • Maps &amp; Navigation</option></select></div>
         <div class="store-field"><label for="storeAppVersion">الإصدار</label><input id="storeAppVersion" type="text" value="1.0.0" required=""></div>
@@ -1102,10 +1211,6 @@
     const DECOY_DURATION_SECONDS = 60;
 
     const TOTD_CUBE_SVG = `<svg viewBox="0 0 64 64" aria-label="TOTD"><defs><linearGradient id="totdGold3d" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient><linearGradient id="totdCubeFace" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#171411"/><stop offset="100%" stop-color="#050606"/></linearGradient></defs><polygon points="32,3 57,17 57,47 32,61 7,47 7,17" fill="#050606" stroke="#e5e7eb" stroke-width="2.6" stroke-linejoin="round"/><polygon points="32,10 50,20 32,30 14,20" fill="url(#totdCubeFace)" stroke="url(#totdGold3d)" stroke-width="1.2" stroke-linejoin="round"/><path d="M23 19 L39 14 M26 23 L42 18" stroke="url(#totdGold3d)" stroke-width="2.2" stroke-linecap="round"/><polygon points="14,20 32,30 32,54 14,44" fill="url(#totdCubeFace)" stroke="url(#totdGold3d)" stroke-width="1.2" stroke-linejoin="round"/><polygon points="50,20 32,30 32,54 50,44" fill="#0b0d0c" stroke="url(#totdGold3d)" stroke-width="1.2" stroke-linejoin="round"/><text x="32" y="41.5" text-anchor="middle" fill="url(#totdGold3d)" stroke="#050606" stroke-width="0.6" paint-order="stroke fill" font-family="Plus Jakarta Sans, Cairo, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.4">TOTD</text></svg>`;
-    const STORE_FALLBACK_SVG = TOTD_CUBE_SVG;
-    const TOD_PLAYER_SCREENSHOTS = ['https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp', 'https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp'];
-    const ULTRA_VIP_ICON = 'https://i.ibb.co/sJQW6tDr/IMG-20261220-WA0002.webp';
-    const ULTRA_VIP_SCREENSHOTS = ['https://i.ibb.co/cpdwxxz/IMG-20261220-WA0001.webp', 'https://i.ibb.co/4g9FGPfS/IMG-20261220-WA0000.webp'];
 
     /*__DEFAULT_PANEL_START__*/
     const DEFAULT_PANEL_DATA = {
@@ -1198,6 +1303,22 @@
     /*__DEFAULT_APPS_START__*/
     const DEFAULT_APPS = [
   {
+    "id": "app-1797791613449",
+    "name": "PIPO",
+    "category": "ترفيه ورياضة • Entertainment & Sports",
+    "version": "1.0.0",
+    "size": "45 MB",
+    "iconUrl": "https://i.ibb.co/ymjnghMs/IMG-20261220-WA0009.webp",
+    "screenshots": [
+      "https://i.ibb.co/vCjYx6Kk/IMG-20261220-WA0007.webp",
+      "https://i.ibb.co/tymtV9L/IMG-20261220-WA0008.webp"
+    ],
+    "svgIcon": "<svg viewBox=\"0 0 64 64\" aria-label=\"TOTD\"><defs><linearGradient id=\"totdGold3d\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#fde68a\"/><stop offset=\"50%\" stop-color=\"#f59e0b\"/><stop offset=\"100%\" stop-color=\"#92400e\"/></linearGradient><linearGradient id=\"totdCubeFace\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#171411\"/><stop offset=\"100%\" stop-color=\"#050606\"/></linearGradient></defs><polygon points=\"32,3 57,17 57,47 32,61 7,47 7,17\" fill=\"#050606\" stroke=\"#e5e7eb\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><polygon points=\"32,10 50,20 32,30 14,20\" fill=\"url(#totdCubeFace)\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M23 19 L39 14 M26 23 L42 18\" stroke=\"url(#totdGold3d)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"14,20 32,30 32,54 14,44\" fill=\"url(#totdCubeFace)\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"50,20 32,30 32,54 50,44\" fill=\"#0b0d0c\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><text x=\"32\" y=\"41.5\" text-anchor=\"middle\" fill=\"url(#totdGold3d)\" stroke=\"#050606\" stroke-width=\"0.6\" paint-order=\"stroke fill\" font-family=\"Plus Jakarta Sans, Cairo, sans-serif\" font-size=\"13.5\" font-weight=\"900\" letter-spacing=\"0.4\">TOTD</text></svg>",
+    "downloadUrl": "https://aftvnews.com",
+    "description": "التطبيق بث المباشر والافلام والمسلسلات بجودة عالية",
+    "downloads": 0
+  },
+  {
     "id": "ultra-vip",
     "name": "ULTRA VIP",
     "category": "ترفيه ورياضة • Entertainment & Sports",
@@ -1208,7 +1329,7 @@
       "https://i.ibb.co/cpdwxxz/IMG-20261220-WA0001.webp",
       "https://i.ibb.co/4g9FGPfS/IMG-20261220-WA0000.webp"
     ],
-    "svgIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#5eeea6\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><path d=\"M8 12h8M12 8v8\"/></svg>",
+    "svgIcon": "<svg viewBox=\"0 0 64 64\" aria-label=\"TOTD\"><defs><linearGradient id=\"totdGold3d\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#fde68a\"/><stop offset=\"50%\" stop-color=\"#f59e0b\"/><stop offset=\"100%\" stop-color=\"#92400e\"/></linearGradient><linearGradient id=\"totdCubeFace\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#171411\"/><stop offset=\"100%\" stop-color=\"#050606\"/></linearGradient></defs><polygon points=\"32,3 57,17 57,47 32,61 7,47 7,17\" fill=\"#050606\" stroke=\"#e5e7eb\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><polygon points=\"32,10 50,20 32,30 14,20\" fill=\"url(#totdCubeFace)\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M23 19 L39 14 M26 23 L42 18\" stroke=\"url(#totdGold3d)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"14,20 32,30 32,54 14,44\" fill=\"url(#totdCubeFace)\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"50,20 32,30 32,54 50,44\" fill=\"#0b0d0c\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><text x=\"32\" y=\"41.5\" text-anchor=\"middle\" fill=\"url(#totdGold3d)\" stroke=\"#050606\" stroke-width=\"0.6\" paint-order=\"stroke fill\" font-family=\"Plus Jakarta Sans, Cairo, sans-serif\" font-size=\"13.5\" font-weight=\"900\" letter-spacing=\"0.4\">TOTD</text></svg>",
     "downloadUrl": "http://go.aftvnews.com/2590694",
     "description": "تطبيق ULTRA VIP الرسمي للبث المباشر والقنوات الرياضية والترفيهية.",
     "downloads": 0
@@ -1224,7 +1345,7 @@
       "https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp",
       "https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp"
     ],
-    "svgIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#5eeea6\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><path d=\"M8 12h8M12 8v8\"/></svg>",
+    "svgIcon": "<svg viewBox=\"0 0 64 64\" aria-label=\"TOTD\"><defs><linearGradient id=\"totdGold3d\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#fde68a\"/><stop offset=\"50%\" stop-color=\"#f59e0b\"/><stop offset=\"100%\" stop-color=\"#92400e\"/></linearGradient><linearGradient id=\"totdCubeFace\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#171411\"/><stop offset=\"100%\" stop-color=\"#050606\"/></linearGradient></defs><polygon points=\"32,3 57,17 57,47 32,61 7,47 7,17\" fill=\"#050606\" stroke=\"#e5e7eb\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><polygon points=\"32,10 50,20 32,30 14,20\" fill=\"url(#totdCubeFace)\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M23 19 L39 14 M26 23 L42 18\" stroke=\"url(#totdGold3d)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"14,20 32,30 32,54 14,44\" fill=\"url(#totdCubeFace)\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><polygon points=\"50,20 32,30 32,54 50,44\" fill=\"#0b0d0c\" stroke=\"url(#totdGold3d)\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><text x=\"32\" y=\"41.5\" text-anchor=\"middle\" fill=\"url(#totdGold3d)\" stroke=\"#050606\" stroke-width=\"0.6\" paint-order=\"stroke fill\" font-family=\"Plus Jakarta Sans, Cairo, sans-serif\" font-size=\"13.5\" font-weight=\"900\" letter-spacing=\"0.4\">TOTD</text></svg>",
     "downloadUrl": "https://www.tod.tv/",
     "description": "مشغل TOD الرسمي لمشاهدة المباريات والأفلام والمسلسلات.",
     "downloads": 0
@@ -1251,7 +1372,7 @@
     const TICKER_SERVICES = [
       { icon: "i-crown", gold: true, frTitle: "Offres PRO 4K & VIP", arTitle: "باقات PRO 4K و VIP", frDesc: "Tarifs flexibles de 1 à 24 mois.", arDesc: "أسعار مرنة من شهر إلى 24 شهراً." },
       { icon: "i-tv", gold: false, frTitle: "Essai Gratuit 24H", arTitle: "تجربة مجانية 24H", frDesc: "Testez avec MAC + Key ou aide directe.", arDesc: "جرّب عبر MAC و Key أو مساعدة فورية." },
-      { icon: "i-download", gold: true, frTitle: "APPS STORE", arTitle: "متجر التطبيقات", frDesc: "Téléchargement direct et aperçu.", arDesc: "تحميل مباشر ومعاينة الصور." }
+      { icon: "i-playstore", gold: true, frTitle: "APPS STORE", arTitle: "متجر التطبيقات", frDesc: "Téléchargement direct et aperçu.", arDesc: "تحميل مباشر ومعاينة الصور." }
     ];
 
     let activeSingleServiceId = null, currentLanguage = "fr", selectedPopularPlan = null, testAppMode = "with_app", toastTimer = null, activeAppIndex = 0, appSwapTimer = null, isPanelClientMode = false;
@@ -1294,9 +1415,7 @@
         document.body.classList.remove('panel-admin-auth', 'locked-gate', 'official-decoy-mode', 'official-decoy-blackout');
         document.body.classList.add('service-unlocked');
         restoreMainWorkspace();
-        if (hash === '#store' || params.get('store') === 'client') {
-          openAppsStorePage();
-        }
+        if (hash === '#store' || params.get('store') === 'client') openAppsStorePage();
       } else {
         const authed = sessionStorage.getItem(PANEL_AUTH_SESSION) === '1';
         if (!authed) {
@@ -1471,17 +1590,13 @@
     }
     function openAppsStorePage() {
       storeState.isClientMode = true; storeState.apps = getStoreAppsList();
-      if (isPanelClientMode && location.hash.toLowerCase() !== '#store') {
-        history.replaceState(null, '', '#store');
-      }
+      if (isPanelClientMode && location.hash.toLowerCase() !== '#store') history.replaceState(null, '', '#store');
       applyStoreLayout(); renderStoreCategories(); renderStoreApps(); document.getElementById('appsStorePage').classList.add('open');
     }
     function closeAppsStorePage(ev) {
       if (ev) ev.preventDefault();
       document.getElementById('appsStorePage').classList.remove('open');
-      if (isPanelClientMode && location.hash.toLowerCase() === '#store') {
-        history.replaceState(null, '', '#c');
-      }
+      if (isPanelClientMode && location.hash.toLowerCase() === '#store') history.replaceState(null, '', '#c');
       restoreMainWorkspace();
     }
     function applyStoreLayout() {
@@ -1580,7 +1695,7 @@
     function renderAppsSpotlight() {
       const items = getStoreAppsList(); if (!items.length) return;
       const app = items[activeAppIndex % items.length];
-      document.getElementById('appsSpotlightStage').innerHTML = `<div class="app-spotlight-card" onclick="openAppsStorePage();setTimeout(()=>openStoreDetails('${app.id}',true),60)"><span class="app-spotlight-thumb">${renderStoreIconHtml(app)}</span><span class="app-spotlight-body"><span class="app-spotlight-top"><span class="app-spotlight-name">${app.name}</span><span class="app-spotlight-counter">${(activeAppIndex % items.length) + 1}/${items.length}</span></span><span class="app-spotlight-meta">${app.category} • ${app.size}</span><span class="app-spotlight-badges"><span class="app-spotlight-code">v${app.version}</span><span class="app-spotlight-source">APPS STORE</span></span></span></div>`;
+      document.getElementById('appsSpotlightStage').innerHTML = `<div class="app-spotlight-card" aria-hidden="true"><span class="app-spotlight-thumb">${renderStoreIconHtml(app)}</span><span class="app-spotlight-body"><span class="app-spotlight-top"><span class="app-spotlight-name">${app.name}</span><span class="app-spotlight-counter">${(activeAppIndex % items.length) + 1}/${items.length}</span></span><span class="app-spotlight-meta">${app.category} • ${app.size}</span><span class="app-spotlight-badges"><span class="app-spotlight-code">v${app.version}</span><span class="app-spotlight-source">APPS STORE</span></span></span></div>`;
     }
     function startAppsSpotlightLoop() { clearInterval(appSwapTimer); renderAppsSpotlight(); appSwapTimer = setInterval(() => { activeAppIndex++; renderAppsSpotlight(); }, 2500); }
     function renderServicesTicker() {
@@ -1652,6 +1767,5 @@
     setInterval(renderPanelClock, 1000);
     window.addEventListener('hashchange', () => { detectPanelClientMode(); syncPanelAdminAuthClass(); });
   </script>
-
 
 </body></html>
