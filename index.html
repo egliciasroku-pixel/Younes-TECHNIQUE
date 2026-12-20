@@ -118,6 +118,20 @@
     body.panel-client-mode #supportModal.open,
     body.panel-client-mode #vendorsModal.open { display: flex !important; }
 
+    /* تكبير أيقونة Play Store للعميل فقط مع بقائها كما هي في رابط الأدمن */
+    body.panel-client-mode .apps-store-btn {
+      height: 38px;
+      padding: 0 11px;
+      gap: 6px;
+      border-radius: 12px;
+      font-size: 9px;
+      box-shadow: 0 8px 22px rgba(43, 196, 120, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    body.panel-client-mode .apps-store-btn .play-mini-ico {
+      width: 19px;
+      height: 19px;
+    }
+
     body.official-decoy-mode:not(.panel-admin-auth):not(.panel-client-mode) #officialGateScreen { display: flex !important; }
     body.official-decoy-blackout:not(.panel-admin-auth):not(.panel-client-mode) #officialGateScreen { display: none !important; }
     body.official-decoy-blackout:not(.panel-admin-auth):not(.panel-client-mode) .official-blackout-screen { display: flex !important; }
@@ -242,7 +256,6 @@
     .admin-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     @media (max-width: 780px) { .admin-grid-2, .admin-grid-3 { grid-template-columns: 1fr; } }
 
-    /* ===== حقوق الحفظ الموحدة والمنظمة مع اللوكو فوقها وبدون كلمة إدارة ===== */
     .luxury-copyright-footer {
       width: 100%;
       margin-top: 24px;
@@ -280,7 +293,6 @@
     .copyright-sub-line { font-size: 11px; font-weight: 700; color: var(--text-sub); }
     .copyright-legal-line { font-size: 10.5px; color: var(--text-dim); }
 
-    /* ===== مجموعة APPS / STORE + زر رجوع واحد برتقالي للإدارة فقط ===== */
     .store-nav-pair { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .apps-store-btn {
       position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -294,10 +306,20 @@
     .apps-store-stack { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; }
 
     .quick-back-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 30px; padding: 0 9px;
-      border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #fcd34d); color: #191202;
-      font-family: inherit; font-size: 9.5px; font-weight: 800; white-space: nowrap; cursor: pointer;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.26);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 14px;
+      border-radius: 12px; background: linear-gradient(135deg, #f59e0b, #fcd34d); color: #191202;
+      font-family: inherit; font-size: 11px; font-weight: 900; white-space: nowrap; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 200ms var(--luxury-ease), box-shadow 200ms var(--luxury-ease);
+    }
+    .quick-back-btn:hover { transform: translateY(-2px); }
+
+    .wa-admin-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 0;
     }
 
     .apps-store-page {
@@ -384,34 +406,36 @@
     .ticker-card-desc { font-size: 11px; font-weight: 600; color: var(--text-sub); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
     .apps-glass-ticker {
-      position: relative; overflow: hidden; border-radius: 20px; padding: 10px 16px; min-height: 122px;
+      position: relative; overflow: hidden; border-radius: 20px; padding: 12px 16px; min-height: 134px;
       background: linear-gradient(135deg, rgba(16, 56, 48, 0.80), rgba(5, 21, 18, 0.95));
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.20);
       display: flex; align-items: center; justify-content: center;
       pointer-events: none; user-select: none; -webkit-user-select: none;
     }
-    .app-spotlight-stage { width: 100%; max-width: 760px; min-height: 98px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .app-spotlight-stage { width: 100%; max-width: 780px; min-height: 106px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
     .app-spotlight-card {
-      position: relative; overflow: hidden; width: 100%; min-height: 98px; padding: 10px 16px 10px 11px; border-radius: 16px;
+      position: relative; overflow: hidden; width: 100%; min-height: 106px; padding: 12px 18px 12px 12px; border-radius: 16px;
       background: linear-gradient(145deg, rgba(22, 74, 63, 0.76), rgba(6, 23, 19, 0.95));
-      display: flex; align-items: center; gap: 14px; cursor: default; pointer-events: none;
+      display: flex; align-items: center; gap: 16px; cursor: default; pointer-events: none;
       animation: appLuxEnter 520ms var(--luxury-ease) both;
     }
     @keyframes appLuxEnter { 0% { opacity: 0; transform: translateY(12px) scale(0.965); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-    .app-spotlight-thumb { width: 92px; height: 78px; border-radius: 14px; overflow: hidden; flex-shrink: 0; background: #03120f; display: grid; place-items: center; }
+    .app-spotlight-thumb {
+      width: 108px; height: 92px; border-radius: 16px; overflow: hidden; flex-shrink: 0;
+      background: linear-gradient(145deg, rgba(12, 42, 36, 0.95), rgba(3, 18, 15, 0.98));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(94, 238, 166, 0.22);
+      display: grid; place-items: center;
+    }
     .app-spotlight-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .app-spotlight-thumb svg { width: 64px; height: 64px; }
-    .app-spotlight-body { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; flex: 1 1 auto; }
+    .app-spotlight-thumb svg { width: 78px; height: 78px; }
+    .app-spotlight-body { display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; flex: 1 1 auto; }
     .app-spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .app-spotlight-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-spotlight-name { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.3px; }
     .app-spotlight-counter { font-size: 10.5px; font-weight: 800; color: var(--mint-bright); background: rgba(43, 196, 120, 0.14); padding: 2px 8px; border-radius: 999px; }
     .app-spotlight-meta { font-size: 11px; font-weight: 700; color: var(--text-sub); }
     .app-spotlight-badges { display: flex; gap: 6px; flex-wrap: wrap; }
     .app-spotlight-code { padding: 2px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.16); color: var(--amber-bright); font-size: 10.5px; font-weight: 800; }
     .app-spotlight-source { padding: 2px 8px; border-radius: 6px; background: rgba(43, 196, 120, 0.16); color: var(--mint-bright); font-size: 10px; font-weight: 800; }
-    .app-spotlight-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: rgba(255, 255, 255, 0.06); }
-    .app-spotlight-progress-bar { height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--mint), var(--mint-bright), var(--amber-bright)); animation: appProgress2s 2500ms linear infinite; }
-    @keyframes appProgress2s { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 
     .services-intro-guide { background: var(--card-grad); border-radius: var(--r-lg); padding: 12px 16px; margin-bottom: 12px; box-shadow: var(--card-shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .services-guide-lead { margin: 0; font-size: 12px; font-weight: 700; color: var(--text-sub); }
@@ -485,7 +509,16 @@
     .nav-links a, .nav-links button.nav-link-btn { display: inline-flex; align-items: center; gap: 4px; height: 28px; background: rgba(255, 255, 255, 0.03); font-family: inherit; font-size: 10.5px; font-weight: 700; color: var(--text-sub); cursor: pointer; padding: 0 8px; border-radius: 9px; white-space: nowrap; }
     .nav-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 999px; font-family: inherit; font-size: 10px; font-weight: 800; white-space: nowrap; cursor: pointer; background: rgba(14, 46, 39, 0.72); color: var(--text-main); }
-    .pill-btn.lang-switch { color: var(--mint-bright); background: rgba(43, 196, 120, 0.16); }
+    .pill-btn.lang-switch {
+      height: 36px;
+      padding: 0 15px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      color: var(--mint-bright);
+      background: linear-gradient(135deg, rgba(43, 196, 120, 0.28), rgba(10, 44, 36, 0.94));
+      box-shadow: 0 6px 18px rgba(43, 196, 120, 0.22), inset 0 1px 0 rgba(94, 238, 166, 0.35);
+    }
 
     @media (max-width: 900px) { .nav-links { display: none; } .clock-date-hide { display: none; } }
     @media (max-width: 540px) { .clock-group { display: none; } }
@@ -496,7 +529,7 @@
     .hero-welcome-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 22px; border-radius: 20px; background: linear-gradient(145deg, rgba(16, 56, 48, 0.80), rgba(5, 20, 17, 0.94)); box-shadow: var(--card-shadow); }
     .hero-glass-badge { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 20px; border-radius: 14px; background: linear-gradient(135deg, rgba(94, 238, 166, 0.24), rgba(10, 38, 32, 0.78)); font-size: clamp(1.15rem, 2.4vw, 1.55rem); font-weight: 800; }
     .hero-glass-line2 { color: var(--mint-bright); letter-spacing: 0.8px; }
-    .hero-desc { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-sub); max-width: 640px; }
+    .hero-desc { margin: 0; font-size: 13px; font-weight: 600; color: var(--text-sub); max-width: 680px; }
     .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: linear-gradient(135deg, var(--mint), var(--mint-bright)); color: #041810; border-radius: var(--r-md); padding: 9px 15px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
 
     .popular-cards-row { display: grid; grid-template-columns: minmax(220px, 270px) minmax(0, 1fr); gap: 12px; }
@@ -522,12 +555,12 @@
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(94, 238, 166, 0.22);
       display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
-    .sub-wa-content { max-width: 540px; display: flex; flex-direction: column; gap: 5px; }
+    .sub-wa-content { max-width: 580px; display: flex; flex-direction: column; gap: 5px; }
     .sub-wa-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--amber-bright); letter-spacing: 0.5px; }
     .sub-wa-heading { margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main); }
     .sub-wa-paragraph { margin: 0; font-size: 12px; color: var(--text-sub); line-height: 1.65; }
 
-    .wa-dual-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .wa-dual-actions { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
     @media (max-width: 600px) { .wa-dual-actions { width: 100%; flex-direction: column; align-items: stretch; } }
 
     .wa-lux-trigger { display: inline-flex; align-items: center; gap: 10px; border-radius: 16px; font-family: inherit; cursor: pointer; text-align: start; transition: transform 200ms var(--luxury-ease), box-shadow 200ms var(--luxury-ease); }
@@ -622,20 +655,20 @@
           <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE" class="gate-logo">
           <div class="gate-brand">YOUNES <span>TECHNIQUE</span></div>
         </div>
-        <button type="button" class="pill-btn lang-switch" onclick="changeLanguage()"><span class="js-lang-label">AR</span></button>
+        <button type="button" class="pill-btn lang-switch" onclick="changeLanguage()"><span class="js-lang-label">FR / AR</span></button>
       </div>
       <div class="decoy-status-bar">
         <span>PORTAL VERIFICATION</span>
         <span id="decoyCountdownText">00:56</span>
       </div>
-      <h1 class="official-gate-login-title">بوابة الدخول الآمنة</h1>
-      <p class="official-gate-login-sub">سجّل الدخول للوصول إلى الإدارة واللوحة و APPS STORE</p>
-      <div id="officialGateLoginError" class="store-error-msg store-hidden">بيانات الدخول غير صحيحة</div>
+      <h1 class="official-gate-login-title">Portail sécurisé • بوابة الدخول الآمنة</h1>
+      <p class="official-gate-login-sub">Connectez-vous pour accéder à l'administration, au tableau et à APPS STORE • سجّل الدخول للوصول إلى الإدارة واللوحة و APPS STORE</p>
+      <div id="officialGateLoginError" class="store-error-msg store-hidden">Identifiants invalides • بيانات الدخول غير صحيحة</div>
       <div class="official-gate-login-grid">
         <input id="officialGateUser" type="text" placeholder="Username" autocomplete="username" required="">
         <input id="officialGatePass" type="password" placeholder="Password" autocomplete="current-password" required="">
       </div>
-      <button type="submit" class="store-btn store-btn-primary" style="width:100%;padding:11px;font-size:13px;">تسجيل الدخول</button>
+      <button type="submit" class="store-btn store-btn-primary" style="width:100%;padding:11px;font-size:13px;">Connexion • تسجيل الدخول</button>
     </form>
   </div>
 
@@ -655,9 +688,6 @@
                 <span>STORE</span>
               </span>
             </button>
-            <button type="button" class="quick-back-btn admin-only-back" onclick="openPanelAdminDashboard()">
-              <span>← رجوع</span>
-            </button>
           </div>
           <div class="clock-group">
             <svg class="ico" style="width:10px;height:10px;color:var(--mint-bright)"><use href="#i-clock"></use></svg>
@@ -667,13 +697,13 @@
           </div>
         </div>
         <nav class="nav-links">
-          <a href="#top" onclick="returnToMainMenu(event)"><svg class="ico"><use href="#i-home"></use></svg><span>Accueil</span></a>
+          <a href="#top" onclick="returnToMainMenu(event)"><svg class="ico"><use href="#i-home"></use></svg><span>Accueil • الرئيسية</span></a>
           <button type="button" class="nav-link-btn" onclick="openAppsStorePage()"><svg class="ico"><use href="#i-playstore"></use></svg><span>APPS STORE</span></button>
-          <button type="button" class="nav-link-btn" onclick="openVendorsModal()"><svg class="ico"><use href="#i-users"></use></svg><span>Crédit Revendeurs</span></button>
-          <button type="button" class="nav-link-btn" onclick="openSupportModal()"><svg class="ico"><use href="#i-headset"></use></svg><span>Support</span></button>
+          <button type="button" class="nav-link-btn" onclick="openVendorsModal()"><svg class="ico"><use href="#i-users"></use></svg><span>Crédit Revendeurs • شحن</span></button>
+          <button type="button" class="nav-link-btn" onclick="openSupportModal()"><svg class="ico"><use href="#i-headset"></use></svg><span>Support • الدعم</span></button>
         </nav>
         <div class="nav-actions">
-          <button type="button" class="pill-btn lang-switch" id="languageBtn" onclick="changeLanguage()"><span class="js-lang-label">AR</span></button>
+          <button type="button" class="pill-btn lang-switch" id="languageBtn" onclick="changeLanguage()"><span class="js-lang-label">FR / AR</span></button>
         </div>
       </div>
     </header>
@@ -687,46 +717,45 @@
         <div class="hero-grid">
           <div class="hero-welcome-card">
             <h1 class="hero-glass-badge"><span class="hero-glass-line1">Bienvenue sur notre service d'abonnement</span><span class="hero-glass-line2">IPTV</span></h1>
-            <p class="hero-desc">Bienvenue chez Younes Technique. Retrouvez nos offres IPTV, l'activation rapide, APPS STORE et l'espace revendeurs dans un tableau clair et réactif.</p>
+            <p class="hero-desc">Bienvenue chez Younes Technique. Retrouvez nos offres IPTV, l'activation rapide, APPS STORE et l'espace revendeurs • مرحباً بكم في يونس تكنيك، اكتشفوا باقات IPTV والتفعيل السريع ومتجر التطبيقات وفضاء الموزعين.</p>
           </div>
           <div class="apps-glass-ticker" role="region" aria-label="Applications Store Spotlight" aria-disabled="true">
             <div id="appsSpotlightStage" class="app-spotlight-stage"></div>
-            <div class="app-spotlight-progress"><div id="appSpotlightProgressBar" class="app-spotlight-progress-bar"></div></div>
           </div>
         </div>
 
         <div class="services-intro-guide">
-          <p class="services-guide-lead">جميع الخدمات في تصميم مربع موحد ومصغر — اضغط على أي بطاقة لفتحها مباشرة.</p>
-          <p class="services-guide-cta"><svg class="ico"><use href="#i-play"></use></svg><span>Accès instantané</span></p>
+          <p class="services-guide-lead">Tous les services en cartes carrées — جميع الخدمات في تصميم مربع موحد، اضغط على أي بطاقة لفتحها مباشرة.</p>
+          <p class="services-guide-cta"><svg class="ico"><use href="#i-play"></use></svg><span>Accès instantané • دخول فوري</span></p>
         </div>
 
         <div id="servicesSquareGrid" class="services-square-grid">
           <button type="button" class="service-square-card" onclick="enterSingleService('popular_offers')">
             <span class="service-square-icon gold"><svg class="ico-lg"><use href="#i-tag"></use></svg></span>
-            <h3 class="service-square-title" data-svc-title="popular_offers">Les services plus demandés</h3>
-            <p class="service-square-sub" data-svc-sub="popular_offers">Tarifs PRO 4K &amp; VIP</p>
-            <span class="service-square-pill">Ouvrir</span>
+            <h3 class="service-square-title" data-svc-title="popular_offers">Les services plus demandés • الأكثر طلباً</h3>
+            <p class="service-square-sub" data-svc-sub="popular_offers">Tarifs PRO 4K &amp; VIP • أسعار الباقات</p>
+            <span class="service-square-pill">Ouvrir • فتح</span>
           </button>
 
           <button type="button" class="service-square-card" onclick="enterSingleService('test_24h')">
             <span class="service-square-icon"><svg class="ico-lg"><use href="#i-tv"></use></svg></span>
-            <h3 class="service-square-title" data-svc-title="test_24h">TEST IPTV 24H</h3>
-            <p class="service-square-sub" data-svc-sub="test_24h">Essai gratuit rapide</p>
-            <span class="service-square-pill">Ouvrir</span>
+            <h3 class="service-square-title" data-svc-title="test_24h">TEST IPTV 24H • تجربة 24 ساعة</h3>
+            <p class="service-square-sub" data-svc-sub="test_24h">Essai gratuit rapide • تجربة مجانية</p>
+            <span class="service-square-pill">Ouvrir • فتح</span>
           </button>
 
           <button type="button" class="service-square-card" onclick="enterSingleService('subscription_box')">
             <span class="service-square-icon gold"><svg class="ico-lg"><use href="#i-crown"></use></svg></span>
-            <h3 class="service-square-title" data-svc-title="subscription_box">Activation</h3>
-            <p class="service-square-sub" data-svc-sub="subscription_box">Offres &amp; durées</p>
-            <span class="service-square-pill">Ouvrir</span>
+            <h3 class="service-square-title" data-svc-title="subscription_box">Activation • تفعيل الاشتراك</h3>
+            <p class="service-square-sub" data-svc-sub="subscription_box">Offres &amp; durées • الباقات والمدد</p>
+            <span class="service-square-pill">Ouvrir • فتح</span>
           </button>
 
           <button type="button" class="service-square-card" onclick="enterSingleService('reseller_panels')">
             <span class="service-square-icon"><svg class="ico-lg"><use href="#i-layers"></use></svg></span>
-            <h3 class="service-square-title" data-svc-title="reseller_panels">Panels Revendeurs</h3>
-            <p class="service-square-sub" data-svc-sub="reseller_panels">Accès &amp; crédit</p>
-            <span class="service-square-pill">Ouvrir</span>
+            <h3 class="service-square-title" data-svc-title="reseller_panels">Panels Revendeurs • لوحات الموزعين</h3>
+            <p class="service-square-sub" data-svc-sub="reseller_panels">Accès &amp; crédit • دخول وشحن</p>
+            <span class="service-square-pill">Ouvrir • فتح</span>
           </button>
         </div>
 
@@ -735,8 +764,8 @@
             <div class="service-focus-top-row">
               <span class="service-focus-badge-title"><svg class="ico"><use href="#i-sparkles"></use></svg><span class="js-active-service-title"></span></span>
               <div class="service-nav-btns">
-                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services</button>
-                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil</button>
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services • رجوع</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil • الرئيسية</button>
               </div>
             </div>
             <p class="service-focus-desc js-active-service-desc"></p>
@@ -752,7 +781,7 @@
             <div class="subscriptions-table-card">
               <h3 id="selectedPopularServiceTitle" style="margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--mint-bright);">PRO 4K — Abonnements</h3>
               <table class="duration-table">
-                <thead><tr><th>Durée</th><th>Tarif</th><th>Action</th></tr></thead>
+                <thead><tr><th>Durée • المدة</th><th>Tarif • السعر</th><th>Action</th></tr></thead>
                 <tbody id="popularTableBody"></tbody>
               </table>
             </div>
@@ -764,26 +793,26 @@
             <div class="service-focus-top-row">
               <span class="service-focus-badge-title"><span class="js-active-service-title"></span></span>
               <div class="service-nav-btns">
-                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services</button>
-                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil</button>
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services • رجوع</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil • الرئيسية</button>
               </div>
             </div>
             <p class="service-focus-desc js-active-service-desc"></p>
           </div>
           <div class="panel-card">
             <div class="player-mode-stack">
-              <button type="button" class="player-mode-btn active" id="modeWithAppBtn" onclick="setTestAppMode('with_app')"><span>AVEC APPLICATION</span><span class="mode-check"></span></button>
-              <button type="button" class="player-mode-btn" id="modeWithoutAppBtn" onclick="setTestAppMode('without_app')"><span>SANS APPLICATION</span><span class="mode-check"></span></button>
+              <button type="button" class="player-mode-btn active" id="modeWithAppBtn" onclick="setTestAppMode('with_app')"><span>AVEC APPLICATION • بتطبيق</span><span class="mode-check"></span></button>
+              <button type="button" class="player-mode-btn" id="modeWithoutAppBtn" onclick="setTestAppMode('without_app')"><span>SANS APPLICATION • بدون تطبيق</span><span class="mode-check"></span></button>
             </div>
             <div class="test-creds-box" id="testWithAppBox">
-              <div class="form-row"><label for="testAppName">NOM DE L'APPLICATION</label><input type="text" id="testAppName"></div>
+              <div class="form-row"><label for="testAppName">NOM DE L'APPLICATION • اسم التطبيق</label><input type="text" id="testAppName"></div>
               <div class="creds-grid">
                 <div class="form-row"><label for="testMac">ADRESSE MAC</label><input type="text" id="testMac" oninput="this.value=this.value.toUpperCase()"></div>
                 <div class="form-row"><label for="testKey">CLÉ (KEY)</label><input type="text" id="testKey"></div>
               </div>
             </div>
-            <div class="no-app-note" id="testWithoutAppBox" style="display:none;">Cliquez ci-dessous pour nous contacter.</div>
-            <button type="button" class="btn-primary" style="width:100%;" onclick="sendTest()">DEMANDER MON TEST 24H</button>
+            <div class="no-app-note" id="testWithoutAppBox" style="display:none;">Cliquez ci-dessous pour nous contacter • اضغط بالأسفل للتواصل معنا.</div>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="sendTest()">DEMANDER MON TEST 24H • طلب التجربة</button>
           </div>
         </div>
 
@@ -792,23 +821,23 @@
             <div class="service-focus-top-row">
               <span class="service-focus-badge-title"><span class="js-active-service-title"></span></span>
               <div class="service-nav-btns">
-                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services</button>
-                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil</button>
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services • رجوع</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil • الرئيسية</button>
               </div>
             </div>
             <p class="service-focus-desc js-active-service-desc"></p>
           </div>
           <div class="panel-card">
-            <div class="form-row"><label for="subOffer">CHOISIR L'OFFRE</label><select id="subOffer" onchange="syncDurationOptionsForOffer('subOffer','duration')"><option value="PRO 4K" selected="">PRO 4K</option><option value="PREMIUM VIP">PREMIUM VIP</option></select></div>
-            <div class="form-row"><label for="duration">CHOISIR LA DURÉE</label><select id="duration" onchange="updateFormPriceHint('subOffer','duration')"></select></div>
+            <div class="form-row"><label for="subOffer">CHOISIR L'OFFRE • اختر الباقة</label><select id="subOffer" onchange="syncDurationOptionsForOffer('subOffer','duration')"><option value="PRO 4K" selected="">PRO 4K</option><option value="PREMIUM VIP">PREMIUM VIP</option></select></div>
+            <div class="form-row"><label for="duration">CHOISIR LA DURÉE • اختر المدة</label><select id="duration" onchange="updateFormPriceHint('subOffer','duration')"></select></div>
             <div class="sub-details-card">
               <div class="sub-details-grid">
-                <div class="sub-detail-cell"><div class="sub-detail-lbl">Offre</div><div id="formDetailOffer" class="sub-detail-val">PRO 4K</div></div>
-                <div class="sub-detail-cell"><div class="sub-detail-lbl">Durée</div><div id="formDetailDuration" class="sub-detail-val">1 mois</div></div>
-                <div class="sub-detail-cell"><div class="sub-detail-lbl">Tarif</div><div id="formDetailPrice" class="sub-detail-val price">10€</div></div>
+                <div class="sub-detail-cell"><div class="sub-detail-lbl">Offre • الباقة</div><div id="formDetailOffer" class="sub-detail-val">PRO 4K</div></div>
+                <div class="sub-detail-cell"><div class="sub-detail-lbl">Durée • المدة</div><div id="formDetailDuration" class="sub-detail-val">1 mois</div></div>
+                <div class="sub-detail-cell"><div class="sub-detail-lbl">Tarif • السعر</div><div id="formDetailPrice" class="sub-detail-val price">10€</div></div>
               </div>
             </div>
-            <button type="button" class="btn-primary" style="width:100%;" onclick="sendSubscription('subOffer','duration')">DEMANDER L'ACTIVATION</button>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="sendSubscription('subOffer','duration')">DEMANDER L'ACTIVATION • طلب التفعيل</button>
           </div>
         </div>
 
@@ -817,8 +846,8 @@
             <div class="service-focus-top-row">
               <span class="service-focus-badge-title"><span class="js-active-service-title"></span></span>
               <div class="service-nav-btns">
-                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services</button>
-                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil</button>
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()">Retour aux services • رجوع</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()">Accueil • الرئيسية</button>
               </div>
             </div>
             <p class="service-focus-desc js-active-service-desc"></p>
@@ -826,8 +855,8 @@
           <div class="panel-card">
             <div class="panels-mini-grid" id="resellerPanelsList"></div>
             <div class="credit-cta-bar">
-              <div class="credit-cta-text"><span class="credit-cta-title">Demande de Crédit Revendeurs</span><span class="credit-cta-sub">Recharge rapide via WhatsApp</span></div>
-              <button type="button" class="btn-credit-lux" onclick="openVendorsModal()">Demander Crédit</button>
+              <div class="credit-cta-text"><span class="credit-cta-title">Demande de Crédit Revendeurs • طلب رصيد الموزعين</span><span class="credit-cta-sub">Recharge rapide via WhatsApp • شحن سريع عبر واتساب</span></div>
+              <button type="button" class="btn-credit-lux" onclick="openVendorsModal()">Demander Crédit • شحن</button>
             </div>
           </div>
         </div>
@@ -838,26 +867,31 @@
       <div class="container">
         <div class="sub-wa-showcase">
           <div class="sub-wa-content">
-            <span class="sub-wa-kicker">SUPPORT &amp; ASSISTANCE</span>
-            <h2 class="sub-wa-heading">تواصل مباشر للتجربة والتفعيل</h2>
-            <p class="sub-wa-paragraph">للتجربة المجانية وتفعيل الاشتراكات اليومية، تواصل مع <strong>Support الدعم التقني</strong><span class="admin-only-wa">، وللملفات الخاصة والشراكات تواصل مع <strong>الدعم الفني لصاحب الإدارة العامة</strong></span>.</p>
+            <span class="sub-wa-kicker">SUPPORT &amp; ASSISTANCE • الدعم والمساعدة</span>
+            <h2 class="sub-wa-heading">Contact direct pour essai &amp; activation • تواصل مباشر للتجربة والتفعيل</h2>
+            <p class="sub-wa-paragraph">Pour l'essai gratuit et l'activation quotidienne, contactez le <strong>Support Technique</strong> • للتجربة المجانية وتفعيل الاشتراكات اليومية، تواصل مع الدعم التقني<span class="admin-only-wa">، et pour les dossiers spéciaux contactez la <strong>Direction Générale • الإدارة العامة</strong></span>.</p>
           </div>
           <div class="wa-dual-actions">
             <button type="button" class="wa-lux-trigger support-wa" onclick="openSupportTechWhatsApp()">
               <span class="wa-lux-icon-ring"><svg viewBox="0 0 32 32"><use href="#i-whatsapp-official"></use></svg></span>
               <span class="wa-btn-meta">
-                <span class="wa-btn-role">Support — تجربة وتفعيل</span>
+                <span class="wa-btn-role">Support — Essai &amp; Activation</span>
                 <span class="wa-btn-num">+212 633-808739</span>
               </span>
             </button>
 
-            <button type="button" class="wa-lux-trigger admin-wa admin-only-wa" onclick="openGeneralAdminWhatsApp()">
-              <span class="wa-lux-icon-ring"><svg viewBox="0 0 32 32"><use href="#i-whatsapp-official"></use></svg></span>
-              <span class="wa-btn-meta">
-                <span class="wa-btn-role">الإدارة العامة</span>
-                <span class="wa-btn-num">+212 650-443149</span>
-              </span>
-            </button>
+            <div class="wa-admin-stack admin-only-wa">
+              <button type="button" class="wa-lux-trigger admin-wa" onclick="openGeneralAdminWhatsApp()">
+                <span class="wa-lux-icon-ring"><svg viewBox="0 0 32 32"><use href="#i-whatsapp-official"></use></svg></span>
+                <span class="wa-btn-meta">
+                  <span class="wa-btn-role">Direction Générale • الإدارة العامة</span>
+                  <span class="wa-btn-num">+212 650-443149</span>
+                </span>
+              </button>
+              <button type="button" class="quick-back-btn admin-only-back" onclick="openPanelAdminDashboard()">
+                <span>← Retour à l'administration • رجوع إلى الإدارة</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -868,7 +902,7 @@
         <div class="copyright-logo-badge"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE"></div>
         <div class="copyright-brand-title">YOUNES TECHNIQUE</div>
         <div class="copyright-sub-line">SERVICES IPTV — ACTIVATION — ASSISTANCE PLAYLIST</div>
-        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — جميع حقوق الحفظ والملكية محفوظة.</div>
+        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — Tous droits réservés • جميع حقوق الحفظ والملكية محفوظة.</div>
       </div>
     </footer>
   </div>
@@ -880,8 +914,8 @@
         <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="شعار YOUNES TECHNIQUE" class="admin-glass-logo-img">
       </div>
       <button type="button" id="btnOpenAdminVault" class="admin-enter-hero-btn" onclick="toggleAdminVault(true)">
-        <span class="admin-enter-hero-title">الدخول إلى الإدارة</span>
-        <span class="admin-enter-hero-sub">YOUNES TECHNIQUE • اضغط لإظهار أدوات الإدارة</span>
+        <span class="admin-enter-hero-title">Administration • الدخول إلى الإدارة</span>
+        <span class="admin-enter-hero-sub">YOUNES TECHNIQUE • Cliquez pour afficher les outils</span>
       </button>
     </div>
 
@@ -890,66 +924,66 @@
         <div style="display:flex;align-items:center;gap:10px;">
           <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo" style="width:60px;height:36px;border-radius:9px;object-fit:contain;background:#050807;">
           <div>
-            <strong style="color:var(--mint-bright);font-size:15px;">إدارة YOUNES TECHNIQUE</strong>
+            <strong style="color:var(--mint-bright);font-size:15px;">Administration • إدارة YOUNES TECHNIQUE</strong>
             <div style="font-size:11px;color:var(--text-dim);">اضغط على أي بطاقة مربعة لإظهار محتواها</div>
           </div>
         </div>
-        <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="toggleAdminVault(false)">إخفاء الإدارة</button>
+        <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="toggleAdminVault(false)">Masquer • إخفاء</button>
       </div>
 
       <div class="admin-squares-grid">
         <button type="button" class="admin-square-tile gold" onclick="requestGithubCodeCopy()">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-code"></use></svg></span>
-          <span class="admin-tile-label">نسخ كود GitHub</span>
+          <span class="admin-tile-label">Code GitHub • نسخ الكود</span>
           <span class="admin-tile-hint">محمي بكلمة سر</span>
         </button>
 
         <button type="button" class="admin-square-tile" onclick="openPanelClientLinkModal()">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-link"></use></svg></span>
-          <span class="admin-tile-label">رابط عميل قصير</span>
+          <span class="admin-tile-label">Lien Client • رابط عميل قصير</span>
           <span class="admin-tile-hint">توليد ومشاركة</span>
         </button>
 
         <button type="button" class="admin-square-tile gold" onclick="enterPanelAsAdmin()">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-home"></use></svg></span>
-          <span class="admin-tile-label">دخول اللوحة</span>
+          <span class="admin-tile-label">Tableau • دخول اللوحة</span>
           <span class="admin-tile-hint">واجهة الخدمات</span>
         </button>
 
         <button type="button" class="admin-square-tile" onclick="openStoreAdminFromPanel()">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-playstore"></use></svg></span>
-          <span class="admin-tile-label">إدارة المتجر</span>
+          <span class="admin-tile-label">Store • إدارة المتجر</span>
           <span class="admin-tile-hint">APPS STORE</span>
         </button>
 
         <button type="button" class="admin-square-tile" data-admin-card="offers" onclick="openAdminSectionCard('offers')">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-tag"></use></svg></span>
-          <span class="admin-tile-label">الباقات والأسعار</span>
+          <span class="admin-tile-label">Offres • الباقات والأسعار</span>
           <span class="admin-tile-hint">إضافة وتعديل</span>
         </button>
 
         <button type="button" class="admin-square-tile" data-admin-card="panels" onclick="openAdminSectionCard('panels')">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-layers"></use></svg></span>
-          <span class="admin-tile-label">لوحات الموزعين</span>
+          <span class="admin-tile-label">Panels • لوحات الموزعين</span>
           <span class="admin-tile-hint">إدارة الروابط</span>
         </button>
 
         <button type="button" class="admin-square-tile gold" data-admin-card="settings" onclick="openAdminSectionCard('settings')">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-settings"></use></svg></span>
-          <span class="admin-tile-label">الإعدادات والأمان</span>
+          <span class="admin-tile-label">Sécurité • الإعدادات والأمان</span>
           <span class="admin-tile-hint">واتساب والدخول</span>
         </button>
 
         <button type="button" class="admin-square-tile danger" onclick="logoutPanelAdmin()">
           <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-logout"></use></svg></span>
-          <span class="admin-tile-label">خروج</span>
+          <span class="admin-tile-label">Déconnexion • خروج</span>
           <span class="admin-tile-hint">إغلاق الجلسة</span>
         </button>
       </div>
 
       <div id="adminTabOffers" class="admin-card store-hidden">
         <div class="data-modal-head">
-          <h3 style="margin:0;color:var(--mint-bright);">إضافة / تحديث باقة</h3>
+          <h3 style="margin:0;color:var(--mint-bright);">Offres • إضافة / تحديث باقة</h3>
           <button type="button" class="data-modal-close" onclick="closeAdminSectionCards()">إخفاء</button>
         </div>
         <div class="admin-grid-3">
@@ -957,13 +991,13 @@
           <div class="form-row"><label>المدة (أشهر)</label><input type="number" id="admOfferMonths" min="1" value="1"></div>
           <div class="form-row"><label>السعر</label><input type="text" id="admOfferPrice" placeholder="10€"></div>
         </div>
-        <button type="button" class="btn-primary" onclick="saveOfferFromAdmin()">حفظ الباقة</button>
+        <button type="button" class="btn-primary" onclick="saveOfferFromAdmin()">Enregistrer • حفظ الباقة</button>
         <div id="adminOffersPreview" style="margin-top:12px;"></div>
       </div>
 
       <div id="adminTabPanels" class="admin-card store-hidden">
         <div class="data-modal-head">
-          <h3 style="margin:0;color:var(--mint-bright);">إضافة / تحديث لوحة موزع</h3>
+          <h3 style="margin:0;color:var(--mint-bright);">Panels • إضافة / تحديث لوحة موزع</h3>
           <button type="button" class="data-modal-close" onclick="closeAdminSectionCards()">إخفاء</button>
         </div>
         <div class="admin-grid-3">
@@ -971,13 +1005,13 @@
           <div class="form-row"><label>الوصف</label><input type="text" id="admPanelSub" placeholder="Panel Eagle 4K"></div>
           <div class="form-row"><label>الرابط</label><input type="url" id="admPanelUrl" placeholder="https://..."></div>
         </div>
-        <button type="button" class="btn-primary" onclick="savePanelFromAdmin()">حفظ اللوحة</button>
+        <button type="button" class="btn-primary" onclick="savePanelFromAdmin()">Enregistrer • حفظ اللوحة</button>
         <div id="adminPanelsPreview" style="margin-top:12px;"></div>
       </div>
 
       <div id="adminTabSettings" class="admin-card store-hidden">
         <div class="data-modal-head">
-          <h3 style="margin:0;color:var(--mint-bright);">إعدادات واتساب وكلمة مرور الإدارة</h3>
+          <h3 style="margin:0;color:var(--mint-bright);">Paramètres • إعدادات واتساب والدخول</h3>
           <button type="button" class="data-modal-close" onclick="closeAdminSectionCards()">إخفاء</button>
         </div>
         <div class="admin-grid-2">
@@ -988,8 +1022,8 @@
           <div class="form-row"><label>كلمة مرور الإدارة</label><input type="password" id="admAuthPass"></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-primary" onclick="saveAdminSettings()">حفظ الإعدادات</button>
-          <button type="button" class="store-btn store-btn-danger row-btn" onclick="resetPanelData()">استعادة الافتراضي</button>
+          <button type="button" class="btn-primary" onclick="saveAdminSettings()">Enregistrer • حفظ الإعدادات</button>
+          <button type="button" class="store-btn store-btn-danger row-btn" onclick="resetPanelData()">Réinitialiser • استعادة</button>
         </div>
       </div>
     </div>
@@ -998,7 +1032,7 @@
       <div class="luxury-copyright-inner">
         <div class="copyright-logo-badge"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE"></div>
         <div class="copyright-brand-title">YOUNES TECHNIQUE</div>
-        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — جميع حقوق الحفظ والملكية محفوظة.</div>
+        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — Tous droits réservés • جميع حقوق الحفظ والملكية محفوظة.</div>
       </div>
     </footer>
   </section>
@@ -1007,19 +1041,19 @@
   <div id="githubCopyPassModal" class="store-modal-backdrop store-hidden">
     <div class="store-modal" style="max-width:380px;">
       <div class="store-modal-header">
-        <h3>تأكيد نسخ كود GitHub</h3>
+        <h3>Confirmation • تأكيد نسخ كود GitHub</h3>
         <button type="button" class="store-close-btn" data-store-close="githubCopyPassModal">×</button>
       </div>
       <form id="githubCopyPassForm">
-        <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">أدخل كلمة السر لنسخ الكود الكامل الخاص بـ GitHub.</p>
-        <div id="githubCopyPassError" class="store-error-msg store-hidden">كلمة السر غير صحيحة</div>
+        <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">Entrez le mot de passe • أدخل كلمة السر لنسخ الكود الكامل الخاص بـ GitHub.</p>
+        <div id="githubCopyPassError" class="store-error-msg store-hidden">Mot de passe incorrect • كلمة السر غير صحيحة</div>
         <div class="store-field">
-          <label for="githubCopyPassInput">كلمة السر</label>
+          <label for="githubCopyPassInput">Mot de passe • كلمة السر</label>
           <input id="githubCopyPassInput" type="password" autocomplete="off" required="">
         </div>
         <div class="store-modal-footer">
-          <button type="button" class="store-btn store-btn-outline row-btn" data-store-close="githubCopyPassModal">إلغاء</button>
-          <button type="submit" class="store-btn store-btn-primary row-btn">تأكيد ونسخ</button>
+          <button type="button" class="store-btn store-btn-outline row-btn" data-store-close="githubCopyPassModal">Annuler • إلغاء</button>
+          <button type="submit" class="store-btn store-btn-primary row-btn">Confirmer • تأكيد ونسخ</button>
         </div>
       </form>
     </div>
@@ -1028,14 +1062,14 @@
   <div id="panelAdminLoginModal" class="store-modal-backdrop store-hidden">
     <div class="store-modal" style="max-width:380px;">
       <div class="store-modal-header">
-        <h3>بوابة دخول إدارة اللوحة</h3>
+        <h3>Connexion Admin • بوابة الدخول</h3>
         <button type="button" class="store-close-btn" data-store-close="panelAdminLoginModal">×</button>
       </div>
       <form id="panelAdminLoginForm">
-        <div id="panelLoginError" class="store-error-msg store-hidden">بيانات الدخول غير صحيحة</div>
-        <div class="store-field"><label for="panelLoginUser">اسم المستخدم</label><input id="panelLoginUser" type="text" required="" autocomplete="username"></div>
-        <div class="store-field"><label for="panelLoginPass">كلمة المرور</label><input id="panelLoginPass" type="password" required="" autocomplete="current-password"></div>
-        <button type="submit" class="store-btn store-btn-primary" style="width:100%;padding:10px;">دخول إلى الإدارة</button>
+        <div id="panelLoginError" class="store-error-msg store-hidden">Identifiants invalides • بيانات الدخول غير صحيحة</div>
+        <div class="store-field"><label for="panelLoginUser">Utilisateur • اسم المستخدم</label><input id="panelLoginUser" type="text" required="" autocomplete="username"></div>
+        <div class="store-field"><label for="panelLoginPass">Mot de passe • كلمة المرور</label><input id="panelLoginPass" type="password" required="" autocomplete="current-password"></div>
+        <button type="submit" class="store-btn store-btn-primary" style="width:100%;padding:10px;">Connexion • دخول</button>
       </form>
     </div>
   </div>
@@ -1043,14 +1077,14 @@
   <div id="panelClientLinkModal" class="store-modal-backdrop store-hidden">
     <div class="store-modal">
       <div class="store-modal-header">
-        <h3>رابط العميل القصير للوحة</h3>
+        <h3>Lien Client • رابط العميل القصير</h3>
         <button type="button" class="store-close-btn" data-store-close="panelClientLinkModal">×</button>
       </div>
-      <p style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">رابط نظيف وقصير يفتح اللوحة مباشرة على الخدمات و APPS STORE بدون إدارة وبدون رقم الإدارة العامة وبدون أزرار التعديل أو الحذف.</p>
+      <p style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">Lien direct vers les services et APPS STORE • رابط مباشر للخدمات و APPS STORE بدون إدارة.</p>
       <div class="store-field"><input id="generatedPanelClientUrl" type="text" readonly=""></div>
       <div class="store-modal-footer">
-        <button type="button" class="store-btn store-btn-outline row-btn" onclick="previewPanelClientUrl()">معاينة</button>
-        <button type="button" class="store-btn store-btn-primary row-btn" onclick="copyPanelClientUrl()">نسخ الرابط</button>
+        <button type="button" class="store-btn store-btn-outline row-btn" onclick="previewPanelClientUrl()">Aperçu • معاينة</button>
+        <button type="button" class="store-btn store-btn-primary row-btn" onclick="copyPanelClientUrl()">Copier • نسخ الرابط</button>
       </div>
     </div>
   </div>
@@ -1064,23 +1098,23 @@
             <div class="store-brand-logo"><svg viewBox="0 0 24 24"><use href="#i-playstore"></use></svg></div>
             <div><span class="store-brand-title">YOUNES TECHNIQUE</span><span class="store-brand-sub">APPS STORE</span></div>
           </a>
-          <div class="store-search-box"><input id="storeSearchInput" type="search" placeholder="ابحث عن تطبيق • Search app..."></div>
+          <div class="store-search-box"><input id="storeSearchInput" type="search" placeholder="Rechercher • ابحث عن تطبيق"></div>
           <div id="storeAdminToolbar" class="store-toolbar">
-            <button type="button" class="store-btn store-btn-amber store-btn-sm" id="btnStoreBackHome">الرئيسية</button>
-            <button type="button" class="store-btn store-btn-primary store-btn-sm" id="btnStoreAddApp">+ إضافة</button>
-            <button type="button" class="store-btn store-btn-dark store-btn-sm" id="btnStoreCopyFullCode">نسخ الكود (GitHub)</button>
-            <button type="button" class="store-btn store-btn-soft store-btn-sm" id="btnStoreGenClientLink">رابط المتجر</button>
-            <button type="button" class="store-btn store-btn-danger store-btn-sm" id="btnStoreLogout">خروج</button>
+            <button type="button" class="store-btn store-btn-amber store-btn-sm" id="btnStoreBackHome">Accueil • الرئيسية</button>
+            <button type="button" class="store-btn store-btn-primary store-btn-sm" id="btnStoreAddApp">+ Ajouter • إضافة</button>
+            <button type="button" class="store-btn store-btn-dark store-btn-sm" id="btnStoreCopyFullCode">Code GitHub</button>
+            <button type="button" class="store-btn store-btn-soft store-btn-sm" id="btnStoreGenClientLink">Lien Store • رابط</button>
+            <button type="button" class="store-btn store-btn-danger store-btn-sm" id="btnStoreLogout">Déconnexion • خروج</button>
           </div>
-          <button type="button" class="store-btn store-btn-amber row-btn admin-only-back" id="btnStoreExitToPanel" onclick="closeAppsStorePage()">
-            <span>← رجوع</span>
+          <button type="button" class="quick-back-btn admin-only-back" id="btnStoreExitToPanel" onclick="closeAppsStorePage()">
+            <span>← Retour à l'administration • رجوع إلى الإدارة</span>
           </button>
         </div>
       </header>
       <div id="storeShell">
         <main class="store-container">
           <section class="store-hero">
-            <div><h1>APPS STORE — YOUNES TECHNIQUE</h1><p>اضغط على تحميل لعرض التفاصيل والصور ثم متابعة التثبيت.</p></div>
+            <div><h1>APPS STORE — YOUNES TECHNIQUE</h1><p>Cliquez sur Télécharger pour voir les captures puis installer • اضغط على تحميل لعرض التفاصيل والصور ثم متابعة التثبيت.</p></div>
             <span class="store-badge-mode store-hidden" id="storeModeBadge">Client Mode</span>
           </section>
           <div class="store-categories" id="storeCategoriesBar"></div>
@@ -1094,7 +1128,7 @@
         <div class="copyright-logo-badge"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE"></div>
         <div class="copyright-brand-title">YOUNES TECHNIQUE</div>
         <div class="copyright-sub-line">APPS STORE</div>
-        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — جميع حقوق الحفظ والملكية محفوظة.</div>
+        <div class="copyright-legal-line">© 2026 YOUNES TECHNIQUE — Tous droits réservés • جميع حقوق الحفظ والملكية محفوظة.</div>
       </div>
     </footer>
   </section>
@@ -1102,53 +1136,53 @@
   <!-- Modals -->
   <div id="storeDetailsModal" class="store-modal-backdrop store-hidden">
     <div class="store-modal">
-      <div class="store-modal-header"><h3 id="storeDetailTitle">تفاصيل التطبيق</h3><button type="button" class="store-close-btn" onclick="closeStoreDetailsModal()">×</button></div>
+      <div class="store-modal-header"><h3 id="storeDetailTitle">Détails • تفاصيل التطبيق</h3><button type="button" class="store-close-btn" onclick="closeStoreDetailsModal()">×</button></div>
       <div id="storeDetailBody"></div>
-      <div class="store-modal-footer"><button type="button" class="store-btn store-btn-outline row-btn" onclick="closeStoreDetailsModal()">إغلاق</button></div>
+      <div class="store-modal-footer"><button type="button" class="store-btn store-btn-outline row-btn" onclick="closeStoreDetailsModal()">Fermer • إغلاق</button></div>
     </div>
   </div>
   <div id="storeAppFormModal" class="store-modal-backdrop store-hidden">
     <div class="store-modal">
-      <div class="store-modal-header"><h3>إضافة / تعديل تطبيق</h3><button type="button" class="store-close-btn" data-store-close="storeAppFormModal">×</button></div>
+      <div class="store-modal-header"><h3>Ajouter / Modifier • إضافة أو تعديل تطبيق</h3><button type="button" class="store-close-btn" data-store-close="storeAppFormModal">×</button></div>
       <form id="storeAppForm">
         <input type="hidden" id="storeAppId" value="">
-        <div class="store-field"><label for="storeAppName">الاسم</label><input id="storeAppName" type="text" required=""></div>
-        <div class="store-field"><label for="storeAppCategory">الفئة</label><select id="storeAppCategory"><option value="ترفيه ورياضة • Entertainment &amp; Sports">ترفيه ورياضة • Entertainment &amp; Sports</option><option value="تواصل اجتماعي • Social">تواصل اجتماعي • Social</option><option value="فيديو وموسيقى • Media">فيديو وموسيقى • Media</option><option value="خرائط وتنقل • Maps &amp; Navigation">خرائط وتنقل • Maps &amp; Navigation</option></select></div>
-        <div class="store-field"><label for="storeAppVersion">الإصدار</label><input id="storeAppVersion" type="text" value="1.0.0" required=""></div>
-        <div class="store-field"><label for="storeAppSize">الحجم</label><input id="storeAppSize" type="text" value="45 MB" required=""></div>
-        <div class="store-field"><label for="storeAppIconUrl">رابط الأيقونة</label><input id="storeAppIconUrl" type="url"></div>
-        <div class="store-field"><label for="storeAppScreenshots">روابط الصور (مفصولة بفاصلة)</label><textarea id="storeAppScreenshots" rows="2"></textarea></div>
-        <div class="store-field"><label for="storeAppUrl">رابط التحميل</label><input id="storeAppUrl" type="url" required=""></div>
-        <div class="store-field"><label for="storeAppDesc">الوصف</label><textarea id="storeAppDesc" rows="3" required=""></textarea></div>
-        <div class="store-modal-footer"><button type="button" class="store-btn store-btn-outline row-btn" data-store-close="storeAppFormModal">إلغاء</button><button type="submit" class="store-btn store-btn-primary row-btn">حفظ</button></div>
+        <div class="store-field"><label for="storeAppName">Nom • الاسم</label><input id="storeAppName" type="text" required=""></div>
+        <div class="store-field"><label for="storeAppCategory">Catégorie • الفئة</label><select id="storeAppCategory"><option value="Divertissement &amp; Sport • ترفيه ورياضة">Divertissement &amp; Sport • ترفيه ورياضة</option><option value="Social • تواصل اجتماعي">Social • تواصل اجتماعي</option><option value="Média • فيديو وموسيقى">Média • فيديو وموسيقى</option><option value="Navigation • خرائط وتنقل">Navigation • خرائط وتنقل</option></select></div>
+        <div class="store-field"><label for="storeAppVersion">Version • الإصدار</label><input id="storeAppVersion" type="text" value="1.0.0" required=""></div>
+        <div class="store-field"><label for="storeAppSize">Taille • الحجم</label><input id="storeAppSize" type="text" value="45 MB" required=""></div>
+        <div class="store-field"><label for="storeAppIconUrl">Icône URL • رابط الأيقونة</label><input id="storeAppIconUrl" type="url"></div>
+        <div class="store-field"><label for="storeAppScreenshots">Captures • روابط الصور</label><textarea id="storeAppScreenshots" rows="2"></textarea></div>
+        <div class="store-field"><label for="storeAppUrl">Lien téléchargement • رابط التحميل</label><input id="storeAppUrl" type="url" required=""></div>
+        <div class="store-field"><label for="storeAppDesc">Description • الوصف</label><textarea id="storeAppDesc" rows="3" required=""></textarea></div>
+        <div class="store-modal-footer"><button type="button" class="store-btn store-btn-outline row-btn" data-store-close="storeAppFormModal">Annuler • إلغاء</button><button type="submit" class="store-btn store-btn-primary row-btn">Enregistrer • حفظ</button></div>
       </form>
     </div>
   </div>
   <div id="storeClientLinkModal" class="store-modal-backdrop store-hidden">
     <div class="store-modal">
-      <div class="store-modal-header"><h3>رابط العميل القصير للمتجر</h3><button type="button" class="store-close-btn" data-store-close="storeClientLinkModal">×</button></div>
+      <div class="store-modal-header"><h3>Lien Client Store • رابط المتجر</h3><button type="button" class="store-close-btn" data-store-close="storeClientLinkModal">×</button></div>
       <div class="store-field"><input id="storeGeneratedClientUrl" type="text" readonly=""></div>
-      <div class="store-modal-footer"><button type="button" class="store-btn store-btn-primary row-btn" id="btnStoreCopyClientUrl">نسخ الرابط</button></div>
+      <div class="store-modal-footer"><button type="button" class="store-btn store-btn-primary row-btn" id="btnStoreCopyClientUrl">Copier • نسخ الرابط</button></div>
     </div>
   </div>
 
   <div id="supportModal" class="data-modal-backdrop" onclick="handleModalBackdropClick(event)">
     <div class="data-modal-card" onclick="event.stopPropagation()">
-      <div class="data-modal-head"><h3 style="margin:0;">SUPPORT TECHNIQUE</h3><button type="button" class="data-modal-close" onclick="closeSupportModal()">Fermer</button></div>
-      <div class="form-row"><textarea id="problem"></textarea><div id="problemError" class="err-msg">Veuillez saisir un message.</div></div>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="sendSupport()">CONTACTER LE SUPPORT</button>
+      <div class="data-modal-head"><h3 style="margin:0;">SUPPORT TECHNIQUE • الدعم التقني</h3><button type="button" class="data-modal-close" onclick="closeSupportModal()">Fermer</button></div>
+      <div class="form-row"><textarea id="problem"></textarea><div id="problemError" class="err-msg">Veuillez saisir un message • يرجى إدخال رسالة.</div></div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="sendSupport()">CONTACTER LE SUPPORT • إرسال</button>
     </div>
   </div>
   <div id="vendorsModal" class="data-modal-backdrop" onclick="handleModalBackdropClick(event)">
     <div class="data-modal-card wide-modal" onclick="event.stopPropagation()">
-      <div class="data-modal-head"><h3 style="margin:0;">Demande de Crédit Revendeurs</h3><button type="button" class="data-modal-close" onclick="closeVendorsModal()">Fermer</button></div>
+      <div class="data-modal-head"><h3 style="margin:0;">Crédit Revendeurs • شحن الموزعين</h3><button type="button" class="data-modal-close" onclick="closeVendorsModal()">Fermer</button></div>
       <div class="vendors-form-grid">
-        <div class="form-row"><label>Nom</label><input type="text" id="vendorWorkerName" placeholder="Revendeur"></div>
+        <div class="form-row"><label>Nom • الاسم</label><input type="text" id="vendorWorkerName" placeholder="Revendeur"></div>
         <div class="form-row"><label>Panel</label><select id="vendorPanelName"><option value="Eagle IPTV">Eagle IPTV</option><option value="Eagle Premium 4k">Eagle Premium 4k</option><option value="Ibo Pro">Ibo Pro</option><option value="Hot IPTV">Hot IPTV</option></select></div>
         <div class="form-row"><label>Crédits</label><input type="number" id="vendorCreditsCount" min="10" value="10"></div>
       </div>
-      <div class="form-row"><label>Note</label><input type="text" id="vendorNote"></div>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="sendVendorCredits()">ENVOYER LA DEMANDE</button>
+      <div class="form-row"><label>Note • ملاحظة</label><input type="text" id="vendorNote"></div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="sendVendorCredits()">ENVOYER • إرسال الطلب</button>
     </div>
   </div>
   <div id="toast" class="toast-wrap"><div class="toast-card"><span id="toastMessage"></span><button type="button" class="toast-x" onclick="hideToast()">Fermer</button></div></div>
@@ -1199,40 +1233,43 @@
       {
         "id": "app-1797791613449",
         "name": "PIPO",
-        "category": "ترفيه ورياضة • Entertainment & Sports",
+        "frName": "PIPO Player",
+        "category": "Divertissement & Sport • ترفيه ورياضة",
         "version": "1.0.0",
         "size": "45 MB",
         "iconUrl": "https://i.ibb.co/ymjnghMs/IMG-20261220-WA0009.webp",
         "screenshots": ["https://i.ibb.co/vCjYx6Kk/IMG-20261220-WA0007.webp", "https://i.ibb.co/tymtV9L/IMG-20261220-WA0008.webp"],
         "svgIcon": TOTD_CUBE_SVG,
         "downloadUrl": "https://aftvnews.com",
-        "description": "التطبيق بث المباشر والافلام والمسلسلات بجودة عالية",
+        "description": "Application streaming direct, films et séries • بث المباشر والأفلام والمسلسلات",
         "downloads": 0
       },
       {
         "id": "ultra-vip",
         "name": "ULTRA VIP",
-        "category": "ترفيه ورياضة • Entertainment & Sports",
+        "frName": "ULTRA VIP",
+        "category": "Divertissement & Sport • ترفيه ورياضة",
         "version": "12.0.0",
         "size": "62 MB",
         "iconUrl": "https://i.ibb.co/sJQW6tDr/IMG-20261220-WA0002.webp",
         "screenshots": ["https://i.ibb.co/cpdwxxz/IMG-20261220-WA0001.webp", "https://i.ibb.co/4g9FGPfS/IMG-20261220-WA0000.webp"],
         "svgIcon": TOTD_CUBE_SVG,
         "downloadUrl": "http://go.aftvnews.com/2590694",
-        "description": "تطبيق ULTRA VIP الرسمي للبث المباشر والقنوات الرياضية والترفيهية.",
+        "description": "Application ULTRA VIP officielle sport & TV • تطبيق ULTRA VIP الرسمي",
         "downloads": 0
       },
       {
         "id": "tod-player",
         "name": "TOD PLAYER",
-        "category": "ترفيه ورياضة • Entertainment & Sports",
+        "frName": "TOD PLAYER",
+        "category": "Divertissement & Sport • ترفيه ورياضة",
         "version": "3.4.0",
         "size": "58 MB",
         "iconUrl": "https://i.ibb.co/wFFWhgzK/IMG-20261220-162136.jpg",
         "screenshots": ["https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp", "https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp"],
         "svgIcon": TOTD_CUBE_SVG,
         "downloadUrl": "https://www.tod.tv/",
-        "description": "مشغل TOD الرسمي لمشاهدة المباريات والأفلام والمسلسلات.",
+        "description": "Lecteur officiel TOD matchs & séries • مشغل TOD الرسمي",
         "downloads": 0
       }
     ];
@@ -1248,16 +1285,16 @@
     function savePanelData() { localStorage.setItem(STORAGE_PANEL_DATA_KEY, JSON.stringify(panelData)); }
 
     const SERVICE_LABELS = {
-      popular_offers: { fr: "Les services plus demandés", ar: "الخدمات الأكثر طلباً", frDesc: "Consultez les durées et tarifs disponibles.", arDesc: "استعرض مدد وأسعار الباقات.", frSub: "Tarifs PRO 4K & VIP", arSub: "أسعار PRO 4K و VIP" },
-      test_24h: { fr: "TEST IPTV 24H", ar: "تجربة IPTV 24H", frDesc: "Demandez votre essai gratuit.", arDesc: "اطلب تجربة مجانية.", frSub: "Essai gratuit rapide", arSub: "تجربة مجانية سريعة" },
-      subscription_box: { fr: "Activation", ar: "تفعيل الاشتراك", frDesc: "Sélectionnez l'offre et la durée.", arDesc: "اختر الباقة والمدة.", frSub: "Offres & durées", arSub: "الباقات والمدد" },
-      reseller_panels: { fr: "Panels Revendeurs", ar: "لوحات الموزعين", frDesc: "Accès direct aux panneaux.", arDesc: "وصول مباشر للوحات.", frSub: "Accès & crédit", arSub: "دخول وشحن" }
+      popular_offers: { fr: "Les services plus demandés • الأكثر طلباً", ar: "الخدمات الأكثر طلباً • Plus demandés", frDesc: "Durées et tarifs disponibles • مدد وأسعار الباقات.", arDesc: "استعرض مدد وأسعار الباقات • Offres & tarifs.", frSub: "Tarifs PRO 4K & VIP", arSub: "أسعار PRO 4K و VIP" },
+      test_24h: { fr: "TEST IPTV 24H • تجربة 24 ساعة", ar: "تجربة IPTV 24H • Test 24H", frDesc: "Essai gratuit rapide • تجربة مجانية سريعة.", arDesc: "اطلب تجربة مجانية • Essai gratuit.", frSub: "Essai gratuit rapide", arSub: "تجربة مجانية سريعة" },
+      subscription_box: { fr: "Activation • تفعيل الاشتراك", ar: "تفعيل الاشتراك • Activation", frDesc: "Offre et durée • اختر الباقة والمدة.", arDesc: "اختر الباقة والمدة • Offre & durée.", frSub: "Offres & durées", arSub: "الباقات والمدد" },
+      reseller_panels: { fr: "Panels Revendeurs • لوحات الموزعين", ar: "لوحات الموزعين • Panels Revendeurs", frDesc: "Accès direct aux panneaux • وصول مباشر للوحات.", arDesc: "وصول مباشر للوحات • Accès panels.", frSub: "Accès & crédit", arSub: "دخول وشحن" }
     };
 
     const TICKER_SERVICES = [
-      { icon: "i-crown", gold: true, frTitle: "Offres PRO 4K & VIP", arTitle: "باقات PRO 4K و VIP", frDesc: "Tarifs flexibles de 1 à 24 mois.", arDesc: "أسعار مرنة من شهر إلى 24 شهراً." },
-      { icon: "i-tv", gold: false, frTitle: "Essai Gratuit 24H", arTitle: "تجربة مجانية 24H", frDesc: "Testez avec MAC + Key ou aide directe.", arDesc: "جرّب عبر MAC و Key أو مساعدة فورية." },
-      { icon: "i-playstore", gold: true, frTitle: "APPS STORE", arTitle: "متجر التطبيقات", frDesc: "Téléchargement direct et aperçu.", arDesc: "تحميل مباشر ومعاينة الصور." }
+      { icon: "i-crown", gold: true, frTitle: "Offres PRO 4K & VIP • باقات IPTV", arTitle: "باقات PRO 4K و VIP • Offres IPTV", frDesc: "1 à 24 mois • من شهر إلى 24 شهراً.", arDesc: "أسعار مرنة • 1 à 24 mois." },
+      { icon: "i-tv", gold: false, frTitle: "Essai Gratuit 24H • تجربة مجانية", arTitle: "تجربة مجانية 24H • Essai Gratuit", frDesc: "MAC + Key ou aide • تجربة فورية.", arDesc: "جرّب عبر MAC و Key • Test direct." },
+      { icon: "i-playstore", gold: true, frTitle: "APPS STORE • متجر التطبيقات", arTitle: "متجر التطبيقات • APPS STORE", frDesc: "Téléchargement direct • تحميل مباشر.", arDesc: "تحميل مباشر ومعاينة • Store." }
     ];
 
     let activeSingleServiceId = null, currentLanguage = "fr", selectedPopularPlan = null, testAppMode = "with_app", toastTimer = null, activeAppIndex = 0, appSwapTimer = null, isPanelClientMode = false;
@@ -1266,6 +1303,10 @@
     let storeHistoryPushed = false;
     let storeDetailHistoryPushed = false;
     let ignoreNextPopState = false;
+
+    function getFrenchAppName(app) {
+      return app?.frName || app?.name || 'Application';
+    }
 
     function verifyAdminCredentials(u, p) {
       const auth = JSON.parse(localStorage.getItem(STORAGE_AUTH_KEY) || 'null') || panelData.auth;
@@ -1349,7 +1390,7 @@
       document.getElementById('generatedPanelClientUrl').value = buildPanelClientUrl();
       document.getElementById('panelClientLinkModal').classList.remove('store-hidden');
     }
-    async function copyPanelClientUrl() { try { await navigator.clipboard.writeText(buildPanelClientUrl()); } catch {} showToast('تم نسخ رابط العميل القصير للوحة'); }
+    async function copyPanelClientUrl() { try { await navigator.clipboard.writeText(buildPanelClientUrl()); } catch {} showToast('Lien copié • تم نسخ رابط العميل القصير'); }
     function previewPanelClientUrl() { window.open(buildPanelClientUrl(), '_blank', 'noopener'); }
 
     function toggleAdminVault(show) {
@@ -1430,13 +1471,13 @@
       const offer = document.getElementById('admOfferName').value, months = Number(document.getElementById('admOfferMonths').value || 1), price = document.getElementById('admOfferPrice').value.trim() || '10€';
       panelData.offers[offer] = panelData.offers[offer] || {};
       panelData.offers[offer][months] = { months, price, fr: `${months} mois`, ar: `${months} أشهر` };
-      savePanelData(); renderAllPanelSections(); renderAdminPreviews(); showToast('تم حفظ الباقة');
+      savePanelData(); renderAllPanelSections(); renderAdminPreviews(); showToast('Enregistré • تم حفظ الباقة');
     }
     function deleteOffer(offer, m) { delete panelData.offers[offer]?.[m]; savePanelData(); renderAllPanelSections(); renderAdminPreviews(); }
     function savePanelFromAdmin() {
       const name = document.getElementById('admPanelName').value.trim(), sub = document.getElementById('admPanelSub').value.trim() || 'Panel', url = document.getElementById('admPanelUrl').value.trim();
       if (!name || !url) return;
-      panelData.resellerPanels.unshift({ name, sub, url }); savePanelData(); renderAllPanelSections(); renderAdminPreviews(); showToast('تم حفظ اللوحة');
+      panelData.resellerPanels.unshift({ name, sub, url }); savePanelData(); renderAllPanelSections(); renderAdminPreviews(); showToast('Enregistré • تم حفظ اللوحة');
     }
     function deleteResellerPanel(i) { panelData.resellerPanels.splice(i, 1); savePanelData(); renderAllPanelSections(); renderAdminPreviews(); }
     function saveAdminSettings() {
@@ -1445,9 +1486,9 @@
       panelData.vendorsWhatsapp = document.getElementById('admWaVendors').value.trim() || panelData.vendorsWhatsapp;
       panelData.auth.user = document.getElementById('admAuthUser').value.trim() || panelData.auth.user;
       panelData.auth.pass = document.getElementById('admAuthPass').value || panelData.auth.pass;
-      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(panelData.auth)); savePanelData(); showToast('تم حفظ الإعدادات');
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(panelData.auth)); savePanelData(); showToast('Enregistré • تم حفظ الإعدادات');
     }
-    function resetPanelData() { panelData = structuredClone(DEFAULT_PANEL_DATA); localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(panelData.auth)); savePanelData(); renderAllPanelSections(); syncAdminFields(); showToast('تمت الاستعادة'); }
+    function resetPanelData() { panelData = structuredClone(DEFAULT_PANEL_DATA); localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(panelData.auth)); savePanelData(); renderAllPanelSections(); syncAdminFields(); showToast('Réinitialisé • تمت الاستعادة'); }
 
     function requestGithubCodeCopy() {
       if (isPanelClientMode || !syncPanelAdminAuthClass()) return;
@@ -1476,13 +1517,13 @@
       replaceBlock('/*__DEFAULT_APPS_START__*/', '/*__DEFAULT_APPS_END__*/', 'const DEFAULT_APPS = ' + JSON.stringify(rawApps, null, 2) + ';');
       return docHtml;
     }
-    async function copyFullPanelCodeForGitHub() { try { await navigator.clipboard.writeText(buildFullHtmlForGitHub()); } catch {} showToast('تم نسخ الكود الكامل لـ GitHub'); }
+    async function copyFullPanelCodeForGitHub() { try { await navigator.clipboard.writeText(buildFullHtmlForGitHub()); } catch {} showToast('Code copié • تم نسخ الكود الكامل لـ GitHub'); }
 
     /* ===== Store Engine & Phone Back Navigation ===== */
-    let storeState = { apps: [], category: 'الكل • All', search: '', isClientMode: true, isAuthenticated: false };
+    let storeState = { apps: [], category: 'Tout • الكل', search: '', isClientMode: true, isAuthenticated: false };
     function getStoreAppsList() { const saved = JSON.parse(localStorage.getItem(STORAGE_APPS_KEY) || 'null'); return Array.isArray(saved) && saved.length ? saved : structuredClone(DEFAULT_APPS); }
     function saveStoreApps() { localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(storeState.apps)); renderAppsSpotlight(); }
-    function renderStoreIconHtml(app) { return app.iconUrl ? `<img src="${app.iconUrl}" alt="${app.name}" />` : (app.svgIcon || TOTD_CUBE_SVG); }
+    function renderStoreIconHtml(app) { return app.iconUrl ? `<img src="${app.iconUrl}" alt="${getFrenchAppName(app)}" />` : (app.svgIcon || TOTD_CUBE_SVG); }
 
     function openStoreAdminFromGate() {
       if (isPanelClientMode || !syncPanelAdminAuthClass()) return;
@@ -1525,6 +1566,7 @@
         restoreMainWorkspace(prevViewBeforeStore.serviceId, prevViewBeforeStore.scrollY);
       } else {
         restoreMainWorkspace();
+        if (syncPanelAdminAuthClass()) openPanelAdminDashboard();
       }
     }
 
@@ -1535,23 +1577,23 @@
       document.getElementById('storeModeBadge').textContent = 'Client Mode';
     }
     function renderStoreCategories() {
-      const cats = ['الكل • All', ...new Set(storeState.apps.map((a) => a.category))];
+      const cats = ['Tout • الكل', ...new Set(storeState.apps.map((a) => a.category))];
       const bar = document.getElementById('storeCategoriesBar');
       bar.innerHTML = cats.map((c) => `<button type="button" class="store-chip ${storeState.category === c ? 'active' : ''}" data-cat="${c}">${c}</button>`).join('');
       bar.querySelectorAll('[data-cat]').forEach((b) => b.onclick = () => { storeState.category = b.dataset.cat; renderStoreCategories(); renderStoreApps(); });
     }
     function renderStoreApps() {
       const q = storeState.search.trim().toLowerCase();
-      const list = storeState.apps.filter((a) => (storeState.category === 'الكل • All' || a.category === storeState.category) && (!q || a.name.toLowerCase().includes(q)));
+      const list = storeState.apps.filter((a) => (storeState.category === 'Tout • الكل' || a.category === storeState.category) && (!q || getFrenchAppName(a).toLowerCase().includes(q) || a.name.toLowerCase().includes(q)));
       const showAdmin = !storeState.isClientMode && !isPanelClientMode && storeState.isAuthenticated && syncPanelAdminAuthClass();
       document.getElementById('storeAppsGrid').innerHTML = list.map((app) => `
         <article class="store-card">
-          <div class="store-card-top"><div class="store-app-icon">${renderStoreIconHtml(app)}</div><div><div class="store-app-name">${app.name}</div><div class="store-app-meta"><span>v${app.version}</span><span>•</span><span>${app.size}</span></div></div></div>
+          <div class="store-card-top"><div class="store-app-icon">${renderStoreIconHtml(app)}</div><div><div class="store-app-name">${getFrenchAppName(app)}</div><div class="store-app-meta"><span>v${app.version}</span><span>•</span><span>${app.size}</span></div></div></div>
           <p class="store-app-desc">${app.description}</p>
           <div class="store-card-footer">
-            <button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openStoreDetails('${app.id}',true)">تحميل</button>
-            <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="openStoreDetails('${app.id}',false)">التفاصيل</button>
-            ${showAdmin ? `<span class="store-admin-actions"><button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="openStoreForm('${app.id}')">تعديل</button><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteStoreApp('${app.id}')">حذف</button></span>` : ''}
+            <button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openStoreDetails('${app.id}',true)">Télécharger • تحميل</button>
+            <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="openStoreDetails('${app.id}',false)">Détails • تفاصيل</button>
+            ${showAdmin ? `<span class="store-admin-actions"><button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="openStoreForm('${app.id}')">Modifier</button><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteStoreApp('${app.id}')">Supprimer</button></span>` : ''}
           </div>
         </article>
       `).join('');
@@ -1560,11 +1602,12 @@
     function openStoreDetails(id, fromDownload) {
       const app = getStoreAppsList().find((a) => a.id === id); if (!app) return;
       const shots = Array.isArray(app.screenshots) && app.screenshots.length ? app.screenshots : (app.iconUrl ? [app.iconUrl] : []);
+      document.getElementById('storeDetailTitle').textContent = getFrenchAppName(app);
       document.getElementById('storeDetailBody').innerHTML = `
-        ${fromDownload ? `<div class="store-install-banner">راجع الصور ثم أكمل التثبيت</div>` : ''}
-        <a class="store-btn store-btn-primary row-btn store-detail-install-btn" href="${app.downloadUrl}" target="_blank" rel="noopener">متابعة التحميل والتثبيت</a>
+        ${fromDownload ? `<div class="store-install-banner">Vérifiez les captures puis installez • راجع الصور ثم أكمل التثبيت</div>` : ''}
+        <a class="store-btn store-btn-primary row-btn store-detail-install-btn" href="${app.downloadUrl}" target="_blank" rel="noopener">Installer • متابعة التحميل</a>
         <p style="color:var(--text-sub);font-size:13px;">${app.description}</p>
-        ${shots.length ? `<div class="store-shot-preview-wrap"><img id="storeActiveShotPreview" class="store-shot-preview" src="${shots[0]}" alt="${app.name}" /></div><div class="store-shots-strip">${shots.map((s, i) => `<img class="store-shot-thumb ${i === 0 ? 'active' : ''}" src="${s}" onclick="document.getElementById('storeActiveShotPreview').src='${s}'" />`).join('')}</div>` : ''}
+        ${shots.length ? `<div class="store-shot-preview-wrap"><img id="storeActiveShotPreview" class="store-shot-preview" src="${shots[0]}" alt="${getFrenchAppName(app)}" /></div><div class="store-shots-strip">${shots.map((s, i) => `<img class="store-shot-thumb ${i === 0 ? 'active' : ''}" src="${s}" onclick="document.getElementById('storeActiveShotPreview').src='${s}'" />`).join('')}</div>` : ''}
       `;
       document.getElementById('storeDetailsModal').classList.remove('store-hidden');
       if (isPanelClientMode) {
@@ -1587,8 +1630,8 @@
     function openStoreForm(id = null) {
       const app = id ? storeState.apps.find((a) => a.id === id) : null;
       document.getElementById('storeAppId').value = app ? app.id : '';
-      document.getElementById('storeAppName').value = app ? app.name : '';
-      document.getElementById('storeAppCategory').value = app ? app.category : 'ترفيه ورياضة • Entertainment & Sports';
+      document.getElementById('storeAppName').value = app ? getFrenchAppName(app) : '';
+      document.getElementById('storeAppCategory').value = app ? app.category : 'Divertissement & Sport • ترفيه ورياضة';
       document.getElementById('storeAppVersion').value = app ? app.version : '1.0.0';
       document.getElementById('storeAppSize').value = app ? app.size : '45 MB';
       document.getElementById('storeAppIconUrl').value = app ? (app.iconUrl || '') : '';
@@ -1600,8 +1643,9 @@
     document.getElementById('storeAppForm').onsubmit = (e) => {
       e.preventDefault();
       const id = document.getElementById('storeAppId').value || `app-${Date.now()}`;
+      const nameVal = document.getElementById('storeAppName').value.trim();
       const payload = {
-        id, name: document.getElementById('storeAppName').value.trim(), category: document.getElementById('storeAppCategory').value,
+        id, name: nameVal, frName: nameVal, category: document.getElementById('storeAppCategory').value,
         version: document.getElementById('storeAppVersion').value.trim(), size: document.getElementById('storeAppSize').value.trim(),
         iconUrl: document.getElementById('storeAppIconUrl').value.trim(), screenshots: document.getElementById('storeAppScreenshots').value.split(',').map((s) => s.trim()).filter(Boolean),
         svgIcon: TOTD_CUBE_SVG, downloadUrl: document.getElementById('storeAppUrl').value.trim(), description: document.getElementById('storeAppDesc').value.trim(), downloads: 0
@@ -1615,7 +1659,7 @@
     document.getElementById('btnStoreAddApp').onclick = () => openStoreForm(null);
     document.getElementById('btnStoreCopyFullCode').onclick = requestGithubCodeCopy;
     document.getElementById('btnStoreGenClientLink').onclick = () => { document.getElementById('storeGeneratedClientUrl').value = buildStoreClientUrl(); document.getElementById('storeClientLinkModal').classList.remove('store-hidden'); };
-    document.getElementById('btnStoreCopyClientUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('storeGeneratedClientUrl').value); } catch {} showToast('تم نسخ رابط المتجر'); };
+    document.getElementById('btnStoreCopyClientUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('storeGeneratedClientUrl').value); } catch {} showToast('Lien copié • تم نسخ رابط المتجر'); };
     document.getElementById('storeSearchInput').oninput = (e) => { storeState.search = e.target.value; renderStoreApps(); };
     document.addEventListener('click', (e) => {
       if (e.target.dataset?.storeClose) document.getElementById(e.target.dataset.storeClose).classList.add('store-hidden');
@@ -1635,7 +1679,7 @@
     function renderAllPanelSections() {
       renderServiceSquareLabels();
       const storeApps = getStoreAppsList();
-      document.getElementById('specialAppsList').innerHTML = storeApps.map((a) => `<button type="button" class="special-test-row" onclick="openWhatsApp('Test ${a.enName || a.name}', panelData.supportWhatsapp)"><span class="special-test-name">${a.enName || a.name}</span><span class="action-mini-link">Tester</span></button>`).join('');
+      document.getElementById('specialAppsList').innerHTML = storeApps.map((a) => `<button type="button" class="special-test-row" onclick="openWhatsApp('Test ${getFrenchAppName(a)}', panelData.supportWhatsapp)"><span class="special-test-name">${getFrenchAppName(a)}</span><span class="action-mini-link">Tester</span></button>`).join('');
       document.getElementById('resellerPanelsList').innerHTML = panelData.resellerPanels.map((p) => `<div class="panel-mini-card"><div class="panel-mini-info"><span class="panel-mini-icon"><svg class="ico"><use href="#i-shield" /></svg></span><div class="panel-mini-text"><span class="panel-mini-name">${p.name}</span><span class="panel-mini-sub">${p.sub}</span></div></div><a class="btn-lux-open" href="${p.url}" target="_blank" rel="noopener noreferrer">Ouvrir</a></div>`).join('');
       syncDurationOptionsForOffer('subOffer', 'duration');
       selectSpecialPlan(selectedPopularPlan || 'PRO 4K');
@@ -1643,7 +1687,8 @@
     function renderAppsSpotlight() {
       const items = getStoreAppsList(); if (!items.length) return;
       const app = items[activeAppIndex % items.length];
-      document.getElementById('appsSpotlightStage').innerHTML = `<div class="app-spotlight-card" aria-hidden="true"><span class="app-spotlight-thumb">${renderStoreIconHtml(app)}</span><span class="app-spotlight-body"><span class="app-spotlight-top"><span class="app-spotlight-name">${app.name}</span><span class="app-spotlight-counter">${(activeAppIndex % items.length) + 1}/${items.length}</span></span><span class="app-spotlight-meta">${app.category} • ${app.size}</span><span class="app-spotlight-badges"><span class="app-spotlight-code">v${app.version}</span><span class="app-spotlight-source">APPS STORE</span></span></span></div>`;
+      const frTitle = getFrenchAppName(app);
+      document.getElementById('appsSpotlightStage').innerHTML = `<div class="app-spotlight-card" aria-hidden="true"><span class="app-spotlight-thumb">${renderStoreIconHtml(app)}</span><span class="app-spotlight-body"><span class="app-spotlight-top"><span class="app-spotlight-name">${frTitle}</span><span class="app-spotlight-counter">${(activeAppIndex % items.length) + 1}/${items.length}</span></span><span class="app-spotlight-meta">${app.category} • ${app.size}</span><span class="app-spotlight-badges"><span class="app-spotlight-code">v${app.version}</span><span class="app-spotlight-source">APPS STORE</span></span></span></div>`;
     }
     function startAppsSpotlightLoop() { clearInterval(appSwapTimer); renderAppsSpotlight(); appSwapTimer = setInterval(() => { activeAppIndex++; renderAppsSpotlight(); }, 2500); }
     function renderServicesTicker() {
@@ -1664,23 +1709,23 @@
     function syncDurationOptionsForOffer(oId, dId) {
       const cat = panelData.offers[document.getElementById(oId)?.value || 'PRO 4K'] || {};
       const d = document.getElementById(dId); if (!d) return;
-      d.innerHTML = Object.values(cat).map((e) => `<option value="${e.months}">${currentLanguage === 'ar' ? e.ar : e.fr}</option>`).join('');
+      d.innerHTML = Object.values(cat).map((e) => `<option value="${e.months}">${e.fr} • ${e.ar}</option>`).join('');
       updateFormPriceHint(oId, dId);
     }
     function updateFormPriceHint(oId, dId) {
       const o = document.getElementById(oId)?.value || 'PRO 4K'; const m = Number(document.getElementById(dId)?.value || 1);
       const item = panelData.offers[o]?.[m];
       document.getElementById('formDetailOffer').textContent = o;
-      document.getElementById('formDetailDuration').textContent = item ? (currentLanguage === 'ar' ? item.ar : item.fr) : `${m} mois`;
+      document.getElementById('formDetailDuration').textContent = item ? `${item.fr} • ${item.ar}` : `${m} mois`;
       document.getElementById('formDetailPrice').textContent = item?.price || '10€';
     }
     function selectSpecialPlan(name) {
       selectedPopularPlan = name;
       document.getElementById('specialOptPro4k')?.classList.toggle('active', name === 'PRO 4K');
       document.getElementById('specialOptPremium')?.classList.toggle('active', name === 'PREMIUM VIP');
-      document.getElementById('selectedPopularServiceTitle').textContent = `${name} — Abonnements`;
+      document.getElementById('selectedPopularServiceTitle').textContent = `${name} — Abonnements • الباقات`;
       const cat = panelData.offers[name] || {};
-      document.getElementById('popularTableBody').innerHTML = Object.values(cat).map((e) => `<tr><td>${currentLanguage === 'ar' ? e.ar : e.fr}</td><td style="color:var(--mint-bright);font-weight:800;">${e.price}</td><td><button type="button" class="${e.months === 12 ? 'pill-btn solid' : 'pill-btn'}" onclick="openWhatsApp('${name} - ${e.price}', panelData.supportWhatsapp)">Commander</button></td></tr>`).join('');
+      document.getElementById('popularTableBody').innerHTML = Object.values(cat).map((e) => `<tr><td>${e.fr} • ${e.ar}</td><td style="color:var(--mint-bright);font-weight:800;">${e.price}</td><td><button type="button" class="${e.months === 12 ? 'pill-btn solid' : 'pill-btn'}" onclick="openWhatsApp('${name} - ${e.price}', panelData.supportWhatsapp)">Commander</button></td></tr>`).join('');
     }
     function setTestAppMode(mode) { testAppMode = mode; document.getElementById('testWithAppBox').style.display = mode === 'with_app' ? '' : 'none'; document.getElementById('testWithoutAppBox').style.display = mode === 'without_app' ? '' : 'none'; }
     function openSupportModal() { document.getElementById('supportModal').classList.add('open'); }
@@ -1700,8 +1745,9 @@
     function renderPanelClock() { const now = new Date(); const d = document.getElementById('liveClockDigits'); if (d) d.textContent = new Intl.DateTimeFormat('fr-FR', { timeZone: PANEL_TIMEZONE, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(now); }
     function changeLanguage() {
       currentLanguage = currentLanguage === 'fr' ? 'ar' : 'fr';
-      document.documentElement.lang = currentLanguage; document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
-      document.querySelectorAll('.js-lang-label').forEach((el) => el.textContent = currentLanguage === 'ar' ? 'FR' : 'AR');
+      document.documentElement.lang = 'fr';
+      document.documentElement.dir = currentLanguage === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('.js-lang-label').forEach((el) => el.textContent = currentLanguage === 'ar' ? 'AR / FR' : 'FR / AR');
       renderServicesTicker(); renderAllPanelSections();
       if (activeSingleServiceId) enterSingleService(activeSingleServiceId);
     }
